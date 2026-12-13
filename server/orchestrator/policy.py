@@ -1,4 +1,5 @@
 """Limits for a whole run, enforced in code, not asked of a model (port of policy.js)."""
+import asyncio
 import os
 import random
 import re
@@ -106,11 +107,17 @@ def create_budget(limits=None):
     def mark_usage(call_id):
         seen.add(call_id)
 
+    waiting = []
+
     def settle(call_id):
         """Release the hold once. If the call reported no usage, the held amount is counted as spent: nothing is released for free."""
         usd = reserved.pop(call_id, None)
         if usd is None:
             return
+        for resume in waiting[:]:
+            waiting.remove(resume)
+            if not resume.done():
+                resume.set_result(None)
         if call_id not in seen:
             used['estimatedUsd'] += usd
             used['unpricedCalls'] += 1
@@ -125,9 +132,22 @@ def create_budget(limits=None):
             self.call_id, self.n, self.open = call_id, 0, None
 
         def before(self, in_tokens, max_out_tokens):
+            """Returns an awaitable only when it has to wait: the money is there, but parallel calls are holding it for now."""
+            usd = worst_case_usd(in_tokens, max_out_tokens)
+            spent = used['costUsd'] + used['estimatedUsd']
+            if reserved and spent + usd <= limits['maxCostUsd'] and spent + sum(reserved.values()) + usd > limits['maxCostUsd']:
+                return self._later(in_tokens, max_out_tokens)
             self.n += 1
             self.open = f'{self.call_id}#{self.n}'
-            reserve(self.open, worst_case_usd(in_tokens, max_out_tokens))
+            reserve(self.open, usd)
+
+        async def _later(self, in_tokens, max_out_tokens):
+            resume = asyncio.get_running_loop().create_future()
+            waiting.append(resume)
+            await resume
+            again = self.before(in_tokens, max_out_tokens)
+            if again is not None:
+                await again
 
         def after(self, got_usage):
             if self.open is None:

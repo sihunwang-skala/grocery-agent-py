@@ -1,0 +1,84 @@
+{
+ "rows": [
+  {
+   "llm": 6,
+   "tool": 18,
+   "prefetched": 3,
+   "steps": [
+    "family-coordinator:13.2",
+    "nutrition-analyst:13.9",
+    "meal-planner:14.0",
+    "shopping-scout:5.5",
+    "team-writer:3.5",
+    "team-writer:3.2"
+   ],
+   "id": "M2",
+   "arm": "team",
+   "user": "mikyung",
+   "message": "아이는 매운 걸 못 먹고 남편은 매운 걸 좋아해. 집에 남은 두부를 써서 당류 낮은 저녁 식단이랑 장보기를 3만 원 안으로 준비해 줘.",
+   "seconds": 26.3,
+   "costUsd": 0.1164,
+   "workers": [
+    "family-coordinator",
+    "meal-planner",
+    "nutrition-analyst",
+    "shopping-scout",
+    "team-writer",
+    "team-writer"
+   ],
+   "revisions": [
+    "장보기 목록이 필요해 상품 고르기를 더 맡김",
+    "답이 담지 않은 상품을 권해 다시 씀"
+   ],
+   "errors": [],
+   "checked": [
+    "findings:1"
+   ],
+   "answer": "집에 있는 두부로 한 가지 요리를 만들고, 매운맛은 남편 몫에만 따로 더하면 됩니다. 장바구니는 1,497원이라 3만 원 안에 충분히 들어옵니다.\n- 아이: 계란옷 없이 담백하게 구운 두부부침에 맵지 않은 두부 된장국을 곁들이세요.\n- 남편: 같은 두부부침에 장바구니의 맥스봉 청양고추 후랑크 80g을 곁들이세요. 아이 몫에는 넣지 마세요.\n- 달콤한 소스는 쓰지 않아야 당류가 낮아요.\n- 두부는 구매일로 본 추정이니 실제로 남았는지 확인해 주세요.\n\n담은 상품: 맥스봉 청양고추 후랑크 80g",
+   "items": [
+    "맥스봉 청양고추 후랑크 80g x1"
+   ],
+   "total": 1497,
+   "found": [],
+   "notes": [
+    "상품별 당류·나트륨 수치는 확인하지 못했어요. 담기 전에 포장 라벨을 확인해 주세요."
+   ],
+   "partial": false,
+   "error": null
+  },
+  {
+   "llm": 2,
+   "tool": 10,
+   "prefetched": 7,
+   "steps": [
+    "team-solo:13.6",
+    "team-solo:13.0"
+   ],
+   "id": "M2",
+   "arm": "single",
+   "user": "mikyung",
+   "message": "아이는 매운 걸 못 먹고 남편은 매운 걸 좋아해. 집에 남은 두부를 써서 당류 낮은 저녁 식단이랑 장보기를 3만 원 안으로 준비해 줘.",
+   "seconds": 26.7,
+   "costUsd": 0.1039,
+   "workers": [
+    "team-solo",
+    "team-solo"
+   ],
+   "revisions": [],
+   "errors": [],
+   "checked": [],
+   "answer": "저녁은 두부 채소 부침과 순두부 맑은국으로 하고, 아이 몫을 먼저 덜어 둔 뒤 남편 몫에만 고춧가루나 청양고추를 넣으세요.\n두부 부침용은 4일 전에 샀다고 나와 있어 새로 사지 않았습니다.\n양념은 당류 수치를 확인하지 못해 담지 않았습니다.\n\n담은 상품: 친환경 채소꾸러미(표고버섯 300g 감자 1kg 양파 1kg 애호박 1개)",
+   "items": [
+    "친환경 채소꾸러미(표고버섯 300g 감자 1kg 양파 1kg 애호박 1개) x1"
+   ],
+   "total": 20739,
+   "found": [],
+   "notes": [
+    "상품별 당류·나트륨 수치는 확인하지 못했어요. 담기 전에 포장 라벨을 확인해 주세요.",
+    "지금 가진 자료로는 확인할 수 없어요: 당류 수치 확인 불가, 계란·청양고추 단품 판매 없음"
+   ],
+   "partial": false,
+   "error": null
+  }
+ ]
+}

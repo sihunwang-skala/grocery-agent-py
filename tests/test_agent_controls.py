@@ -1,3 +1,4 @@
+import asyncio
 """The brakes and limits of the agent layer: loop guard, autonomy classes, context budget, and the head count it remembers."""
 import pytest
 
@@ -564,3 +565,17 @@ async def test_skipping_a_word_this_week_skips_every_product_it_names_even_if_th
     result = await run_request('skip-now-0001', 'mikyung', '이번 주 김은 빼고 3만 원 안에서 준비해 줘', runtime=forgetful)
     saved = sorted((l['type'], l['productId']) for l in store.get_feedback('skip-now-0001', 'mikyung')['log'])
     assert saved == [('skip_once', 'cj-40142555'), ('skip_once', 'cj-40201369')]
+
+
+async def test_a_call_held_out_only_by_parallel_holds_waits_for_them():
+    from server.orchestrator.policy import LIMITS, create_budget
+    b = create_budget({**LIMITS, 'maxCostUsd': 0.1})
+    first, second = b.spend_for('a'), b.spend_for('b')
+    assert first.before(10000, 1000) is None
+    waiting = second.before(10000, 1000)
+    assert waiting is not None
+    task = asyncio.ensure_future(waiting)
+    await asyncio.sleep(0)
+    assert not task.done()
+    first.after(True)
+    await asyncio.wait_for(task, 1)

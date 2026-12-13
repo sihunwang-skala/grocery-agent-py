@@ -24,8 +24,8 @@ The product UI and sample requests are in Korean; English meanings are given her
 | Category | Groceries (repeat-purchase items) |
 | Target customer | Korean women aged 35\~50 who mainly shop for their household |
 | Tech stack | Python, FastAPI, Claude Agent SDK, OpenAI Responses API, React |
-| Scope | 46 grocery requests, 12 personal settings, Claude Agent SDK specialist workers, 5 execution modes |
-| Verification | 272/272 server tests, 16/16 UI tests, 32/33 live-model (OpenAI) scenarios, median 1.3 s over 46 typical requests (local) |
+| Scope | 46 grocery requests, 12 personal settings, 12 operating agents (Claude Agent SDK workers), 5 execution modes |
+| Verification | 273/273 server tests, 16/16 UI tests, 32/33 live-model (OpenAI) scenarios, median 1.3 s over 46 typical requests (local) |
 
 ### How the requirements are met
 
@@ -614,13 +614,28 @@ flowchart TB
 - A product is chosen only from this run's search results or from candidates the code handed over.
 - Savings and totals are computed by code.
 
+The system runs 12 operating agents: intent, purchase pattern, product and price, coordinator, writer and the seven specialists above.
+
+#### Measured change in specialist collaboration
+
+Before and after starting the named specialists at once and reading fixed lookups in code (Claude Sonnet).
+
+| Request | Response time | Model calls |
+|---|---|---|
+| Savings plan from price news, spending and buying habits | 31.3 s → **14.8 s** | 9 → **5** |
+| Family dinner plan with tastes, leftovers, low sugar and a budget | 45.2 s → **26.3 s** | 8 → **6** |
+
+- Limitation: each request was measured once, so results can vary with model and network conditions.
+- Task completeness: for the family dinner request, the cart does not hold every ingredient of the suggested meal, and sugar content is not verified.
+
+
 ## 9. Experiments and verification
 
 Recommendation policy, agent quality, latency and code stability were evaluated separately.
 
 | Item | Result |
 |---|---|
-| Automated tests (no API calls) | **272/272 server, 16/16 UI** |
+| Automated tests (no API calls) | **273/273 server, 16/16 UI** |
 | OpenAI scenario evaluation | **32/33 passed** (31 compound conversations, 2 price events) |
 | 46 Idea-tab requests | **46/46 completed**, median **1.3 s** locally |
 | Temporal backtesting | 100 synthetic households, 37,226 records, 797 cut points |

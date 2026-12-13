@@ -71,6 +71,12 @@ def at_home(message):
     return [w for w in (re.sub(r'(?:를|을|이|가|로|으로|도)$', '', w) for w in words) if w and w not in ('남은', '남아', '재료', '음식')]
 
 
+def core_name(product):
+    """The name without its brand and pack size: what a sentence would call the product."""
+    core = re.sub(r'\s*\d[\d.]*\s*(?:g|kg|ml|L).*$', '', product['name'].replace(product.get('brand') or '', ''), flags=re.I).strip()
+    return core if len(core) >= 4 else product['name']
+
+
 def fixed_lookups(run, key, message):
     """Lookups whose arguments the sentence already settles. Code reads them once, so a worker needs no round trip to ask."""
     days = 90 if re.search(r'3 ?개월|석 ?달|분기', message) else 60
@@ -254,18 +260,37 @@ async def run_team(run, message):
                 box['findings'].append({'by': title, 'findings': [c['text'] for c in kept]})
         return handle
 
+    def at_home_already(pid):
+        product = store.get_product(pid) or {}
+        return any(product.get('keyword') == w or kind_of(product.get('name', '')) == w for w in home)
+
+    def basket():
+        picks = [p for p in box['picks'] if p.get('productId') and not at_home_already(p['productId'])]
+        return _merge(run.session_id, run.user_id, message, [{'title': p['need']} for p in picks], picks)
+
+    def strays(answer, cart):
+        """Products searched but not put in the basket, and not at home: the answer must not send the customer to them."""
+        in_cart = {c['product']['id'] for c in cart}
+        owned = {x['name'] for x in team_tools.probably_at_home(run.user_id)}
+        others = [store.get_product(i) for i in run.shop_seen if i not in in_cart]
+        return [p['name'] for p in others if p['name'] not in owned and core_name(p) in answer][:5]
+
     async def write(_revise):
+        cart = basket()[0] if WANTS_LIST.search(message) and not box['swaps'] else []
         total = saved_total()
-        material = {'request': message, 'findings': box['findings'], 'unavailable': box['unavailable'], **({'alreadyAtHome': home} if home else {}),
+        material = {'request': message, 'findings': box['findings'], **({'cart': [c['product']['name'] for c in cart], 'cartTotalWon': sum(store.offer(c['product']['id'])['price'] * c['quantity'] for c in cart)} if cart else {}), 'unavailable': box['unavailable'], **({'alreadyAtHome': home} if home else {}),
                     **({'totals': {'swapMonthlyWon': total, **({'goalWon': goal, 'shortWon': max(0, goal - total)} if goal else {})}} if box['swaps'] else {})}
         lost = '답을 정리하지 못해 조사 결과를 그대로 보여 드려요.'
         out = await guarded('write', workers.writer, material, lost)
         if not out:
             return
         wrong = _unsupported(out['answer'], material)
-        if wrong:
-            run.emit({'type': 'plan_revision', 'reason': f"답에 근거 없는 숫자({', '.join(wrong[:4])})가 있어 다시 씀", 'tasks': []})
-            out = await guarded('write', workers.writer, {**material, 'rejectedFigures': wrong}, lost, part='again')
+        extra = strays(out['answer'], cart) if cart else []
+        if wrong or extra:
+            why = f"답에 근거 없는 숫자({', '.join(wrong[:4])})가 있어 다시 씀" if wrong else '답이 담지 않은 상품을 권해 다시 씀'
+            run.emit({'type': 'plan_revision', 'reason': why, 'tasks': []})
+            again = {**material, **({'rejectedFigures': wrong} if wrong else {}), **({'notInCart': extra} if extra else {})}
+            out = await guarded('write', workers.writer, again, lost, part='again')
         if out and not _unsupported(out['answer'], material):
             box['answer'] = out['answer']
 
@@ -326,9 +351,10 @@ async def run_team(run, message):
         if wrong:                                                                          # and gets the same one rewrite
             out = await delegate(run, 'solo', worker, message, {'replace': targets, **given, 'rejectedFigures': wrong}, part='again')
             accept(out['picks'])
-        ok = not _unsupported(out['answer'], [tool_outputs('solo'), targets, message])
-        box.update(answer=out['answer'] if ok else '', picks=[p for p in out['picks'] if not any(t['name'] == p['need'] for t in targets)],
-                   unavailable=out['cannot'], findings=[{'by': 'solo', 'findings': [out['answer']]}] if ok else [])
+        material = [tool_outputs('solo'), targets, message]    # as for the team: what cannot be checked is dropped, the rest stands
+        kept = '\n'.join(part for part in re.split(r'\n|(?<=[.!?])\s+', out['answer']) if part and not _unsupported(part, material)).strip()
+        box.update(answer=kept, picks=[p for p in out['picks'] if not any(t['name'] == p['need'] for t in targets)],
+                   unavailable=out['cannot'], findings=[{'by': 'solo', 'findings': [kept]}] if kept else [])
 
     async def check(revise):
         missed = unmet()
@@ -381,18 +407,20 @@ async def run_team(run, message):
     articles = {a['id']: a for a in box['news']}.values()
     if articles:
         answer += '\n\n참고 기사\n' + '\n'.join(f"· {a['source']} {a['publishedAt']}: {a['summary']}" for a in articles)
-    picks = [p for p in box['picks'] if p.get('productId')
-             and not any((store.get_product(p['productId']) or {}).get('keyword') == w or kind_of((store.get_product(p['productId']) or {}).get('name', '')) == w for w in home)]
-    chosen = _merge(run.session_id, run.user_id, message, [{'title': p['need']} for p in picks], picks)
+    chosen = basket()
     items, found = [], []
     if WANTS_LIST.search(message) and not box['swaps']:
         items = [_item(c, chosen[5]) for c in chosen[0]]
+        if items:
+            answer += '\n\n담은 상품: ' + ', '.join(i['original']['name'] for i in items)
     else:
         usual = {p['productId'] for p in store.patterns(run.user_id)}
         named = [] if box['swaps'] else [p['id'] for p in store.products if p['name'] in answer and p.get('available') and p['id'] in run.shop_seen | usual][:4]    # cards match the text
         ids = dict.fromkeys([s['productId'] for s in box['swaps']] or named or [c['product']['id'] for c in chosen[0]])
         found = [{**store.offer(i), 'imageUrl': store.get_product(i).get('imageUrl')} for i in ids]
     missing = list(dict.fromkeys(box['unavailable']))[:3]
+    if re.search(r'당류|나트륨|영양', message):
+        box['notes'].append('상품별 당류·나트륨 수치는 확인하지 못했어요. 담기 전에 포장 라벨을 확인해 주세요.')
     notes = [*box['notes'], *([f"지금 가진 자료로는 확인할 수 없어요: {', '.join(missing)}"] if missing else [])]
     return finish(run, {'answer': answer, 'items': items, 'found': found, 'uncertainties': notes, 'grounded': bool(lines or box['swaps']),
                         **({} if items else {'keepList': True})})

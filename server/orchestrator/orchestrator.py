@@ -233,7 +233,7 @@ class Run:
         self.started_at = now_iso()
         self.session_id, self.user_id, self.runtime, self.resume = session_id, user_id, runtime, resume
         self.trace, self.tasks, self.failed_tools = [], {}, set()
-        self.budget = create_budget()
+        self.budget = create_budget(dict(LIMITS))    # a copy: what one run raises stays in that run
         self.trust = autonomy.Trust()
         self.signal = Signal.any(signal, timeout) if signal else timeout
         self._timeout = timeout

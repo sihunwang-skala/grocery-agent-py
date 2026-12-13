@@ -56,7 +56,9 @@ async def run_worker(worker_id, system, task, context, tools=None, output_schema
             signal.throw_if_aborted()
         if spend:
             # worst case for this one request: its input (about one token per character, kept high on purpose) and the whole allowed output
-            spend.before(len(json.dumps(messages, ensure_ascii=False, default=str)) + len(json.dumps(functions)) + 500, MAX_OUTPUT_TOKENS)
+            held = spend.before(len(json.dumps(messages, ensure_ascii=False, default=str)) + len(json.dumps(functions)) + 500, MAX_OUTPUT_TOKENS)
+            if held is not None:
+                await held
         try:
             call = create(model=model, input=messages, tools=functions, reasoning={'effort': effort},
                           text={'format': {'type': 'json_schema', 'name': 'result', 'strict': True, 'schema': json_schema(output_schema)}},
