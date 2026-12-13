@@ -587,7 +587,7 @@ The execution mode follows the nature of the request. Clear requests are decided
 | Workflow | Preparing the list, checking prices | Request analysis, purchase pattern, product price |
 | Single Agent | A situation (camping, lunch boxes), research on one subject | One worker |
 | Parallel Multi-Agent | Reviewing every frequently bought product; plans whose sentence names several areas | Product workers or specialists in parallel |
-| Adaptive Multi-Agent | Causes, saving plans, household conditions | Specialists chosen by the coordinator |
+| Adaptive Multi-Agent | Requests such as cause analysis, where the findings decide the next step | Specialists chosen by the coordinator |
 
 ```mermaid
 flowchart TB
@@ -608,13 +608,16 @@ flowchart TB
 | Nutrition | Reference values from public food data | `get_nutrition`, `search_products` |
 | Product scout | Search and suitability of substitutes | `search_products` |
 
+- The system runs 12 operating agents: intent, purchase pattern, product and price, coordinator, writer and the seven specialists above.
+- A plan request whose sentence names the areas starts those specialists at once, with no planning call.
 - Data whose lookup the sentence already settles is read by code and handed to the specialist.
-- At most two follow-up rounds; a missed budget or saving target is sent back with its reason.
+- Preparing the list runs purchase analysis and price checking side by side; a sentence with one fixed meaning starts without an analysis call.
+- Reviewing every frequently bought product is split across up to four product workers running at once.
+- The coordinator adds at most two follow-up rounds. A missed budget is sent back with its reason; the shortfall of a saving target is computed and stated by code.
 - A finding is used only when the tool it names was read and holds its figures. Articles are shown with source and date.
-- A product is chosen only from this run's search results or from candidates the code handed over.
-- Savings and totals are computed by code.
-
-The system runs 12 operating agents: intent, purchase pattern, product and price, coordinator, writer and the seven specialists above.
+- A product is chosen only from this run's search results or from candidates the code handed over; food said to be at home is left out.
+- Products the answer suggests match the cart; the list of added items, savings and totals are produced by code.
+- On screen, items needed soon and items left out as recently bought are folded to a count and open on click.
 
 #### Measured change in specialist collaboration
 
