@@ -115,6 +115,7 @@ const BLANKS = {
   상품: ['김치', '만두', '김', '라면', '된장찌개', '우동', '닭가슴살', '소시지'],
   개수: ['2', '3', '5'],
   금액: ['1', '2', '3', '5'],
+  일수: ['3', '5'],
   개월: ['3', '6', '12'],
   브랜드: ['비비고', '백설', '해찬들', '더건강한'],
 };
@@ -123,8 +124,8 @@ const BLANK_LABELS = {
   된장찌개: 'Soybean paste stew', 우동: 'Udon', 닭가슴살: 'Chicken breast', 소시지: 'Sausages',
   비비고: 'Bibigo', 백설: 'Beksul', 해찬들: 'Haechandle', 더건강한: 'The Healthier',
 };
-const DISPLAY_BLANK = { 상품: 'product', 개수: 'quantity', 금액: 'budget (10,000 won units)', 개월: 'months', 브랜드: 'brand' };
-const PROMPT_BLANK = { product: '상품', quantity: '개수', amount: '금액', months: '개월', brand: '브랜드' };
+const DISPLAY_BLANK = { 상품: 'product', 개수: 'quantity', 금액: 'budget (10,000 won units)', 개월: 'months', 브랜드: 'brand', 일수: 'days' };
+const PROMPT_BLANK = { product: '상품', quantity: '개수', amount: '금액', months: '개월', brand: '브랜드', days: '일수' };
 const EN_IDEAS = englishIdeas(IDEAS);
 
 function ExampleAnswer({ text }) {
@@ -174,10 +175,10 @@ function IdeaSheet({ idea, onClose, onStart }) {
         {blanks.map((name) => (
           <div className="a-blank" key={name}>
             <input value={filled[name] ?? ''} onChange={(e) => setFilled({ ...filled, [name]: e.target.value })} maxLength={20}
-              inputMode={['개수', '금액', '개월'].includes(name) ? 'numeric' : 'text'} aria-label={DISPLAY_BLANK[name]}
-              placeholder={{ 상품: 'Enter a product', 개수: 'How many?', 금액: 'Budget in 10,000 won units', 개월: 'How many months?', 브랜드: 'Enter a brand' }[name]} />
+              inputMode={['개수', '금액', '개월', '일수'].includes(name) ? 'numeric' : 'text'} aria-label={DISPLAY_BLANK[name]}
+              placeholder={{ 상품: 'Enter a product', 개수: 'How many?', 금액: 'Budget in 10,000 won units', 개월: 'How many months?', 브랜드: 'Enter a brand', 일수: 'How many days?' }[name]} />
             <div>{BLANKS[name].map((value) => (
-              <button type="button" key={value} className={filled[name] === value ? 'on' : ''} onClick={() => setFilled({ ...filled, [name]: value })}>{BLANK_LABELS[value] ?? value}{{ 개수: '', 금액: ' × ₩10,000', 개월: ' months' }[name] ?? ''}</button>
+              <button type="button" key={value} className={filled[name] === value ? 'on' : ''} onClick={() => setFilled({ ...filled, [name]: value })}>{BLANK_LABELS[value] ?? value}{{ 개수: '', 금액: ' × ₩10,000', 개월: ' months', 일수: ' days' }[name] ?? ''}</button>
             ))}</div>
           </div>
         ))}

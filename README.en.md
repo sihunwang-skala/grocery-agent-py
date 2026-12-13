@@ -24,8 +24,8 @@ The product UI and sample requests are in Korean; English meanings are given her
 | Category | Groceries (repeat-purchase items) |
 | Target customer | Korean women aged 35\~50 who mainly shop for their household |
 | Tech stack | Python, FastAPI, Claude Agent SDK, OpenAI Responses API, React |
-| Scope | 46 grocery requests, 12 personal settings, 12 operational agent/LLM worker roles, 5 execution modes, one custom orchestrator |
-| Verification | 273/273 server tests, 16/16 UI tests, 32/33 live-model (OpenAI) scenarios, median 1.3 s over 46 typical requests (local) |
+| Scope | 66 grocery requests (46 basic, 20 added), 12 personal settings, 12 operational agent/LLM worker roles, 5 execution modes, one custom orchestrator |
+| Verification | 274/274 server tests, 16/16 UI tests, 32/33 live-model (OpenAI) scenarios, median 1.3 s over 46 typical requests (local) |
 
 ### How the requirements are met
 
@@ -42,7 +42,7 @@ The product UI and sample requests are in Korean; English meanings are given her
 
 ### Contents
 
-[Market](#1-market-and-category) | [Pain points](#2-customer-problems-and-pain-points) | [Target customer](#3-target-customer-and-personas) | [Product design](#4-product-design) | [Features](#5-core-features-and-46-grocery-ideas) | [Scenarios](#6-service-scenarios)
+[Market](#1-market-and-category) | [Pain points](#2-customer-problems-and-pain-points) | [Target customer](#3-target-customer-and-personas) | [Product design](#4-product-design) | [Features](#5-core-features-and-66-grocery-ideas) | [Scenarios](#6-service-scenarios)
 
 [Data](#7-data) | [AI agent design](#8-ai-agent-design) | [Experiments](#9-experiments-and-verification) | [Challenges](#10-challenges-and-solutions) | [Customer study](#11-customer-study-design) | [Next](#12-next-directions) | [Setup](#13-setup-and-run) | [Documents](#14-documents)
 
@@ -315,7 +315,7 @@ In ordinary shopping the customer recalls and searches for items from an empty c
 
 **The core of HistoryCart is not showing more choices but handling repeat decisions in advance and leaving only the ones needed this time.**
 
-## 5. Core features and 46 grocery ideas
+## 5. Core features and 66 grocery ideas
 
 | Feature | Implementation |
 |---|---|
@@ -327,21 +327,26 @@ In ordinary shopping the customer recalls and searches for items from an empty c
 | Visual-first UX | Photo cards, cycle visuals, price comparison, direct controls |
 | Purchase analytics | Monthly spend, frequency, past records, seasonal patterns |
 
-### Idea tab: 46 requests in 6 areas
+### Idea tab: 66 requests in 9 areas
 
 **Prompt discovery** means the customer does not have to think of what to ask. Each idea has a sample request and the values to fill in, such as a product name or an amount.
 
-| Area | Count | Examples |
-|---|---:|---|
-| Preparing groceries | 10 | Repeat items, seasonal, guests, family |
-| Editing the list | 6 | Add, remove, quantity, total |
-| Budget and saving | 9 | Budget, cutting food cost, substitutes |
-| Price comparison | 4 | Past price paid, per-item comparison |
-| Purchase history | 9 | Spend, frequency, past purchases |
-| Preferences | 8 | Brand, size, family preference, feedback |
-| **Total** | **46** | |
+| Area | Basic | Added | Total | Examples |
+|---|---:|---:|---:|---|
+| Preparing groceries | 10 | 2 | 12 | Repeat items, seasonal, guests, occasions |
+| Editing the list | 6 | 0 | 6 | Add, remove, quantity, total |
+| Budget and saving | 9 | 2 | 11 | Budget, cutting food cost, saving plan |
+| Price comparison | 4 | 1 | 5 | Past price paid, one item or the whole usual list |
+| Purchase history | 9 | 2 | 11 | Spend, frequency, period comparison |
+| Preferences | 8 | 1 | 9 | Brand, size, changing habits |
+| Market and spending analysis | 0 | 4 | 4 | Price news, why spending changed, alternatives |
+| Family tastes and meals | 0 | 4 | 4 | Differing tastes, snacks, dinners |
+| Ingredients and nutrition | 0 | 4 | 4 | Leftovers, nutrition reference values |
+| **Total** | **46** | **20** | **66** | |
 
-### All 46 requests
+Twenty requests that use the specialist agents were added to the basic 46. The response times and completion check in section 9 cover the basic 46; four representative added requests were run with a real model.
+
+### The 46 basic requests
 
 | Area | Requests |
 |---|---|
@@ -351,6 +356,19 @@ In ordinary shopping the customer recalls and searches for items from an empty c
 | Price (4) | Items that got expensive, price of this now, compare this, what is there like this |
 | History (9) | How much spent, this month, most bought ranking, most bought this year, bought this time last year, how often this time last year, how many recently, how often, when last |
 | Preferences (8) | Skip this week only, always skip a brand, keep a brand, keep brand for the child, too much last time, prefers large sizes, leave as added, why was it added |
+
+### The 20 added requests
+
+| Area | Requests |
+|---|---|
+| Preparing groceries (2) | Camping food, lunch boxes |
+| Budget and saving (2) | Monthly saving plan, where to cut food cost |
+| Price comparison (1) | Compare every frequently bought product |
+| Purchase history (2) | Compare with the previous quarter, what is bought more often |
+| Preferences (1) | How tastes have changed |
+| Market and spending analysis (4) | Effect of price news, why spending changed, alternatives for risen items, items to watch this month |
+| Family tastes and meals (4) | Dinner for differing tastes, children's snacks, weekend family dinner, a week of dinners |
+| Ingredients and nutrition (4) | Use leftovers, what is probably at home, compare two foods, pick the less salty one |
 
 The MVP focuses on judgment and list preparation. Ordering and payment, automatic history import, live price monitoring and pantry checking are later scope. Nutrition facts are reference values from an external source, and Google Calendar is a link to create an event.
 
@@ -730,9 +748,9 @@ Recommendation policy, agent quality, latency and code stability were evaluated 
 
 | Item | Result |
 |---|---|
-| Automated tests (no API calls) | **273/273 server, 16/16 UI** |
+| Automated tests (no API calls) | **274/274 server, 16/16 UI** |
 | OpenAI scenario evaluation | **32/33 passed** (31 compound conversations, 2 price events) |
-| 46 Idea-tab requests | **46/46 completed**, median **1.3 s** locally |
+| 46 basic Idea-tab requests | **46/46 completed**, median **1.3 s** locally |
 | Temporal backtesting | 100 synthetic households, 37,226 records, 797 cut points |
 
 ### 9.1 Policy comparison and product decisions
@@ -762,7 +780,7 @@ The comparison uses synthetic data. Unneeded rate is a proxy: recommended again 
 
 | Metric | Result |
 |---|---|
-| 46 Idea-tab requests | median 1.3 s, mean 5.5 s, P90 15.1 s |
+| 46 basic Idea-tab requests | median 1.3 s, mean 5.5 s, P90 15.1 s |
 | Under 3 s | 29/46 |
 | 33 OpenAI compound scenarios | 32/33 passed, median 9.6 s, P95 31.3 s |
 | Tokens per passed scenario | about 9,700 |

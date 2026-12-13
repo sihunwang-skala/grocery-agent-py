@@ -18,6 +18,8 @@ out = []
 for group, items in ideas:
     for item in items:
         import re
+        if item.get('added') and os.environ.get('SET') != 'all':    # the published timing covers the original requests
+            continue
         message = re.sub(r'\{([^}]+)\}', lambda m: FILL.get(m.group(1), '3'), item['say'])
         t0, first, events, last, error = time.time(), None, 0, None, None
         try:

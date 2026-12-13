@@ -471,3 +471,13 @@ async def test_subjects_named_in_the_sentence_start_together_without_a_planning_
     result, seen, events = await _team('team-test-09', plan)
     assert 'team-coordinator' not in [w for w, _ in seen] and seen[-1][0] == 'team-writer'
     assert any(e['type'] == 'execution_mode' and e['mode'] == 'parallel' for e in events)
+
+
+def test_a_brand_that_ends_like_a_connective_is_not_cut_in_two():
+    from server.compound import parse
+    for message in ['비비고 왕만두 매장 조사 가격이랑 비교하면 어떤지 분석해 줘', '비비고 왕만두 대신 단백질이 많은 상품을 영양정보로 비교해 줘',
+                    '비비고 왕만두 대신 나트륨이 적은 상품을 영양정보로 비교해 줘']:
+        assert parse(message) is None, message
+    two = parse('비비고 만두 빼고 김치 담아줘')
+    assert [(a, [t['word'] for t in targets]) for a, targets in two] == [('remove', ['비비고 만두']), ('add', ['김치'])]
+    assert len(parse('김치 빼고, 라면 비교해 줘')) == 2

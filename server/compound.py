@@ -57,9 +57,18 @@ def correct(word):
 def _clean(chunk):
     quantity = re.search(r'(\d+)\s*(?:개|봉|팩|병|통|캔|판|모|컵|박스|묶음)', chunk)
     word = re.sub(r'\d+\s*(?:개|봉|팩|병|통|캔|판|모|컵|박스|묶음)', ' ', chunk)
-    word = re.sub(r'(담|넣|추가|빼|제외|삭제|지워|비교|시행|해\s*줘|해줘|하고|하며|해|줘|좀|아|어|고|서)+$', '', word.strip()).strip()
+    word = word.strip()
+    while not NAME_END.search(word) and TAIL.search(word):
+        word = TAIL.sub('', word)
+    word = word.strip()
     word = re.sub(r'(은|는|을|를|도|이|가)$', '', word).strip() if len(word) > 2 else word
     return word, int(quantity.group(1)) if quantity else None
+
+
+# Words that end like a connective but are names: a sentence is not cut after them, and they keep their last letter.
+NAME_END = re.compile(r'(?:비비고|망고|도밍고|냉장고|창고|재고|참고|최고|광고)$')
+SPLIT = re.compile(r'[,，]|\s+그리고\s+|\s+및\s+|(?<=[고며])(?<!비비고)(?<!망고)(?<!도밍고)(?<!냉장고)(?<!창고)(?<!재고)(?<!참고)(?<!최고)(?<!광고)\s+')
+TAIL = re.compile(r'(담|넣|추가|빼|제외|삭제|지워|비교|시행|해\s*줘|해줘|해|줘|좀|아|어|하고|하며|고|서)$')
 
 
 def parse(message):
@@ -67,7 +76,7 @@ def parse(message):
     # A whole shopping request (budget, season, a list to prepare) is planned elsewhere.
     if re.search(r'장보기|준비|예산|%|퍼센트|줄여|값이|가격이 ', message):
         return None
-    parts = [p.strip() for p in re.split(r'[,，]|\s+그리고\s+|\s+및\s+|(?<=[고며])\s+', message) if p.strip()]
+    parts = [p.strip() for p in SPLIT.split(message) if p.strip()]
     if len(parts) < 2:
         return None
     steps, pending = [], []

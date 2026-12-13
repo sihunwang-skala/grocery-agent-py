@@ -196,3 +196,8 @@ Raw records: [initial comparison](../data/eval/arms/new-2026-12-13T15-12-02Z.jso
 ## D17. Remaining evidence and product limitations
 
 The 273 server and 16 frontend test results are reported from development; documentation changes do not rerun them. OpenAI 32/33 scenario results and the 46-request latency summary are separate earlier evaluations. Product review, precise nutrition, fresh-food quality, real pantry inventory and customer-level outcome validation remain incomplete. See [README](../README.en.md) for the eight grocery and seven personal-agent problems and evidence.
+
+## D18. Request list and sentence splitting
+- The Idea tab has 66 requests: the 46 basic ones (the timing experiment) and 20 that use the specialists, in the Korean and English screens.
+- Four of the added requests were run on Claude: camping food 6.8 s, price news 23.4 s, family dinner 17.3 s, nutrition comparison 26.6 s.
+- A sentence is not cut after a name ending like a connective (for example the brand 비비고).

@@ -57,7 +57,7 @@ async def nutrition_of(text, get=None):
             return {'found': False, 'reason': '공개 데이터에 맞는 상품이 없어요.'}
         n = hit['nutriments']
         from urllib.parse import quote
-        return {'found': True, 'word': kind[0], 'name': hit['product_name'], 'kcal': int(n['energy-kcal_100g'] + 0.5), 'protein': _round(n.get('proteins_100g')),
+        return {'found': True, 'per': '100g', 'word': kind[0], 'name': hit['product_name'], 'kcal': int(n['energy-kcal_100g'] + 0.5), 'protein': _round(n.get('proteins_100g')),
                 'salt': _round(n.get('salt_100g')), 'url': f"https://world.openfoodfacts.org/product/{quote(str(hit['code']), safe='')}"}
     except Exception:
         return {'found': False, 'reason': '영양 정보를 지금은 가져오지 못했어요.'}

@@ -223,8 +223,8 @@ function IdeaSheet({ idea, onClose, onStart }) {
               return (
                 <React.Fragment key={n}>
                   <input value={value} onChange={(e) => setFilled({ ...filled, [name]: e.target.value })} maxLength={20} size={Math.max(6, value.length + 2)} aria-label={name}
-                    inputMode={['개수', '금액', '개월', '명수'].includes(name) ? 'numeric' : 'text'}
-                    placeholder={{ 상품: '상품', 개수: '몇', 금액: '몇', 개월: '몇', 브랜드: '브랜드', 명수: '몇', 평가: '맛있었어' }[name] ?? name} />
+                    inputMode={['개수', '금액', '개월', '명수', '일수'].includes(name) ? 'numeric' : 'text'}
+                    placeholder={{ 상품: '상품', 개수: '몇', 금액: '몇', 개월: '몇', 브랜드: '브랜드', 명수: '몇', 일수: '몇', 평가: '맛있었어' }[name] ?? name} />
                   {m[2] && value.trim() ? <span>{particle(value.trim(), m[2])}</span> : null}
                 </React.Fragment>
               );
