@@ -1,5 +1,9 @@
 # Decisions
 
+[한국어](DECISIONS.ko.md)
+
+D0–D14 preserve the original design and measurements. The latest operating policy is D15–D17 below; historical statements about the scope of workers and routing are superseded there.
+
 ## D0. Architecture record
 - **Ladder:** the first sufficient rung is a schema-constrained router feeding a code-owned workflow (`talk.py` → router → `plan.py`). Judgment by a model happens only inside two bounded workers (purchase, product); everything else is code.
 - **Agent conditions, checked for those two workers:** (1) the next lookup depends on what the last one returned: partly true, so only these workers loop; (2) real lookup tools are needed: yes, all read-only; (3) trial and error is recoverable: yes, no tool changes anything outside the run and the customer's own list edits can be undone.
@@ -104,7 +108,7 @@ Tried and dropped: two product workers on half the list each (no gain), prefetch
 ### D12 addendum: long lists judged by several product workers (measured 2026-12-13)
 A request to review everything usually bought ("자주 사는 거 전부 가격 확인해서…") takes up to 20 products, split into at most four product workers of at most five each. A failed worker leaves only its own products unchecked. `ORCH_FANOUT=0` keeps one worker. That run's ceilings are raised to 12 worker calls and 90 tool calls in either set-up.
 
-| 4 requests x 3 runs, 17 or 19 products (data/eval/arms/2026-12-13T14-13-03Z.json) | one domain worker | split |
+| 4 requests x 3 runs, 17 or 19 products (../data/eval/arms/2026-12-13T14-13-03Z.json) | one domain worker | split |
 |---|---|---|
 | median seconds | 18.6 | 13.3 |
 | mean cost per run (USD) | 0.058 | 0.075 |
@@ -114,7 +118,7 @@ One single-worker run was lost to a router misreading (the router now cannot red
 ## D14. Situation requests (measured 2026-12-13)
 "손님 4명 저녁상", "아이 도시락", "캠핑" used to return the same usual list. A planner worker now decides 3 to 5 needs, one shopping worker per need searches the catalog at the same time, and code merges (refused products out, the household's usual product first, budget trimmed from the least important). `ORCH_FANOUT=0` gives one worker the whole job.
 
-| 5 situations x 3 runs (data/eval/arms/occasion-2026-12-13T14-26-53Z.json) | one worker | planner + shoppers |
+| 5 situations x 3 runs (../data/eval/arms/occasion-2026-12-13T14-26-53Z.json) | one worker | planner + shoppers |
 |---|---|---|
 | median seconds | 5.5 | 7.5 |
 | mean items | 3.9 | 4.9 |
@@ -122,3 +126,73 @@ One single-worker run was lost to a router misreading (the router now cannot red
 | runs breaking budget or a refusal | 0 | 0 |
 
 The value measured here is handling the situation at all; splitting it is slower and dearer, and its extra items (with higher totals) are not shown to be better.
+
+## D15. Current hybrid execution architecture
+
+### 8.12 Execution strategy selection and dynamic orchestration
+
+The system selects the simplest sufficient execution strategy. Clear requests follow rules; ambiguous investigation plans can use a coordinator. The same specialist roles are reused across modes.
+
+| Mode | Selection criterion | Execution |
+|---|---|---|
+| Deterministic code | Fixed lookup or explicit edit | No model call |
+| Workflow | Known task sequence and validation | Required core workers and code |
+| Single Agent | One specialist domain | One specialist |
+| Parallel Multi-Agent | Independent products or specialist investigations | Fan-out/fan-in or parallel specialists |
+| Adaptive Multi-Agent | Findings determine subsequent investigation | Coordinator, specialist tasks, validation and synthesis |
+
+### Execution optimization and controls
+
+| Mechanism | Implementation |
+|---|---|
+| Planning bypass and parallel execution | Skip initial coordination for explicit independent domains; run eligible tasks concurrently |
+| Deterministic prefetching | Resolve fixed tool arguments in code and pass results into worker context |
+| Fan-out/fan-in | Divide large product reviews across up to four workers |
+| Bounded replanning | At most two follow-up coordination rounds; report a savings shortfall instead of repeating infeasible substitution work |
+| Evidence grounding | Check observed tool sources and numeric evidence; display article provenance; select products from observed or code-supplied candidates |
+| Constraint validation | Exclude explicitly owned ingredients; check recommendation/cart consistency; compute totals and savings in code |
+| Partial results and observability | Retain verified findings when synthesis fails; trace task revisions, tool calls and usage |
+
+These controls reduce risk but do not guarantee semantic completeness. News is stored, not live-searched; actual product reviews, connected calendars, pantry quantities and exact nutrition labels are not available.
+
+For experiments, `ORCH_TEAM_SINGLE=1` selects the all-tools baseline, `ORCH_TEAM_LLM_PLAN=1` selects the former coordination path, and `ORCH_OCCASION_SPLIT=1` enables split occasion planning. Default modes follow the measured design decisions.
+
+The original D0/D2/D7 descriptions of two tool-using workers and no specialist expansion apply to the earlier implementation. The current architecture has 12 operational roles, excludes the experimental solo baseline and disabled-by-default occasion planner, and uses code-owned scheduling, permissions and termination. D3 default limits remain the base limits; large-list reviews use up to 12 worker calls and 90 tool calls, and specialist teams up to 14 worker calls and 60 tool calls. Limits are per run, not mutable shared state. The SDK handles model/tool invocation within a worker, not cross-worker orchestration.
+
+D14's split occasion planner is opt-in (`ORCH_OCCASION_SPLIT=1`); the single shopper is the default. D12's early conclusion against a separate strategy router is historical, not the current routing policy.
+
+## D16. Specialist experiments and optimization
+
+### 9.3 Single-agent vs multi-agent execution and orchestration optimization
+
+We selected requests where independent specialist investigations or result-dependent delegation might justify coordination overhead. The Python/Claude experiments distinguish the single-agent baseline, the original multi-agent implementation, the optimized implementation, and subsequent corrective runs.
+
+| Scenario | Single agent | Original multi-agent | Optimized multi-agent |
+|---|---:|---:|---:|
+| M1. Savings plan using news, spending and habits, targeting KRW 30,000/month | 22.0 s | 31.3 s | **14.8 s** |
+| M2. Family meal planning with tastes, leftovers, low sugar and budget | 29.0 s | 45.2 s | 21.6 s (initial optimization) |
+| T09. Cause of increased spending and remedies | **14.2 s** | 29.5 s | 25.7 s |
+
+| Scenario | LLM calls (single / original multi / optimized multi) | Cost (USD, same order) |
+|---|---|---|
+| M1 | 2 / 9 / 5 | 0.0597 / 0.0928 / 0.0553 |
+| M2 | 2 / 8 / 5 | 0.1092 / 0.1266 / 0.1387 |
+| T09 | 2 / 7 / 7 | 0.0490 / 0.0538 / 0.0567 |
+
+M1 initially slowed to 47.0 s despite parallel execution. Removing unnecessary follow-up delegation for the unmet savings target reduced latency to 14.8 s: 52.7% below the original team and 32.7% below the single-agent baseline. The substitution plan estimated KRW 8,300 in monthly savings, leaving a KRW 21,700 shortfall. It did not achieve the entire target.
+
+For M2, the initial single-agent explanation failed validation, while the team recommendation did not fully match the cart. After further corrections, the single-agent run took 26.7 s (2 calls, $0.1039) and the team took 26.3 s (6 calls, $0.1164). Final team latency was 41.8% below the original team. Both carts were incomplete, and product-specific sugar content remained unverified.
+
+T09 favored the single agent in latency and cost, while the team returned a more detailed explanation. This does not establish universal multi-agent superiority.
+
+Earlier experiments: reviewing 17 or 19 frequently purchased products took a median 18.6 s with one worker and 13.3 s with up to four parallel workers (four requests, three runs each; mean cost $0.058 to $0.075). For occasion-based shopping, a single worker took 5.5 s versus 7.5 s with a planner and split searches (five requests, three runs each), so single-worker execution remains the default.
+
+**Design decision:** use a single specialist for one domain, parallel execution for independent tasks, and adaptive delegation when intermediate findings determine further investigation.
+
+**Limitations:** the new M1/M2/T09 measurements are single observations per scenario; corrective runs and fallback behavior differ. Synthetic purchase histories do not establish actual household savings or satisfaction. No new model runs were performed during this documentation update.
+
+Raw records: [initial comparison](../data/eval/arms/new-2026-12-13T15-12-02Z.json), [M1 rerun](../data/eval/arms/new-2026-12-13T15-12-45Z.json), [final M2 check](../data/eval/arms/new-2026-12-13T15-24-35Z.json), [long-list comparison](../data/eval/arms/2026-12-13T14-13-03Z.json), [occasion comparison](../data/eval/arms/occasion-2026-12-13T14-26-53Z.json).
+
+## D17. Remaining evidence and product limitations
+
+The 273 server and 16 frontend test results are reported from development; documentation changes do not rerun them. OpenAI 32/33 scenario results and the 46-request latency summary are separate earlier evaluations. Product review, precise nutrition, fresh-food quality, real pantry inventory and customer-level outcome validation remain incomplete. See [README](../README.en.md) for the eight grocery and seven personal-agent problems and evidence.

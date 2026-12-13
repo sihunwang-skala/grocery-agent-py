@@ -24,7 +24,7 @@ The product UI and sample requests are in Korean; English meanings are given her
 | Category | Groceries (repeat-purchase items) |
 | Target customer | Korean women aged 35\~50 who mainly shop for their household |
 | Tech stack | Python, FastAPI, Claude Agent SDK, OpenAI Responses API, React |
-| Scope | 46 grocery requests, 12 personal settings, 12 operating agents (Claude Agent SDK workers), 5 execution modes |
+| Scope | 46 grocery requests, 12 personal settings, 12 operational agent/LLM worker roles, 5 execution modes, one custom orchestrator |
 | Verification | 273/273 server tests, 16/16 UI tests, 32/33 live-model (OpenAI) scenarios, median 1.3 s over 46 typical requests (local) |
 
 ### How the requirements are met
@@ -73,61 +73,99 @@ According to [Naver's August 2026 announcement about Kurly N Mart](https://www.n
 
 We studied the shopping behaviour of women aged 35\~50 who buy groceries for their households, together with reported experiences and UX research on personal AI agents. The goal is to reduce both the repeated decisions of shopping and the new burden of using AI.
 
-### Problems in grocery shopping
+### Problems in grocery shopping (8 pain points)
+
+The initial MVP focused on repeated purchase decisions and changing purchase conditions. Six additional grocery problems extend that scope; they overlap and should not be added as independent market sizes.
 
 #### Pain Point 1. Repeated purchase decisions
 
-Customers have to remember when and how much they bought and search for the same items again. [Research from Cornell University](https://news.cornell.edu/stories/2023/10/online-grocery-baskets-less-varied-store-carts) on about 2 million grocery trips by 4,388 households found that online baskets overlap with the previous one more than twice as much as in-store baskets, with about 10% less variety.
+[Cornell University research](https://news.cornell.edu/stories/2023/10/online-grocery-baskets-less-varied-store-carts) found, across approximately 2 million grocery trips by 4,388 households, that successive online baskets overlap more than twice as much as in-store baskets, with around 10% less variety.
 
-**Items due by their purchase cycle are placed in the cart in advance, so the customer does not restart from an empty list.**
+**Response:** prepare the next list from individual purchase cycles. For example, a kimchi product usually purchased every 14 days becomes a candidate on day 15, while recently purchased tofu can be held. Actual pantry stock must be checked by the customer.
 
-#### Pain Point 2. Comparing prices and keeping a budget
+#### Pain Point 2. Price, pack size and promotion comparisons
 
-A [study of online food purchases](https://doi.org/10.4163/jnh.2019.52.3.310) surveyed 410 adult women in Incheon and Gyeonggi. Among 109 online food buyers in their 40s, the main answers were price and quality **46.8%**, delivery convenience **27.5%**, low price **26.6%**, and lack of time due to work and childcare **25.7%**.
+A [Korean study of 410 adult women](https://doi.org/10.4163/jnh.2019.52.3.310) found that among 109 online food shoppers in their 40s, 46.8% identified price and quality, 27.5% delivery convenience, 26.6% lower prices and 25.7% time constraints. [KISDI](https://www.kisdi.re.kr/bbs/view.do?bbsSn=114862&key=m2101113055776) reported that 35.6% did not return to online grocery shopping over the next 12 weeks. A [Korean quantity-surcharge study](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002551224) identified 1,403 of 5,389 items (26.0%) with higher unit prices in larger or bundled formats. The [UK CMA unit-pricing study](https://www.gov.uk/government/publications/unit-pricing-analysis-and-consumer-research/summary-of-consumer-research-and-unit-pricing-analysis) likewise motivates unit-price comparisons.
 
-An [Edaily consumer interview](https://m3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01125046632365656) shows a working mother in her 40s spending weekends hunting discounts to buy 20\~30% cheaper. [KISDI's study of online grocery shopping](https://www.kisdi.re.kr/bbs/view.do?bbsSn=114862&key=m2101113055776) reports that 35.6% of online grocery users did not return in the following 12 weeks, and about 80% of purchases stayed offline even where online prices were lower. Price information alone does not make buying convenient.
+**Response:** compare purchase need, unit price, checkout amount and preferences; decompose spending changes into price, quantity and product mix. Live cross-store promotions and coupons are not supported. A 25% increase in the demo kimchi price is a synthetic comparison, not a live market statistic.
 
-**Alternatives consider need, unit price, the amount actually paid and family preference together.**
+#### Pain Point 3. HMR taste, quality and personal fit
 
-### Problems in using personal AI agents
+A [2022 Foods study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8949210/) of 306 Korean home-meal-replacement purchasers identified menu and taste variety and value for money as areas for improvement; satisfaction with unique taste was 2.71/5.
 
-#### Pain Point 3. Typing burden of natural-language interfaces
+**Partial response:** use explicit purchase feedback and preferences to search alternatives; frequency alone does not establish preference. Actual review analysis and taste/quality verification are not available. Example: find an alternative to dumplings that tasted too salty.
+
+#### Pain Point 4. Overbuying and food waste
+
+[Stefan et al., 2013](https://doi.org/10.1016/j.foodqual.2012.11.001), surveying 244 Romanian consumers, linked meal planning and shopping routines to self-reported food waste. The findings motivate planning, not a measured waste reduction in this product.
+
+**Partial response:** estimate likely leftovers from purchase dates, use the Meal Planner, and exclude ingredients explicitly stated to be at home. Actual quantities, expiry and waste are unknown. Example: use tofu, eggs and kimchi already at home and buy missing ingredients within KRW 30,000.
+
+#### Pain Point 5. Conflicting household preferences
+
+[Fulkerson et al., 2008](https://pubmed.ncbi.nlm.nih.gov/18375230/) reported food-related conflict on at least some days among 40.2% of a convenience sample of 107 parents of children aged 8–10.
+
+**Partial response:** the Family Coordinator interprets stated constraints and can work with the Meal Planner, Nutrition Analyst and Shopping Scout. Household satisfaction is not yet validated. Example: prepare a meal that is mild for a child and spicy for an adult.
+
+#### Pain Point 6. Comparing ingredients and nutrition
+
+A [2023 Korean study of 294 homemakers in Siheung](https://db.koreascholar.com/Article/Detail/429022) found age-related differences in nutrition-label awareness, understanding and use. This regional sample is not a population estimate.
+
+**Partial response:** retrieve public reference nutrition values and product candidates, explicitly marking unverified sugar or sodium. Exact product-label constraint verification is not complete. Example: seek a lower-sodium, high-protein alternative.
+
+#### Pain Point 7. Uncertain fresh-food quality
+
+[Kühn et al., 2020](https://doi.org/10.1016/j.jbusres.2020.05.017) studied quality concerns in online fresh-food shopping in relation to consumers' need for touch. A [Korean Rural Development Administration survey of 600 urban consumers](https://www.rda.go.kr/board/board.do?dataNo=100000778083&mode=view&prgId=day_farmprmninfoEntry) examined fresh-produce purchasing and information needs.
+
+**Unresolved:** seasonal history and stored market information can inform planning, but actual freshness, origin-specific quality and reviews cannot be verified. Example: selecting ripe, high-quality seasonal fruit requires additional evidence.
+
+#### Pain Point 8. Repurchase timing and substitution decisions
+
+[Hoang and Breugelmans, 2023](https://doi.org/10.1016/j.jretai.2022.06.006) studied substitution policies in two simulated shopping experiments involving more than 3,000 households. Past purchase history and category-relevant product attributes influenced acceptance in out-of-stock situations; this does not directly establish acceptance after a price rise.
+
+**Response:** combine individual purchase intervals, quantity, observed price, preferences and viable substitutes to decide whether to buy, hold or compare. Final decisions remain with the customer. Example: retain the child's preferred brand while finding less expensive alternatives for other items.
+
+The research supports problem hypotheses rather than measured HistoryCart customer outcomes.
+
+### Problems in using personal AI agents (7 pain points)
+
+#### Pain Point 9. Typing burden of natural-language interfaces
 
 In a [Nielsen Norman Group study](https://www.nngroup.com/articles/less-chat-more-answer/), 9 participants using 8 AI chatbots preferred getting results with little input. [Jakob Nielsen](https://jakobnielsenphd.substack.com/p/prompt-driven-ai-ux-hurts-usability) describes the burden of putting needs into words (the articulation barrier), and [research on prompt controls](https://www.nngroup.com/articles/prompt-controls-genai/) proposes interfaces that reduce it.
 
 **Compound conditions are typed in natural language; choosing products, changing quantities and editing preferences are done directly in the UI.**
 
-#### Pain Point 4. Text-only answers are hard to use
+#### Pain Point 10. Text-only answers are hard to use
 
 When prices, sizes, quantities and reasons for several products are mixed into long sentences, the customer has to search for what matters. The NN/g study also found a preference for scannable answers.
 
 **Long answers are avoided; results are shown as product images, price comparison, purchase-cycle progress bars and direct controls.**
 
-#### Pain Point 5. Explaining personal context again and again
+#### Pain Point 11. Explaining personal context again and again
 
 If history, family size, budget and brand preference are not carried into the next decision, the customer repeats them. This is a key product hypothesis for repeat purchases. In a Vogue Business survey cited by Fortune, only 2% said AI consistently understands their personal style. [Fortune on Meta Muse](https://fortune.com/2026/09/11/meta-muse-ai-shopping-agent-consumer-trust/)
 
 **12 personal settings and purchase feedback are reused, and the customer can see and edit what is stored.**
 
-#### Pain Point 6. Unwanted proactive suggestions
+#### Pain Point 12. Unwanted proactive suggestions
 
 In [TechCrunch's report on Instinct](https://techcrunch.com/2026/09/30/instincts-new-product-recommendations-are-giving-some-users-the-ick/), some users disliked product suggestions built from email and travel plans or asked to be consulted first. The more an agent acts first, the more it matters to separate the customer's intent from the agent's range of action.
 
 **The list is prepared from purchase history on the screen the customer opens. No unwanted notifications, and a price rise alone never pushes a purchase.**
 
-#### Pain Point 7. Concern about autonomous action and payment
+#### Pain Point 13. Concern about autonomous action and payment
 
 In the [Vogue Business survey cited by Fortune](https://fortune.com/2026/09/11/meta-muse-ai-shopping-agent-consumer-trust/), 72% would not give card details to AI and 31% would delegate shopping even if it understood their taste. In a [Forrester survey](https://www.forrester.com/blogs/consumers-arent-ready-to-delegate-payments-to-ai-agents/), about three quarters were uncomfortable letting AI pay even with a spending limit.
 
 **The agent judges and prepares the list; ordering, payment and the final decision stay with the customer.**
 
-#### Pain Point 8. Reliability of results
+#### Pain Point 14. Reliability of results
 
 In an [Electronic Times hands-on](https://m.etnews.com/20261127000004), a shampoo order went through but the order number was reported wrongly. A natural answer is not enough; the requested work must actually be applied.
 
 **Compound requests are split, and product IDs, prices, quantities, budget, exclusions and tool permissions are checked in code.**
 
-#### Pain Point 9. Unnecessary model calls and latency
+#### Pain Point 15. Unnecessary model calls and latency
 
 Sending a simple price lookup or cart edit through an LLM adds waiting time and cost.
 
@@ -396,24 +434,27 @@ Instead of sending everything to an LLM, work is split by its nature and failure
 
 ```mermaid
 flowchart TB
-  subgraph FE["Frontend: React"]
-    C["Customer App"]
-    A["Admin Console"]
-  end
-  C --> API
-  A --> API
-  API["Python API<br/>FastAPI / SSE"]
-  API --> D["Deterministic<br/>Fast Path"]
-  API --> O["Custom<br/>Orchestrator"]
-  O --> W["Intent / Purchase<br/>Product Workers"]
-  W --> AD["Runtime<br/>Adapter"]
-  AD --> CL["Claude<br/>Agent SDK"]
-  AD --> OA["OpenAI<br/>Responses API"]
-  W --> G["Scoped Tool<br/>Authorization"]
-  G --> DATA[("Purchase History / Memory<br/>Catalog / Reference Prices")]
+  UI["React customer app / admin console"] --> API["FastAPI / SSE"]
+  API --> O["Custom Orchestrator / Rule-based Routing"]
+  O --> D["Deterministic Code"]
+  O --> W["Workflow"]
+  O --> S["Single Agent"]
+  O --> P["Parallel Multi-Agent"]
+  O --> A["Adaptive Multi-Agent"]
+  W --> POOL["Shared Worker Pool: 3 core + 7 specialist + 2 coordination roles"]
+  S --> POOL
+  P --> POOL
+  A --> POOL
+  POOL --> R["Runtime Adapter"]
+  R --> CL["Claude Agent SDK (default)"]
+  R --> OA["OpenAI Responses API"]
+  POOL --> G["Scoped Tools"]
+  G --> DATA[("History / Memory / Catalog / Reference Data")]
   D --> DATA
-  W --> V["Validation<br/>Replanning"]
+  POOL --> V["Validation / Synthesis"]
   V -.-> O
+  D --> OUT["Response / Shopping List"]
+  V --> OUT
 ```
 
 The Claude Agent SDK is the default runtime. An adapter lets the same worker definitions run on the OpenAI Responses API with `AI_PROVIDER=openai`.
@@ -454,6 +495,45 @@ sequenceDiagram
 
 A request that names a product runs the purchase pattern worker first, because it may set that product's count. `ORCH_PARALLEL=0` always runs them in order; `ORCH_FAST_ROUTE=0` sends every sentence to the request analysis worker.
 
+#### Specialist collaboration: parallel and adaptive execution
+
+```mermaid
+sequenceDiagram
+  actor U as Customer
+  participant O as Orchestrator
+  participant C as Coordinator
+  participant A as Specialist A
+  participant B as Specialist B
+  participant S as Synthesizer
+  U->>O: Compound request
+  alt Explicit independent domains
+    O->>O: Build tasks from rules
+  else Result-dependent investigation
+    O->>C: Select specialist tasks
+    C-->>O: Task plan
+  end
+  O->>O: Prefetch fixed lookups
+  par Independent task A
+    O->>A: Task and context
+    A-->>O: Findings
+  and Independent task B if needed
+    O->>B: Task and context
+    B-->>O: Findings
+  end
+  O->>O: Check evidence and constraints
+  opt Additional work needed
+    O->>C: Findings and unmet conditions
+    C-->>O: Follow-up tasks or stop
+    O->>A: Delegate affected task
+    A-->>O: Additional findings
+  end
+  O->>S: Findings and selected products
+  S-->>O: Answer
+  O-->>U: Validated result or partial result
+```
+
+A single domain uses its specialist alone. Coordinated follow-up decisions are bounded to two rounds; the diagram depicts a representative path.
+
 ### 8.3 Task dependencies
 
 ```mermaid
@@ -470,6 +550,29 @@ flowchart TB
 
 Predictable order is a DAG; tasks a request does not need are recorded as `skipped`. When a list is prepared, `history` and `offers` run side by side. A price check or substitute request can skip history analysis.
 
+#### Specialist dynamic task graph
+
+```mermaid
+flowchart TB
+  R["Execution strategy"] --> S["Single specialist"]
+  R --> P["Rule-based plan"]
+  R --> C["Coordinator"]
+  P --> A["Specialist A"]
+  P --> B["Specialist B"]
+  C --> A
+  C --> B
+  A --> V["Evidence / constraint check"]
+  B --> V
+  V --> F{"Further work needed?"}
+  F -->|Yes| N["Add bounded follow-up tasks"]
+  N --> V
+  F -->|No| W["Synthesizer / Fallback"]
+  S --> X["Result"]
+  W --> X
+```
+
+New tasks extend the execution plan without introducing cyclic dependencies in the actual DAG.
+
 ### 8.4 Workers and tool permissions
 
 | Worker | Responsibility | Tools |
@@ -477,6 +580,22 @@ Predictable order is a DAG; tasks a request does not need are recorded as `skipp
 | Intent | Extract intent and constraints | none |
 | Purchase | Repurchase candidates and patterns | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` |
 | Product | Lookup, price comparison, substitutes | `get_product_offer`, `search_products`, `get_price_history`, `find_substitutes` |
+
+#### Additional specialist and coordination roles
+
+| Worker | Responsibility | Tools |
+|---|---|---|
+| Market Researcher | Stored articles, observed prices and survey references | `read_news`, `get_price_changes`, `get_survey_price` |
+| Spending Analyst | Price, quantity and product-mix decomposition | `get_monthly_spending`, `compare_spending` |
+| Preference Analyst | Purchase habits and explicit preferences | `get_habits`, `get_saved_preferences` |
+| Family Coordinator | Conflicting household constraints and product candidates | `get_habits`, `get_saved_preferences`, `search_products` |
+| Meal Planner | Estimated leftovers and missing ingredients | `get_probably_at_home`, `search_products` |
+| Nutrition Analyst | Public reference nutrition and product candidates | `get_nutrition`, `search_products` |
+| Shopping Scout | Product search and judgment of code-supplied substitution candidates | `search_products` for search mode; no tool for candidate judgment |
+| Coordinator | Select and propose follow-up tasks | none |
+| Synthesizer | Consolidate evidence and selected products | none |
+
+The 12 operational roles include three core workers, seven specialists and two coordination/synthesis roles. Intent, Coordinator and Synthesizer are model-call roles rather than independent tool-using agents. Parallel instances do not count as new roles. The disabled-by-default occasion planner and experimental all-tools single baseline are excluded from the operational count.
 
 [contracts.py](server/orchestrator/contracts.py) restricts each delegated task further. Models are chosen per worker by difficulty; see [workers.py](server/workers.py) and [adapters](server/adapters/).
 
@@ -550,8 +669,8 @@ Task state, conversation context, purchase and feedback history, product and pri
 | Overall order (analysis → purchase analysis, season and prices → check) | Code (DAG) | The order is known, so cost limits and failure points are predictable and testable |
 | Understanding what the customer means | Model | Phrasing varies too much for rules |
 | Which tools to call and which substitute fits | Model (within allowlist and call, token and cost limits) | The needed lookups differ by product and situation |
-| A failed check | Replan once | A retry limit keeps cost and time predictable |
-| Splitting several requests in one sentence | Code (rules) | Faster and nothing is dropped |
+| A failed check | Bounded workflow replanning; up to two specialist follow-up decisions | A retry limit keeps cost and time predictable |
+| Splitting several requests in one sentence | Code (rules) | Reduces avoidable calls and the risk of dropped conditions |
 | Lookups such as last year's purchases, price rises, seasonal items, reasons | Code answers directly | No model call, about 1 s, exact values |
 | Totals, budget, cycles, permissions | Code | Must be the same every time |
 
@@ -577,60 +696,33 @@ The next purchase is estimated from the median of the last 6 intervals and recen
 
 [Execution graph and traces](http://localhost:8787/admin#traces)
 
-### 8.12 Execution modes and specialist agents
+### 8.12 Execution strategy selection and dynamic orchestration
 
-The execution mode follows the nature of the request. Clear requests are decided by rules; only a request the rules cannot place is judged by the coordinator. The chosen mode and its reason appear in the Admin Console trace.
+The system selects the simplest sufficient execution strategy. Clear requests follow rules; ambiguous investigation plans can use a coordinator. The same specialist roles are reused across modes.
 
-| Mode | Requests | Who runs |
+| Mode | Selection criterion | Execution |
 |---|---|---|
-| Code | Sentences the rules handle completely | No model call |
-| Workflow | Preparing the list, checking prices | Request analysis, purchase pattern, product price |
-| Single Agent | A situation (camping, lunch boxes), research on one subject | One worker |
-| Parallel Multi-Agent | Reviewing every frequently bought product; plans whose sentence names several areas | Product workers or specialists in parallel |
-| Adaptive Multi-Agent | Requests such as cause analysis, where the findings decide the next step | Specialists chosen by the coordinator |
+| Deterministic code | Fixed lookup or explicit edit | No model call |
+| Workflow | Known task sequence and validation | Required core workers and code |
+| Single Agent | One specialist domain | One specialist |
+| Parallel Multi-Agent | Independent products or specialist investigations | Fan-out/fan-in or parallel specialists |
+| Adaptive Multi-Agent | Findings determine subsequent investigation | Coordinator, specialist tasks, validation and synthesis |
 
-```mermaid
-flowchart TB
-  T["Coordinator: who looks"] --> A["Specialists in parallel"]
-  A --> R["Coordinator: what comes next"]
-  R -->|more needed| A
-  R -->|enough| W["Writer"]
-  W --> C["Code checks: figures, products, budget"]
-```
+#### Execution optimization and controls
 
-| Specialist | Responsibility | Tools |
-|---|---|---|
-| Market research | Stored news, price changes, store survey prices | `read_news`, `get_price_changes`, `get_survey_price` |
-| Spending analysis | Change split into price, quantity and products | `get_monthly_spending`, `compare_spending` |
-| Preference analysis | Changes in habits and saved preferences | `get_habits`, `get_saved_preferences` |
-| Household coordination | Conflicting conditions in the family | `get_habits`, `get_saved_preferences`, `search_products` |
-| Meals and leftovers | What is probably left and what is missing | `get_probably_at_home`, `search_products` |
-| Nutrition | Reference values from public food data | `get_nutrition`, `search_products` |
-| Product scout | Search and suitability of substitutes | `search_products` |
+| Mechanism | Implementation |
+|---|---|
+| Planning bypass and parallel execution | Skip initial coordination for explicit independent domains; run eligible tasks concurrently |
+| Deterministic prefetching | Resolve fixed tool arguments in code and pass results into worker context |
+| Fan-out/fan-in | Divide large product reviews across up to four workers |
+| Bounded replanning | At most two follow-up coordination rounds; report a savings shortfall instead of repeating infeasible substitution work |
+| Evidence grounding | Check observed tool sources and numeric evidence; display article provenance; select products from observed or code-supplied candidates |
+| Constraint validation | Exclude explicitly owned ingredients; check recommendation/cart consistency; compute totals and savings in code |
+| Partial results and observability | Retain verified findings when synthesis fails; trace task revisions, tool calls and usage |
 
-- The system runs 12 operating agents: intent, purchase pattern, product and price, coordinator, writer and the seven specialists above.
-- A plan request whose sentence names the areas starts those specialists at once, with no planning call.
-- Data whose lookup the sentence already settles is read by code and handed to the specialist.
-- Preparing the list runs purchase analysis and price checking side by side; a sentence with one fixed meaning starts without an analysis call.
-- Reviewing every frequently bought product is split across up to four product workers running at once.
-- The coordinator adds at most two follow-up rounds. A missed budget is sent back with its reason; the shortfall of a saving target is computed and stated by code.
-- A finding is used only when the tool it names was read and holds its figures. Articles are shown with source and date.
-- A product is chosen only from this run's search results or from candidates the code handed over; food said to be at home is left out.
-- Products the answer suggests match the cart; the list of added items, savings and totals are produced by code.
-- On screen, items needed soon and items left out as recently bought are folded to a count and open on click.
+These controls reduce risk but do not guarantee semantic completeness. News is stored, not live-searched; actual product reviews, connected calendars, pantry quantities and exact nutrition labels are not available.
 
-#### Measured change in specialist collaboration
-
-Before and after starting the named specialists at once and reading fixed lookups in code (Claude Sonnet).
-
-| Request | Response time | Model calls |
-|---|---|---|
-| Savings plan from price news, spending and buying habits | 31.3 s → **14.8 s** | 9 → **5** |
-| Family dinner plan with tastes, leftovers, low sugar and a budget | 45.2 s → **26.3 s** | 8 → **6** |
-
-- Limitation: each request was measured once, so results can vary with model and network conditions.
-- Task completeness: for the family dinner request, the cart does not hold every ingredient of the suggested meal, and sugar content is not verified.
-
+For experiments, `ORCH_TEAM_SINGLE=1` selects the all-tools baseline, `ORCH_TEAM_LLM_PLAN=1` selects the former coordination path, and `ORCH_OCCASION_SPLIT=1` enables split occasion planning. Default modes follow the measured design decisions.
 
 ## 9. Experiments and verification
 
@@ -689,6 +781,36 @@ The 46 requests ran once each in a new session on a local server with the OpenAI
 | Saving | 13.3 s |
 
 The 33 live scenarios are checked against AI-written expected results on answer, tool choice, refusal and cost/steps. Maximum time was 32.6 s. Automated tests make no API calls; completion events are judged separately from answer accuracy.
+
+### 9.3 Single-agent vs multi-agent execution and orchestration optimization
+
+We selected requests where independent specialist investigations or result-dependent delegation might justify coordination overhead. The Python/Claude experiments distinguish the single-agent baseline, the original multi-agent implementation, the optimized implementation, and subsequent corrective runs.
+
+| Scenario | Single agent | Original multi-agent | Optimized multi-agent |
+|---|---:|---:|---:|
+| M1. Savings plan using news, spending and habits, targeting KRW 30,000/month | 22.0 s | 31.3 s | **14.8 s** |
+| M2. Family meal planning with tastes, leftovers, low sugar and budget | 29.0 s | 45.2 s | 21.6 s (initial optimization) |
+| T09. Cause of increased spending and remedies | **14.2 s** | 29.5 s | 25.7 s |
+
+| Scenario | LLM calls (single / original multi / optimized multi) | Cost (USD, same order) |
+|---|---|---|
+| M1 | 2 / 9 / 5 | 0.0597 / 0.0928 / 0.0553 |
+| M2 | 2 / 8 / 5 | 0.1092 / 0.1266 / 0.1387 |
+| T09 | 2 / 7 / 7 | 0.0490 / 0.0538 / 0.0567 |
+
+M1 initially slowed to 47.0 s despite parallel execution. Removing unnecessary follow-up delegation for the unmet savings target reduced latency to 14.8 s: 52.7% below the original team and 32.7% below the single-agent baseline. The substitution plan estimated KRW 8,300 in monthly savings, leaving a KRW 21,700 shortfall. It did not achieve the entire target.
+
+For M2, the initial single-agent explanation failed validation, while the team recommendation did not fully match the cart. After further corrections, the single-agent run took 26.7 s (2 calls, $0.1039) and the team took 26.3 s (6 calls, $0.1164). Final team latency was 41.8% below the original team. Both carts were incomplete, and product-specific sugar content remained unverified.
+
+T09 favored the single agent in latency and cost, while the team returned a more detailed explanation. This does not establish universal multi-agent superiority.
+
+Earlier experiments: reviewing 17 or 19 frequently purchased products took a median 18.6 s with one worker and 13.3 s with up to four parallel workers (four requests, three runs each; mean cost $0.058 to $0.075). For occasion-based shopping, a single worker took 5.5 s versus 7.5 s with a planner and split searches (five requests, three runs each), so single-worker execution remains the default.
+
+**Design decision:** use a single specialist for one domain, parallel execution for independent tasks, and adaptive delegation when intermediate findings determine further investigation.
+
+**Limitations:** the new M1/M2/T09 measurements are single observations per scenario; corrective runs and fallback behavior differ. Synthetic purchase histories do not establish actual household savings or satisfaction. No new model runs were performed during this documentation update.
+
+Raw records: [initial comparison](data/eval/arms/new-2026-12-13T15-12-02Z.json), [M1 rerun](data/eval/arms/new-2026-12-13T15-12-45Z.json), [final M2 check](data/eval/arms/new-2026-12-13T15-24-35Z.json), [long-list comparison](data/eval/arms/2026-12-13T14-13-03Z.json), [occasion comparison](data/eval/arms/occasion-2026-12-13T14-26-53Z.json).
 
 ## 10. Challenges and solutions
 
@@ -806,4 +928,5 @@ Overview, Execution Traces, Data & Evaluation and Users & Personas are viewable.
 
 | Document | Content |
 |---|---|
-| [Design decisions](docs/DECISIONS.md) | Orchestration structure, autonomy, limits, end states |
+| [Design decisions (English)](docs/DECISIONS.md) | Orchestration, autonomy, limits, end states and follow-up experiments |
+| [Design decisions (Korean)](docs/DECISIONS.ko.md) | Korean design decision record |
