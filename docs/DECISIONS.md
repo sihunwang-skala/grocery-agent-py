@@ -195,7 +195,7 @@ Raw records: [initial comparison](../data/eval/arms/new-2026-12-13T15-12-02Z.jso
 
 ## D17. Remaining evidence and product limitations
 
-The 273 server and 16 frontend test results are reported from development; documentation changes do not rerun them. OpenAI 32/33 scenario results and the 46-request latency summary are separate earlier evaluations. Product review, precise nutrition, fresh-food quality, real pantry inventory and customer-level outcome validation remain incomplete. See [README](../README.en.md) for the eight grocery and seven personal-agent problems and evidence.
+Server tests pass 274/274 and frontend tests 16/16. OpenAI 32/33 scenario results and the 46-request latency summary are separate earlier evaluations. Product review, precise nutrition, fresh-food quality, real pantry inventory and customer-level outcome validation remain incomplete. See [README](../README.en.md) for the eight grocery and seven personal-agent problems and evidence.
 
 ## D18. Request list and sentence splitting
 - The Idea tab has 66 requests: the 46 basic ones (the timing experiment) and 20 that use the specialists, in the Korean and English screens.

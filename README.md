@@ -931,6 +931,7 @@ T09는 Single Agent가 시간과 비용에서 유리했고 Multi-Agent는 원인
 | LLM의 비결정성, 응답 지연 및 비용 | Deterministic Fast Path, 구조화된 출력, 제한적 Agent 실행과 코드 검증 적용 |
 | 자율성과 실행 안전성 | Delegation Contract, Tool Permission, 실행 예산, Loop Guard, Trust Level 및 Checkpoint 적용 |
 | 개인화와 고객 통제권 | 단기 제외와 장기 선호를 구분하고 명시적인 피드백만 저장하며 수정 및 취소 기능 제공 |
+| 제한된 개발 일정 | 개인 프로젝트 병행, 코로나19 감염 및 과제 일정 중복으로 초기 개발 시간이 제한적이었으며, 이후 제품 고도화에 추가 시간을 투자했습니다. |
 
 ### Pain Point별 개선 전후
 

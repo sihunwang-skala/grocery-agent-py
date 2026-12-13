@@ -847,6 +847,7 @@ Reducing the decision burden requires that results are easy to check and edit. A
 | LLM non-determinism, latency and cost | Fast path, structured output, bounded agents, code checks |
 | Autonomy and safety | Delegation contracts, tool permissions, run budgets, loop guard, trust levels, checkpoints |
 | Personalization and control | One-off versus lasting preferences; only explicit feedback stored, editable and reversible |
+| Limited development schedule | Working alongside a personal project, a COVID-19 infection and overlapping assignment schedules limited early development time; more time was then invested in improving the product. |
 
 ### Before and after by pain point
 
