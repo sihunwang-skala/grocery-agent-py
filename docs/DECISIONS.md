@@ -83,7 +83,7 @@ A repeated or looping tool call is refused to the model (loop guard, D3); it doe
 
 The stream keeps `done` and `failed`; the result keeps `partial` as a flag; `blockedBy` and `completedWork` are added beside them. The screen never shows a non-`completed` end as complete.
 
-## D12. Workers side by side (measured 2026-12-13)
+## D12. Workers side by side
 Question: what do two workers give that one domain worker with every tool does not, and where can the order be shortened safely?
 
 Decision
@@ -105,7 +105,7 @@ So: side by side removes most of the gap to the single arm but is not faster tha
 
 Tried and dropped: two product workers on half the list each (no gain), prefetched offers and substitutes (slower, different decisions), thinking off and low effort (no clear gain).
 
-### D12 addendum: long lists judged by several product workers (measured 2026-12-13)
+### D12 addendum: long lists judged by several product workers
 A request to review everything usually bought ("자주 사는 거 전부 가격 확인해서…") takes up to 20 products, split into at most four product workers of at most five each. A failed worker leaves only its own products unchecked. `ORCH_FANOUT=0` keeps one worker. That run's ceilings are raised to 12 worker calls and 90 tool calls in either set-up.
 
 | 4 requests x 3 runs, 17 or 19 products (../data/eval/arms/2026-12-13T14-13-03Z.json) | one domain worker | split |
@@ -115,7 +115,7 @@ A request to review everything usually bought ("자주 사는 거 전부 가격 
 
 One single-worker run was lost to a router misreading (the router now cannot redirect a list review; either set-up could have hit it). Decisions were KEEP or CONFIRM in both set-ups; no run proposed a substitute on this data. A worker failing was tested by injection, not observed live.
 
-## D14. Situation requests (measured 2026-12-13)
+## D14. Situation requests
 "손님 4명 저녁상", "아이 도시락", "캠핑" used to return the same usual list. A planner worker now decides 3 to 5 needs, one shopping worker per need searches the catalog at the same time, and code merges (refused products out, the household's usual product first, budget trimmed from the least important). `ORCH_FANOUT=0` gives one worker the whole job.
 
 | 5 situations x 3 runs (../data/eval/arms/occasion-2026-12-13T14-26-53Z.json) | one worker | planner + shoppers |
