@@ -1,0 +1,107 @@
+{
+ "at": "2026-12-10T11:59:42.846Z",
+ "provider": "claude",
+ "passed": 0,
+ "total": 1,
+ "partial": true,
+ "usage": {
+  "input": 0,
+  "output": 0,
+  "costUsd": 0
+ },
+ "humanReviewed": false,
+ "code": "f2a67ed679a8",
+ "rows": [
+  {
+   "id": "g13",
+   "user": "mikyung",
+   "topic": "직전 말 참조",
+   "message": "아까 말한 거 이번 주엔 빼 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: worker failed: success"
+   ],
+   "seconds": 5.3,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "worker failed: success",
+    "worker failed: success"
+   ],
+   "usage": {
+    "input": 0,
+    "output": 0,
+    "costUsd": 0
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "retry",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_error",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "failed"
+    }
+   ]
+  }
+ ]
+}

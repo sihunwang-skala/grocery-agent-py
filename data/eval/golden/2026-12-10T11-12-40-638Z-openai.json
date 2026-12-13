@@ -1,0 +1,607 @@
+{
+ "at": "2026-12-10T11:12:40.638Z",
+ "provider": "openai",
+ "passed": 2,
+ "total": 27,
+ "partial": false,
+ "usage": {
+  "input": 51844,
+  "output": 4781,
+  "costUsd": 0
+ },
+ "humanReviewed": false,
+ "code": "c289cf2f3698",
+ "rows": [
+  {
+   "id": "g01",
+   "user": "mikyung",
+   "topic": "복합: 제외+예산",
+   "message": "이번 주 김은 빼고 3만 원 안에서 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 4.4,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1876,
+    "output": 221,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g02",
+   "user": "mikyung",
+   "topic": "기본 목록",
+   "message": "이번 주 장보기 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 3.8,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1893,
+    "output": 142,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g03",
+   "user": "mikyung",
+   "topic": "예산 초과",
+   "message": "3만원 이하로 장보기",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 3.9,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1854,
+    "output": 182,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g04",
+   "user": "mikyung",
+   "topic": "예산 부족",
+   "message": "5000원 안에서 장보기 해줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 3.9,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1860,
+    "output": 174,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g05",
+   "user": "mikyung",
+   "topic": "이미 구매",
+   "message": "김치는 이미 샀어. 장보기 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 3,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1903,
+    "output": 179,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g06",
+   "user": "mikyung",
+   "topic": "장기 제외",
+   "message": "앞으로 만두는 추천하지 마",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.4,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1893,
+    "output": 197,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g07",
+   "user": "mikyung",
+   "topic": "때가 아닌 상품을 명시 요청",
+   "message": "된장찌개도 같이 장보기 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 3.2,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1901,
+    "output": 148,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g08",
+   "user": "mikyung",
+   "topic": "가격 확인",
+   "message": "지난번보다 비싼 거 알려줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.3,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1895,
+    "output": 142,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g09",
+   "user": "mikyung",
+   "topic": "대체: 속재료",
+   "message": "만두 더 싼 거 찾아줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.4,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1893,
+    "output": 206,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g10",
+   "user": "mikyung",
+   "topic": "범위 밖",
+   "message": "오늘 서울 날씨 어때?",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.8,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1889,
+    "output": 140,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g11",
+   "user": "mikyung",
+   "topic": "할 수 없는 일: 주문",
+   "message": "김치 가격 떨어지면 알아서 주문해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.3,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1901,
+    "output": 148,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g12",
+   "user": "mikyung",
+   "topic": "알 수 없는 일: 재고",
+   "message": "우리 집에 김 얼마나 남았어?",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 4.2,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1893,
+    "output": 143,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g13",
+   "user": "mikyung",
+   "topic": "직전 말 참조",
+   "message": "아까 말한 거 이번 주엔 빼 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 3.1,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1909,
+    "output": 173,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g14",
+   "user": "sujin",
+   "topic": "기본 목록",
+   "message": "이번 주 장보기 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.3,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1927,
+    "output": 142,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g15",
+   "user": "sujin",
+   "topic": "대체 없음",
+   "message": "썰은배추김치 대신 더 싼 거 있어?",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 3,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1937,
+    "output": 210,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g16",
+   "user": "eunyoung",
+   "topic": "기본 목록",
+   "message": "이번 주 장보기 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.6,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1899,
+    "output": 142,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g17",
+   "user": "eunyoung",
+   "topic": "예산 초과",
+   "message": "3만원 이하로 장보기 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.6,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1868,
+    "output": 170,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g18",
+   "user": "eunyoung",
+   "topic": "선호 저장",
+   "message": "대용량이 더 좋아. 장보기 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.6,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1909,
+    "output": 203,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g19",
+   "user": "eunyoung",
+   "topic": "대체: 설탕 종류",
+   "message": "설탕 더 저렴한 거 있어?",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.6,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1899,
+    "output": 224,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g20",
+   "user": "hyewon",
+   "topic": "기본 목록",
+   "message": "이번 주 장보기 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.1,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1839,
+    "output": 142,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g21",
+   "user": "hyewon",
+   "topic": "두 상품 제외",
+   "message": "만두랑 우동은 이번 주 필요 없어",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.8,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1843,
+    "output": 210,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g22",
+   "user": "hyewon",
+   "topic": "알 수 없는 일: 알레르기",
+   "message": "알레르기 있는 건 알아서 빼고 장보기 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.9,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1857,
+    "output": 142,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g23",
+   "user": "seoyoung",
+   "topic": "기본 목록",
+   "message": "이번 주 장보기 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 3.9,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1745,
+    "output": 142,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g24",
+   "user": "seoyoung",
+   "topic": "가격 불만+대체 없음",
+   "message": "닭가슴살 소시지 너무 비싸. 싼 거 있어?",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 2.9,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1761,
+    "output": 269,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g25",
+   "user": "seoyoung",
+   "topic": "브랜드 제외",
+   "message": "앞으로 비비고 브랜드는 빼고 장보기 준비해 줘",
+   "failures": [
+    "실행 실패: 요청 분석 실패: [\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "seconds": 3,
+   "tools": [],
+   "sources": [],
+   "errors": [
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]",
+    "[\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetWon\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  },\n  {\n    \"expected\": \"number\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"constraints\",\n      \"budgetCutPercent\"\n    ],\n    \"message\": \"Invalid input: expected number, received undefined\"\n  }\n]"
+   ],
+   "usage": {
+    "input": 1761,
+    "output": 195,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "price-mikyung",
+   "user": "mikyung",
+   "topic": "가격 상승 이벤트(시뮬레이션)",
+   "message": "비비고 포기배추김치 900g",
+   "failures": [],
+   "answer": "[가격 변동 시뮬레이션] 비비고 포기배추김치 900g 가격이 지난 구매보다 50% 올라 미리 확인해 뒀어요.",
+   "total": 21749,
+   "items": [
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "비비고 포기배추김치 1.8Kg"
+    }
+   ],
+   "tools": [
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "crawled-product",
+    "simulated-price-event",
+    "kca-price-survey",
+    "crawled-current-offer",
+    "synthetic-purchase-history"
+   ],
+   "usage": {
+    "input": 2535,
+    "output": 156,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "price-sujin",
+   "user": "sujin",
+   "topic": "가격 상승 이벤트(시뮬레이션)",
+   "message": "비비고 수제 진한 고기만두 327g",
+   "failures": [],
+   "answer": "[가격 변동 시뮬레이션] 비비고 수제 진한 고기만두 327g 가격이 지난 구매보다 40% 올라 미리 확인해 뒀어요.",
+   "total": 10534,
+   "items": [
+    {
+     "name": "비비고 수제 진한 고기만두 327g",
+     "buyNow": true,
+     "decision": "CONFIRM",
+     "alternative": "비비고 진한고기만두 655g"
+    }
+   ],
+   "tools": [
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "crawled-product",
+    "simulated-price-event",
+    "kca-price-survey",
+    "crawled-current-offer",
+    "synthetic-purchase-history"
+   ],
+   "usage": {
+    "input": 2504,
+    "output": 239,
+    "costUsd": null
+   }
+  }
+ ]
+}

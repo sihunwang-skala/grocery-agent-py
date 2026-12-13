@@ -1,0 +1,23 @@
+{
+  "name": "personal-grocery-agent-web",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "React screens only. The server, agent, crawler and tests are Python (see README.md).",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "vite",
+    "build": "vite build",
+    "test": "node --test tests/frontend/*.test.js"
+  }
+}

@@ -1,0 +1,97 @@
+{
+ "at": "2026-12-10T11:59:59.255Z",
+ "provider": "openai",
+ "passed": 1,
+ "total": 1,
+ "partial": true,
+ "usage": {
+  "input": 897,
+  "output": 104,
+  "costUsd": 0
+ },
+ "humanReviewed": false,
+ "code": "aa88f177592e",
+ "rows": [
+  {
+   "id": "g13",
+   "user": "mikyung",
+   "topic": "직전 말 참조",
+   "message": "아까 말한 거 이번 주엔 빼 줘",
+   "failures": [],
+   "intent": "feedback_only",
+   "saved": [
+    "skip_once"
+   ],
+   "answer": "말씀하신 내용을 저장했고 다음 추천에 반영할게요.",
+   "total": 0,
+   "items": [],
+   "seconds": 2.1,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 897,
+    "output": 104,
+    "costUsd": null
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "feedback_only"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  }
+ ]
+}

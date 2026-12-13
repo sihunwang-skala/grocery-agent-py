@@ -1,0 +1,89 @@
+{
+ "synthetic": true,
+ "note": "가상 이력에서 측정한 값입니다. 생성 규칙을 얼마나 따라가는지를 보여줄 뿐, 실제 고객에 대한 성능이 아닙니다.",
+ "users": 100,
+ "transactions": 37226,
+ "horizonDays": 14,
+ "k": 5,
+ "cutDates": [
+  "2026-11-26",
+  "2026-11-12",
+  "2026-10-29",
+  "2026-10-15",
+  "2026-10-01",
+  "2026-09-17",
+  "2026-09-03",
+  "2026-08-20"
+ ],
+ "evaluations": 797,
+ "candidateRecall": 1,
+ "timingMaeDays": 9.223,
+ "methods": [
+  {
+   "name": "A. 마지막 구매 + 전체 중앙 간격",
+   "precision": 0.578,
+   "recall": 0.407,
+   "ndcg": 0.485,
+   "unnecessaryRate": 0.004,
+   "listSize": 3.335,
+   "emptyRate": 0.021,
+   "seasonalRecall": 0.433,
+   "seasonalCases": 52
+  },
+  {
+   "name": "B. 최근 90일 구매 횟수",
+   "precision": 0.611,
+   "recall": 0.681,
+   "ndcg": 0.751,
+   "unnecessaryRate": 0.232,
+   "listSize": 4.999,
+   "emptyRate": 0,
+   "seasonalRecall": 0.135,
+   "seasonalCases": 52
+  },
+  {
+   "name": "C. 전체 기간 구매 횟수",
+   "precision": 0.58,
+   "recall": 0.649,
+   "ndcg": 0.717,
+   "unnecessaryRate": 0.169,
+   "listSize": 5,
+   "emptyRate": 0,
+   "seasonalRecall": 0.058,
+   "seasonalCases": 52
+  },
+  {
+   "name": "D. 앱 규칙 (최근 주기 + 구매량 + 중단 추정)",
+   "precision": 0.662,
+   "recall": 0.349,
+   "ndcg": 0.462,
+   "unnecessaryRate": 0,
+   "listSize": 2.496,
+   "emptyRate": 0.063,
+   "seasonalRecall": 0.404,
+   "seasonalCases": 52
+  },
+  {
+   "name": "E. D + 전년 같은 시기",
+   "precision": 0.625,
+   "recall": 0.357,
+   "ndcg": 0.467,
+   "unnecessaryRate": 0.012,
+   "listSize": 2.699,
+   "emptyRate": 0.046,
+   "seasonalRecall": 0.904,
+   "seasonalCases": 52
+  },
+  {
+   "name": "F. D + 유사 소비자(빈자리만)",
+   "precision": 0.331,
+   "recall": 0.349,
+   "ndcg": 0.462,
+   "unnecessaryRate": 0,
+   "listSize": 5,
+   "emptyRate": 0,
+   "seasonalRecall": 0.404,
+   "seasonalCases": 52
+  }
+ ]
+}

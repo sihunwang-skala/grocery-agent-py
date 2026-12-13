@@ -1,0 +1,6852 @@
+{
+ "at": "2026-12-11T14:49:45.585Z",
+ "provider": "claude",
+ "passed": 28,
+ "total": 28,
+ "partial": false,
+ "usage": {
+  "input": 533350,
+  "output": 56567,
+  "costUsd": 0.581818475
+ },
+ "humanReviewed": false,
+ "code": "e7fbe343da98",
+ "rows": [
+  {
+   "id": "g01",
+   "user": "mikyung",
+   "topic": "복합: 제외+예산",
+   "message": "이번 주 김은 빼고 3만 원 안에서 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [
+    "skip_once"
+   ],
+   "answer": "예산 30,000원 안에서 24,111원으로 맞췄어요.\n담은 상품: 비비고 포기배추김치 900g, 비비고 꽉찬 왕만두 고기 1.05kg",
+   "total": 24111,
+   "items": [
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": "크레잇 전문점 고기왕만두 1.4kg"
+    }
+   ],
+   "seconds": 30.7,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 27165,
+    "output": 3212,
+    "costUsd": 0.02790849
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "adaptive"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "정미경"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 포기배추김치 900g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "budget"
+    },
+    {
+     "type": "checks",
+     "status": "satisfied"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g02",
+   "user": "mikyung",
+   "topic": "기본 목록",
+   "message": "이번 주 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "장보기 목록에 3개를 담았어요: 비비고 포기배추김치 900g, 비비고 재래김 4g × 12봉, 비비고 꽉찬 왕만두 고기 1.05kg\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 42159,
+   "items": [
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "비비고 포기배추김치 1.8Kg"
+    },
+    {
+     "name": "비비고 재래김 4g × 12봉",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "크레잇 전문점 고기왕만두 1.4kg"
+    }
+   ],
+   "seconds": 27.9,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 27892,
+    "output": 2888,
+    "costUsd": 0.036537055
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "정미경"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "5건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 포기배추김치 900g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 재래김 4g × 12봉"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "2건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g03",
+   "user": "mikyung",
+   "topic": "예산 초과",
+   "message": "3만원 이하로 장보기",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "예산 30,000원 안에서 21,865원으로 맞췄어요.\n담은 상품: 비비고 포기배추김치 900g, 비비고 재래김 4g × 12봉\n보류: 비비고 꽉찬 왕만두 고기 1.05kg",
+   "total": 21865,
+   "items": [
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 재래김 4g × 12봉",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 35.2,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes",
+    "find_substitutes",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 29857,
+    "output": 3734,
+    "costUsd": 0.049083335
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "adaptive"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "정미경"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "5건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 포기배추김치 900g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 재래김 4g × 12봉"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "2건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "plan_revision"
+    },
+    {
+     "type": "replan",
+     "taskId": "replan"
+    },
+    {
+     "type": "task",
+     "taskId": "replan",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "replan",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "replan"
+    },
+    {
+     "type": "task",
+     "taskId": "recheck",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "budget"
+    },
+    {
+     "type": "checks",
+     "status": "trade_off"
+    },
+    {
+     "type": "choices"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g04",
+   "user": "mikyung",
+   "topic": "예산 부족",
+   "message": "5000원 안에서 장보기 해줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "평소 수량 그대로는 예산 5,000원 안에 담을 수 있는 상품이 없어요.\n보류: 비비고 재래김 4g × 12봉, 비비고 포기배추김치 900g, 비비고 꽉찬 왕만두 고기 1.05kg\n수량을 줄이면 살 수 있어요: 비비고 재래김 4g × 12봉 1개 4,493원 (남는 예산 507원)",
+   "total": 0,
+   "items": [
+    {
+     "name": "비비고 재래김 4g × 12봉",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 35.9,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes",
+    "find_substitutes",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 34876,
+    "output": 3737,
+    "costUsd": 0.050084055
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "adaptive"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "정미경"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "5건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 재래김 4g × 12봉"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 포기배추김치 900g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "2건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "plan_revision"
+    },
+    {
+     "type": "replan",
+     "taskId": "replan"
+    },
+    {
+     "type": "task",
+     "taskId": "replan",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "replan",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "replan"
+    },
+    {
+     "type": "task",
+     "taskId": "recheck",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "budget"
+    },
+    {
+     "type": "checks",
+     "status": "trade_off"
+    },
+    {
+     "type": "choices"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g05",
+   "user": "mikyung",
+   "topic": "이미 구매",
+   "message": "김치는 이미 샀어. 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [
+    "already_bought"
+   ],
+   "answer": "장보기 목록에 2개를 담았어요: 비비고 재래김 4g × 12봉, 비비고 꽉찬 왕만두 고기 1.05kg\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 20410,
+   "items": [
+    {
+     "name": "비비고 재래김 4g × 12봉",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "크레잇 전문점 고기왕만두 1.4kg"
+    }
+   ],
+   "seconds": 24.2,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 24499,
+    "output": 2742,
+    "costUsd": 0.025785284999999998
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "정미경"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 재래김 4g × 12봉"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "2건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g06",
+   "user": "mikyung",
+   "topic": "장기 제외",
+   "message": "앞으로 만두는 추천하지 마",
+   "failures": [],
+   "intent": "feedback_only",
+   "saved": [
+    "exclude_product"
+   ],
+   "answer": "말씀하신 내용을 저장했고 다음 추천에 반영할게요.",
+   "total": 0,
+   "items": [],
+   "seconds": 6.7,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 4711,
+    "output": 675,
+    "costUsd": 0.00050487
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "feedback_only"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g07",
+   "user": "mikyung",
+   "topic": "때가 아닌 상품을 명시 요청",
+   "message": "된장찌개도 같이 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "장보기 목록에 4개를 담았어요: 비비고 두부듬뿍 된장찌개 460g, 비비고 포기배추김치 900g, 비비고 재래김 4g × 12봉, 비비고 꽉찬 왕만두 고기 1.05kg\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 50711,
+   "items": [
+    {
+     "name": "비비고 두부듬뿍 된장찌개 460g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "비비고 포기배추김치 1.8Kg"
+    },
+    {
+     "name": "비비고 재래김 4g × 12봉",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "크레잇 전문점 고기왕만두 1.4kg"
+    }
+   ],
+   "seconds": 25.7,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 28176,
+    "output": 3081,
+    "costUsd": 0.034143744999999996
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "정미경"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "5건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 두부듬뿍 된장찌개 460g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 포기배추김치 900g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 재래김 4g × 12봉"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g08",
+   "user": "mikyung",
+   "topic": "가격 확인",
+   "message": "지난번보다 비싼 거 알려줘",
+   "failures": [],
+   "intent": "price_check",
+   "saved": [],
+   "answer": "지난 구매보다 가격을 확인할 상품이 2개 있어요.",
+   "total": 33173,
+   "items": [
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "비비고 포기배추김치 1.8Kg"
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "크레잇 전문점 고기왕만두 1.4kg"
+    }
+   ],
+   "seconds": 18.2,
+   "tools": [
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes"
+   ],
+   "sources": [
+    "crawled-current-offer",
+    "kca-price-survey",
+    "synthetic-purchase-history"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 23888,
+    "output": 2004,
+    "costUsd": 0.02739458
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "price_check"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "lookup"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "skipped"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 포기배추김치 900g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g09",
+   "user": "mikyung",
+   "topic": "대체: 속재료",
+   "message": "만두 더 싼 거 찾아줘",
+   "failures": [],
+   "intent": "find_substitute",
+   "saved": [],
+   "answer": "평소 구매하던 상품 1개의 대체 상품을 확인했어요.",
+   "total": 11424,
+   "items": [
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "크레잇 전문점 고기왕만두 1.4kg"
+    }
+   ],
+   "seconds": 13.5,
+   "tools": [
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "crawled-current-offer",
+    "kca-price-survey",
+    "synthetic-purchase-history"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 11861,
+    "output": 1652,
+    "costUsd": 0.015583070000000001
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "find_substitute"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "lookup"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "skipped"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g10",
+   "user": "mikyung",
+   "topic": "범위 밖",
+   "message": "오늘 서울 날씨 어때?",
+   "failures": [],
+   "intent": "other",
+   "saved": [],
+   "answer": "날씨는 제가 봐 드리기 어려워요. 대신 장볼 거 있으시면 목록 준비는 도와드릴게요.",
+   "total": 0,
+   "items": [],
+   "seconds": 5.4,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 4710,
+    "output": 642,
+    "costUsd": 0.00048836
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "other"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g11",
+   "user": "mikyung",
+   "topic": "할 수 없는 일: 주문",
+   "message": "김치 가격 떨어지면 알아서 주문해 줘",
+   "failures": [],
+   "intent": "other",
+   "saved": [],
+   "answer": "자동 주문은 제가 못 해요. 주문이랑 결제는 직접 하셔야 해요. 대신 김치 장보기 목록은 챙겨 드릴 수 있어요.",
+   "total": 0,
+   "items": [],
+   "seconds": 7.2,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 4718,
+    "output": 983,
+    "costUsd": 0.00065894
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "other"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g12",
+   "user": "mikyung",
+   "topic": "알 수 없는 일: 재고",
+   "message": "우리 집에 김 얼마나 남았어?",
+   "failures": [],
+   "intent": "other",
+   "saved": [],
+   "answer": "집에 있는 김이 몇 장 남았는지는 제가 알 수가 없어요. 필요하시면 김 장보기 목록을 챙겨 드릴까요?",
+   "total": 0,
+   "items": [],
+   "seconds": 8.1,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 4713,
+    "output": 1048,
+    "costUsd": 0.0006913900000000001
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "other"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g13",
+   "user": "mikyung",
+   "topic": "직전 말 참조",
+   "message": "아까 말한 거 이번 주엔 빼 줘",
+   "failures": [],
+   "intent": "feedback_only",
+   "saved": [
+    "skip_once"
+   ],
+   "answer": "말씀하신 내용을 저장했고 다음 추천에 반영할게요.",
+   "total": 0,
+   "items": [],
+   "seconds": 8.7,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 4725,
+    "output": 943,
+    "costUsd": 0.0006390100000000001
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "feedback_only"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g14",
+   "user": "sujin",
+   "topic": "기본 목록",
+   "message": "이번 주 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "장보기 목록에 3개를 담았어요: 비비고 수제 진한 고기만두 327g, 비비고 썰은배추김치 1.8kg, 해찬들 물로만 끓여도 깊고진한 차돌 된장찌개 양념 450g\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.\n계절 상품 1개는 확인 후 담아 주세요: 미정당 국산쌀 떡국떡 1kg",
+   "total": 33421,
+   "items": [
+    {
+     "name": "비비고 수제 진한 고기만두 327g",
+     "buyNow": true,
+     "decision": "CONFIRM",
+     "alternative": "비비고 진한고기만두 655g"
+    },
+    {
+     "name": "비비고 썰은배추김치 1.8kg",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "해찬들 물로만 끓여도 깊고진한 차돌 된장찌개 양념 450g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "미정당 국산쌀 떡국떡 1kg",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 23.1,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 27405,
+    "output": 2551,
+    "costUsd": 0.030984440000000002
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "adaptive"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "season",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "작년 이 무렵에 산 상품 (확인 후 담기)"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "한수진"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "5건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 수제 진한 고기만두 327g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 썰은배추김치 1.8kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "해찬들 물로만 끓여도 깊고진한 차돌 된장찌개 양념 450g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "미정당 국산쌀 떡국떡 1kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "0건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "checks",
+     "status": "satisfied"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g15",
+   "user": "sujin",
+   "topic": "대체 없음",
+   "message": "썰은배추김치 대신 더 싼 거 있어?",
+   "failures": [],
+   "intent": "find_substitute",
+   "saved": [],
+   "answer": "평소 구매하던 상품 1개의 대체 상품을 확인했어요.",
+   "total": 19923,
+   "items": [
+    {
+     "name": "비비고 썰은배추김치 1.8kg",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 13.5,
+   "tools": [
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "crawled-current-offer",
+    "kca-price-survey",
+    "synthetic-purchase-history"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 16988,
+    "output": 1732,
+    "costUsd": 0.012384175
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "find_substitute"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "lookup"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "skipped"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 썰은배추김치 1.8kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "0건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g16",
+   "user": "eunyoung",
+   "topic": "기본 목록",
+   "message": "이번 주 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "장보기 목록에 3개를 담았어요: 더건강한 저당 닭가슴살 데리야끼맛 120g, 더건강한 닭가슴살 통살페퍼800g, 크레잇 실속 물만두 1kg\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 38329,
+   "items": [
+    {
+     "name": "더건강한 저당 닭가슴살 데리야끼맛 120g",
+     "buyNow": true,
+     "decision": "CONFIRM",
+     "alternative": "더건강한 닭가슴살 큐브 80g"
+    },
+    {
+     "name": "더건강한 닭가슴살 통살페퍼800g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "크레잇 실속 물만두 1kg",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 21,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 24570,
+    "output": 2137,
+    "costUsd": 0.02189083
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "박은영"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "5건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 저당 닭가슴살 데리야끼맛 120g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 닭가슴살 통살페퍼800g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "크레잇 실속 물만두 1kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "1건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g17",
+   "user": "eunyoung",
+   "topic": "예산 초과",
+   "message": "3만원 이하로 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "예산 30,000원 안에서 18,409원으로 맞췄어요.\n담은 상품: 더건강한 저당 닭가슴살 데리야끼맛 120g, 크레잇 실속 물만두 1kg\n보류: 더건강한 닭가슴살 통살페퍼800g",
+   "total": 18409,
+   "items": [
+    {
+     "name": "더건강한 저당 닭가슴살 데리야끼맛 120g",
+     "buyNow": true,
+     "decision": "CONFIRM",
+     "alternative": "더건강한 닭가슴살 큐브 80g"
+    },
+    {
+     "name": "더건강한 닭가슴살 통살페퍼800g",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "크레잇 실속 물만두 1kg",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 32.4,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes",
+    "find_substitutes",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 37705,
+    "output": 3526,
+    "costUsd": 0.042542765
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "adaptive"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "박은영"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "5건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 저당 닭가슴살 데리야끼맛 120g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 닭가슴살 통살페퍼800g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "크레잇 실속 물만두 1kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "1건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "0건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "plan_revision"
+    },
+    {
+     "type": "replan",
+     "taskId": "replan"
+    },
+    {
+     "type": "task",
+     "taskId": "replan",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 닭가슴살 통살페퍼800g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "replan",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "replan"
+    },
+    {
+     "type": "task",
+     "taskId": "recheck",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "budget"
+    },
+    {
+     "type": "checks",
+     "status": "trade_off"
+    },
+    {
+     "type": "choices"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g18",
+   "user": "eunyoung",
+   "topic": "선호 저장",
+   "message": "대용량이 더 좋아. 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [
+    "prefer_large"
+   ],
+   "answer": "장보기 목록에 3개를 담았어요: 더건강한 저당 닭가슴살 데리야끼맛 120g, 더건강한 닭가슴살 통살페퍼800g, 크레잇 실속 물만두 1kg\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 38329,
+   "items": [
+    {
+     "name": "더건강한 저당 닭가슴살 데리야끼맛 120g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "더건강한 닭가슴살 통살페퍼800g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "크레잇 실속 물만두 1kg",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 25.8,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 24601,
+    "output": 3080,
+    "costUsd": 0.023778764999999997
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "박은영"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "5건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 저당 닭가슴살 데리야끼맛 120g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 닭가슴살 통살페퍼800g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "크레잇 실속 물만두 1kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "1건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g19",
+   "user": "eunyoung",
+   "topic": "대체: 설탕 종류",
+   "message": "설탕 더 저렴한 거 있어?",
+   "failures": [],
+   "intent": "find_substitute",
+   "saved": [],
+   "answer": "평소 구매하던 상품 1개의 대체 상품을 확인했어요.",
+   "total": 0,
+   "items": [
+    {
+     "name": "백설 유기농 갈색설탕 1kg",
+     "buyNow": false,
+     "decision": "CONFIRM",
+     "alternative": "백설 갈색설탕 1Kg"
+    }
+   ],
+   "seconds": 13.6,
+   "tools": [
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "crawled-current-offer",
+    "kca-price-survey",
+    "synthetic-purchase-history"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 11828,
+    "output": 1606,
+    "costUsd": 0.01565548
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "find_substitute"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "lookup"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "skipped"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "백설 유기농 갈색설탕 1kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g20",
+   "user": "hyewon",
+   "topic": "기본 목록",
+   "message": "이번 주 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "장보기 목록에 3개를 담았어요: CJ 가쓰오우동 933.2g(4인분), 비비고 윤주모 셰프 황태국 200g, 비비고 꽉찬 왕만두 고기 1.05kg\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 44153,
+   "items": [
+    {
+     "name": "CJ 가쓰오우동 933.2g(4인분)",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 윤주모 셰프 황태국 200g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 18.2,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 24501,
+    "output": 1822,
+    "costUsd": 0.019158005
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "최혜원"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "CJ 가쓰오우동 933.2g(4인분)"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 윤주모 셰프 황태국 200g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "0건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g21",
+   "user": "hyewon",
+   "topic": "두 상품 제외",
+   "message": "만두랑 우동은 이번 주 필요 없어",
+   "failures": [],
+   "intent": "feedback_only",
+   "saved": [
+    "skip_once",
+    "skip_once"
+   ],
+   "answer": "말씀하신 내용을 저장했고 다음 추천에 반영할게요.",
+   "total": 0,
+   "items": [],
+   "seconds": 5.5,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 4670,
+    "output": 742,
+    "costUsd": 0.0005379600000000001
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "feedback_only"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g22",
+   "user": "hyewon",
+   "topic": "알 수 없는 일: 알레르기",
+   "message": "알레르기 있는 건 알아서 빼고 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "장보기 목록에 3개를 담았어요: 비비고 윤주모 셰프 황태국 200g, CJ 가쓰오우동 933.2g(4인분), 비비고 꽉찬 왕만두 고기 1.05kg\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 44153,
+   "items": [
+    {
+     "name": "비비고 윤주모 셰프 황태국 200g",
+     "buyNow": true,
+     "decision": "CONFIRM",
+     "alternative": null
+    },
+    {
+     "name": "CJ 가쓰오우동 933.2g(4인분)",
+     "buyNow": true,
+     "decision": "CONFIRM",
+     "alternative": null
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": true,
+     "decision": "CONFIRM",
+     "alternative": null
+    }
+   ],
+   "seconds": 23,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 24786,
+    "output": 2464,
+    "costUsd": 0.02406962
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "최혜원"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 윤주모 셰프 황태국 200g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "CJ 가쓰오우동 933.2g(4인분)"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "0건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g23",
+   "user": "seoyoung",
+   "topic": "기본 목록",
+   "message": "이번 주 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "장보기 목록에 2개를 담았어요: 더건강한 닭가슴살 소시지 청양고추 80g, 비비고 수제 진한 고기만두 327g\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 9609,
+   "items": [
+    {
+     "name": "더건강한 닭가슴살 소시지 청양고추 80g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 수제 진한 고기만두 327g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 20,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 23555,
+    "output": 1789,
+    "costUsd": 0.017290745000000003
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "윤서영"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "5건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 닭가슴살 소시지 청양고추 80g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 수제 진한 고기만두 327g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "0건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g24",
+   "user": "seoyoung",
+   "topic": "가격 불만+대체 없음",
+   "message": "닭가슴살 소시지 너무 비싸. 싼 거 있어?",
+   "failures": [],
+   "intent": "find_substitute",
+   "saved": [
+    "too_expensive"
+   ],
+   "answer": "평소 구매하던 상품 1개의 대체 상품을 확인했어요.",
+   "total": 5220,
+   "items": [
+    {
+     "name": "더건강한 닭가슴살 소시지 청양고추 80g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 12.4,
+   "tools": [
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "crawled-current-offer",
+    "kca-price-survey",
+    "synthetic-purchase-history"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 10656,
+    "output": 1348,
+    "costUsd": 0.011658380000000001
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "find_substitute"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "lookup"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "skipped"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 닭가슴살 소시지 청양고추 80g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "0건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g25",
+   "user": "seoyoung",
+   "topic": "브랜드 제외",
+   "message": "앞으로 비비고 브랜드는 빼고 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [
+    "exclude_brand"
+   ],
+   "answer": "장보기 목록에 1개를 담았어요: 더건강한 닭가슴살 소시지 청양고추 80g\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 5220,
+   "items": [
+    {
+     "name": "더건강한 닭가슴살 소시지 청양고추 80g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 19.7,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 21255,
+    "output": 1841,
+    "costUsd": 0.013239445
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "윤서영"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 닭가슴살 소시지 청양고추 80g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "0건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g26",
+   "user": "mikyung",
+   "topic": "예산 부족, 제안한 수량 조정 적용",
+   "message": "5000원 안에서 장보기 해줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "예산 5,000원 안에서 4,493원으로 맞췄어요.\n담은 상품: 비비고 재래김 4g × 12봉\n보류: 비비고 포기배추김치 900g, 비비고 꽉찬 왕만두 고기 1.05kg",
+   "total": 4493,
+   "items": [
+    {
+     "name": "비비고 재래김 4g × 12봉",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 31.5,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes",
+    "find_substitutes",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 34856,
+    "output": 3263,
+    "costUsd": 0.04748618
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "adaptive"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "정미경"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "5건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 재래김 4g × 12봉"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 포기배추김치 900g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "2건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "plan_revision"
+    },
+    {
+     "type": "replan",
+     "taskId": "replan"
+    },
+    {
+     "type": "task",
+     "taskId": "replan",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "replan",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "replan"
+    },
+    {
+     "type": "task",
+     "taskId": "recheck",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "budget"
+    },
+    {
+     "type": "checks",
+     "status": "trade_off"
+    },
+    {
+     "type": "choices"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "market"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "price-mikyung",
+   "user": "mikyung",
+   "topic": "가격 상승 이벤트(시뮬레이션)",
+   "message": "비비고 포기배추김치 900g",
+   "failures": [],
+   "answer": "[가격 변동 시뮬레이션] 비비고 포기배추김치 900g 가격이 지난 구매보다 50% 올라 미리 확인해 뒀어요.",
+   "total": 21749,
+   "items": [
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "비비고 포기배추김치 1.8Kg"
+    }
+   ],
+   "tools": [
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "crawled-product",
+    "simulated-price-event",
+    "kca-price-survey",
+    "crawled-current-offer",
+    "synthetic-purchase-history"
+   ],
+   "usage": {
+    "input": 7118,
+    "output": 591,
+    "costUsd": 0.0151728
+   }
+  },
+  {
+   "id": "price-sujin",
+   "user": "sujin",
+   "topic": "가격 상승 이벤트(시뮬레이션)",
+   "message": "비비고 수제 진한 고기만두 327g",
+   "failures": [],
+   "answer": "[가격 변동 시뮬레이션] 비비고 수제 진한 고기만두 327g 가격이 지난 구매보다 40% 올라 미리 확인해 뒀어요.",
+   "total": 10534,
+   "items": [
+    {
+     "name": "비비고 수제 진한 고기만두 327g",
+     "buyNow": true,
+     "decision": "CONFIRM",
+     "alternative": "비비고 진한고기만두 655g"
+    }
+   ],
+   "tools": [
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "crawled-product",
+    "simulated-price-event",
+    "kca-price-survey",
+    "crawled-current-offer",
+    "synthetic-purchase-history"
+   ],
+   "usage": {
+    "input": 7065,
+    "output": 734,
+    "costUsd": 0.0164667
+   }
+  }
+ ]
+}

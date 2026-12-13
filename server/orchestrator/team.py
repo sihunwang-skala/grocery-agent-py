@@ -1,0 +1,323 @@
+"""Questions that need looking things up and weighing them: news and prices, spending, taste, family, meals, nutrition.
+
+A coordinator picks who looks first. After they report, it reads what they found and may hand out new work
+that the finding calls for (at most two such rounds). Figures and price comparisons come from code; a writer
+turns the findings into the answer, and what the app has no data for is said, not guessed.
+"""
+import json
+import os
+import re
+
+from .. import store, team_tools, workers
+from ..market_signals import REAL_SIGNALS
+from ..request import parse_budget
+from .occasion import _item, _merge
+from .orchestrator import _announce, _execute, delegate, finish
+
+TEAM = re.compile(
+    r'(?:기사|뉴스|물가|폭설|한파|태풍|장마).{0,40}(?:추천|영향|준비|조정|사야|사둘|대비|어떡|어떻게|있)'
+    r'|(?:식비|지출|장보기 ?비용).{0,30}(?:원인|분석|왜|방법|계획|많이 나|늘었|줄[이일여]|아끼|절약)'
+    r'|(?:절약|식비).{0,20}(?:효과|방법|계획)'
+    r'|(?:소비|구매).{0,8}(?:패턴|습관)|좋아하는지|취향.{0,8}분석|공통점|(?:패턴|소비).{0,12}(?:달라졌|달라진|변했)'
+    r'|(?:아이|남편|아내|부모님|어머니|아버지|가족).{0,40}(?:싫어|못 ?먹|알레르기|좋아하는데|안 먹).{0,60}(?:준비|추천|찾아|짜|차려|만들)'
+    r'|(?:남은|남아|냉장고).{0,20}(?:재료|음식|식재료)|(?:당류|나트륨|영양|칼로리).{0,30}(?:비교|적은|적고|낮|높|풍부|조사|찾)'
+    r'|(?:선호|취향).{0,12}(?:달라|변|분석|알려)|(?:구매 ?경험|가족별|선호).{0,40}(?:대체|대안)'
+    r'|식단|반찬.{0,20}(?:새로운|질린)|질린.{0,20}반찬|단백질.{0,12}(?:식사|식품|챙)'
+    r'|(?:일정|스케줄).{0,12}(?:보고|확인해)'
+    r'|(?:가격|값)이? ?(?:내려|떨어지는).{0,20}(?:조사|찾)')
+SPECIALISTS = {
+    'market': ('market-researcher', '시장 조사'),
+    'spending': ('spending-analyst', '식비 분석'),
+    'preference': ('preference-analyst', '취향 분석'),
+    'alternatives': ('shopping-scout', '더 싼 대안 고르기'),
+    'scout': ('shopping-scout', '상품 찾기'),
+    'family': ('family-coordinator', '가족 조율'),
+    'meal': ('meal-planner', '식단·재료 확인'),
+    'nutrition': ('nutrition-analyst', '영양 비교'),
+}
+WANTS_LIST = re.compile(r'장보기|담아|준비|챙겨')
+ROUNDS = 2    # how many times the coordinator may add work after reading findings
+GOAL = re.compile(r'(\d+(?:\.\d+)?) ?(만 ?원?|%|퍼센트)[^.?!]{0,12}(?:줄|아끼|아낄|절약)')
+
+
+# One clear subject and nothing to combine: that specialist answers alone. Anything else goes to the coordinator,
+# which is also where a question the rules cannot place gets a model's judgement.
+DOMAINS = {'market': r'기사|뉴스|물가|폭설|한파|태풍|장마|(?:가격|값).{0,8}(?:내려|떨어)', 'spending': r'식비|지출|장보기 ?비용',
+           'preference': r'패턴|습관|취향|좋아하는지|선호|공통점|구매 ?경험', 'family': r'아이는|남편|아내|부모님|가족',
+           'meal': r'식단|냉장고|남은|남아|반찬', 'nutrition': r'당류|나트륨|영양|칼로리|단백질'}
+COMBINES = re.compile(r'원인|왜|해결|줄[이일여]|절감|절약|계획|대안|대체|종합|만 ?원|장보기|담아|준비|챙겨')
+
+
+def is_team(message):
+    return bool(TEAM.search(message))
+
+
+def choose_mode(message):
+    hits = [key for key, pattern in DOMAINS.items() if re.search(pattern, message)]
+    if len(hits) == 1 and not COMBINES.search(message):
+        return 'single', hits[0]
+    return 'adaptive', None
+
+
+def _digits(text):
+    return set(re.findall(r'\d+', str(text).replace(',', '')))
+
+
+def _unsupported(answer, material):
+    """Figures in the answer that are not in the material. A bare small count is allowed; money and rates never are."""
+    known = _digits(json.dumps(material, ensure_ascii=False, default=str))
+    amounts = _digits(' '.join(re.findall(r'[\d,.]+ ?(?:만|원|%|퍼센트)', str(answer))))
+    small = {str(n) for n in range(0, 13)} - amounts
+    return sorted(_digits(answer) - known - small)
+
+
+def tool_names(source):
+    """The tools a finding names: the SDK may prefix them (mcp__domain__x), and one finding may rest on two."""
+    return [n.strip().split('__')[-1] for n in re.split(r'[,+/]| and ', source) if n.strip()]
+
+
+def verified(claims, outputs, request):
+    """A finding stands only if the tool it names was really read in this task and holds every figure it states."""
+    kept, dropped = [], []
+    for claim in claims:
+        names = tool_names(claim['source'])
+        ok = bool(names) and all(n in outputs for n in names) and not _unsupported(claim['text'], [[outputs[n] for n in names], request])
+        (kept if ok else dropped).append(claim)
+    return kept, dropped
+
+
+def news_references(claims):
+    """Which stored articles the verified findings rest on. Code writes the source and date, not the model."""
+    text = ' '.join(c['text'] for c in claims if 'read_news' in tool_names(c['source']))
+    return [s for s in REAL_SIGNALS if s['source'] in text or any(word in text for word in s['match'].split('|'))]
+
+
+def savings_goal(message, monthly_won):
+    """The monthly amount the customer asked to save, if they named one."""
+    m = GOAL.search(message)
+    if not m:
+        return None
+    amount = float(m.group(1))
+    return round(amount * 10000) if m.group(2).startswith('만') else round(monthly_won * amount / 100)
+
+
+async def run_team(run, message):
+    single = os.environ.get('ORCH_TEAM_SINGLE') == '1'    # one worker with every tool: the baseline to compare against
+    run.budget.limits.update(maxWorkerCalls=14, maxToolCalls=60)
+    box = {'findings': [], 'picks': [], 'swaps': [], 'unavailable': [], 'answer': '', 'notes': [], 'asked': [], 'news': []}
+    handlers = {}
+    targets = team_tools.replaceable(run.session_id, run.user_id)
+    goal = savings_goal(message, team_tools.monthly_average(run.user_id))
+    budget = None if goal else parse_budget(message)
+
+    def task(task_id, owner, title, depends_on, reason, **extra):
+        return {'taskId': task_id, 'owner': owner, 'title': title, 'dependsOn': depends_on, 'status': 'pending', 'reason': reason, **extra}
+
+    async def guarded(task_id, worker, context, lost, part=None):
+        try:
+            return await delegate(run, task_id, worker, message, context, part=part or task_id)
+        except Exception as error:
+            if getattr(error, 'errorType', None) == 'cancelled':
+                raise
+            run.partial = True
+            box['notes'].append(lost)
+            return None
+
+    def tool_outputs(task_id):
+        out = {}
+        for e in run.trace:
+            if e['type'] == 'tool_call' and e.get('taskId') == task_id and not e.get('failed'):
+                out.setdefault(e['tool'], []).append(e['output'])
+        return out
+
+    def saved_total():
+        return sum(s['monthlySavingWon'] for s in box['swaps'])
+
+    def picked_total():
+        return sum((store.offer(p['productId']) or {}).get('price', 0) * p.get('quantity', 1) for p in box['picks'] if p.get('productId'))
+
+    def unmet():
+        """A condition code can check: a savings target or a spending limit that is not reached."""
+        if goal and 'alternatives' in box['asked'] and saved_total() < goal:
+            return f'목표는 한 달 {goal:,}원인데 대안으로는 {saved_total():,}원'
+        if budget and picked_total() > budget:
+            return f'예산은 {budget:,}원인데 고른 상품은 {picked_total():,}원'
+        return None
+
+    def accept(picks):
+        """Code keeps only a pick that is one of the offered, cheaper candidates; the rest goes back."""
+        rejected = []
+        for p in picks:
+            target = next((t for t in targets if t['name'] == p['need']), None)
+            if p.get('productId') is None:
+                continue
+            candidate = target and next((c for c in target['candidates'] if c['productId'] == p['productId']), None)
+            if not candidate:
+                rejected.append({'need': p['need'], 'productId': p['productId'], 'why': 'not one of the candidates given for this product'})
+            elif all(s['from'] != target['name'] for s in box['swaps']):
+                box['swaps'].append({'from': target['name'], 'to': candidate['name'], 'productId': candidate['productId'],
+                                     'monthlySavingWon': candidate['monthlySavingWon'], 'reason': p['reason']})
+        return rejected
+
+    async def alternatives():
+        if not targets:
+            box['findings'].append({'by': '대체 상품', 'findings': ['평소 사는 상품 중 같은 종류로 더 싼 것은 찾지 못했어요.']})
+            return
+        context = {'replace': targets}
+        out = await guarded('alternatives', workers.judge, context, '대안 고르기는 끝내지 못했어요.')
+        if not out:
+            return
+        rejected = accept(out['picks'])
+        if rejected:    # sent back once, with the reason
+            run.emit({'type': 'plan_revision', 'reason': '후보에 없는 상품이 골라져 다시 맡김', 'tasks': []})
+            again = await guarded('alternatives', workers.judge, {**context, 'rejected': rejected}, '대안 일부는 확인하지 못했어요.', part='again')
+            if again:
+                accept(again['picks'])
+        box['findings'].append({'by': '대체 상품', 'findings':
+                                [f"{s['from']} 대신 {s['to']}: 한 달 약 {s['monthlySavingWon']:,}원 절약 ({s['reason']})" for s in box['swaps']]
+                                or ['더 싼 후보는 있었지만 대신하기에 알맞지 않았어요.']})
+
+    def specialist(key, task_id, question):
+        title = SPECIALISTS[key][1]
+
+        async def handle(_revise):
+            if key == 'alternatives':
+                await alternatives()
+                return
+            if key == 'scout':
+                context = {'needs': [], 'question': question, 'findings': box['findings'],
+                           'rule': 'Never pick what the request says is already at home. Pick every product the findings say must be bought.', **({'budgetWon': budget} if budget else {})}
+                out = await guarded(task_id, workers.shopper, context, f'{title} 결과를 받지 못했어요.')
+                if out:
+                    box['picks'] = out['picks']
+                    box['findings'].append({'by': title, 'findings': [f"{p['need']}: {(store.get_product(p['productId']) or {}).get('name', '없음')} ({p['reason']})" for p in out['picks']]})
+                return
+            out = await guarded(task_id, workers.ANALYSTS[key], {'question': question}, f'{title} 결과를 받지 못했어요.')
+            if out:
+                kept, dropped = verified(out['findings'], tool_outputs(task_id), message)
+                if dropped:
+                    run.emit({'type': 'validation', 'stage': 'findings', 'dropped': len(dropped), 'taskId': task_id, 'reason': '도구 결과로 확인되지 않은 내용',
+                              'claims': [{'source': c['source']} for c in dropped]})
+                box['news'] += news_references(kept)
+                box['findings'].append({'by': title, 'findings': [c['text'] for c in kept]})
+        return handle
+
+    async def write(_revise):
+        total = saved_total()
+        material = {'request': message, 'findings': box['findings'], 'unavailable': box['unavailable'],
+                    **({'totals': {'swapMonthlyWon': total, **({'goalWon': goal, 'shortWon': max(0, goal - total)} if goal else {})}} if box['swaps'] else {})}
+        lost = '답을 정리하지 못해 조사 결과를 그대로 보여 드려요.'
+        out = await guarded('write', workers.writer, material, lost)
+        if not out:
+            return
+        wrong = _unsupported(out['answer'], material)
+        if wrong:
+            run.emit({'type': 'plan_revision', 'reason': f"답에 근거 없는 숫자({', '.join(wrong[:4])})가 있어 다시 씀", 'tasks': []})
+            out = await guarded('write', workers.writer, {**material, 'rejectedFigures': wrong}, lost, part='again')
+        if out and not _unsupported(out['answer'], material):
+            box['answer'] = out['answer']
+
+    def hand_out(chosen, after, round_no, reason, revise):
+        """Adds the chosen specialists, then either another look by the coordinator or the writer."""
+        added = []
+        for key, question in chosen:
+            task_id = f'{key}2' if key in box['asked'] else key
+            handlers[task_id] = specialist(key, task_id, question)
+            box['asked'].append(key)
+            added.append(task(task_id, SPECIALISTS[key][0], SPECIALISTS[key][1], [after], question))
+        wave = [t['taskId'] for t in added]
+        if not wave and WANTS_LIST.search(message) and not {'scout', 'alternatives'} & set(box['asked']):
+            handlers['scout'] = specialist('scout', 'scout', message)
+            box['asked'].append('scout')
+            added.append(task('scout', 'shopping-scout', '장바구니에 담을 상품 고르기', [after], '목록을 달라고 한 요청이라 상품이 있어야 함'))
+            wave, reason = ['scout'], '장보기 목록이 필요해 상품 고르기를 더 맡김'
+        if added and round_no <= ROUNDS:
+            task_id = f'review{round_no}'
+            handlers[task_id] = review(round_no)
+            added.append(task(task_id, 'team-coordinator', '결과를 보고 더 볼 것 정하기', wave, '발견한 내용에 따라 일이 달라짐', tolerates=wave))
+        else:
+            handlers['write'] = write
+            added.append(task('write', 'team-writer', '결과 정리', wave or [after], '조사 결과를 모아 결론부터 답함', tolerates=[*wave, after]))
+        revise(added, reason)
+
+    def review(round_no):
+        async def handle(revise):
+            missed = unmet()
+            context = {'request': message, 'findings': box['findings'], 'alreadyAsked': box['asked'], **({'unmet': missed} if missed else {})}
+            task_id = f'review{round_no}'
+            out = await guarded(task_id, workers.coordinator, context, '추가로 볼 것은 정하지 못했어요.')
+            chosen = {}
+            for t in (out or {}).get('tasks', []):
+                key = t['specialist']
+                # nobody is asked the same thing twice; only a missed condition sends work back, once
+                again = missed and key in ('meal', 'scout') and box['asked'].count(key) == 1
+                if key not in box['asked'] or again:
+                    chosen.setdefault(key, f"{t['question']} ({missed})" if again else t['question'])
+            picked = list(chosen.items())[:3]
+            hand_out(picked, task_id, round_no + 1,
+                     f"{round_no}차 결과를 보고 담당 추가: {', '.join(SPECIALISTS[k][1] for k, _ in picked)}" if picked else '더 볼 것이 없어 정리로 넘어감', revise)
+        return handle
+
+    async def triage(revise):
+        out = await delegate(run, 'triage', workers.coordinator, message, {})
+        box['unavailable'] += out['unavailable']
+        chosen = {}
+        for t in out['tasks']:
+            chosen.setdefault(t['specialist'], t['question'])
+        hand_out(list(chosen.items())[:3], 'triage', 1, '먼저 볼 담당이 정해짐', revise)
+
+    async def solo(_revise):
+        out = await delegate(run, 'solo', workers.solo, message, {'replace': targets})
+        accept(out['picks'])
+        wrong = _unsupported(out['answer'], [tool_outputs('solo'), targets, message])    # the baseline is held to the same rule,
+        if wrong:                                                                          # and gets the same one rewrite
+            out = await delegate(run, 'solo', workers.solo, message, {'replace': targets, 'rejectedFigures': wrong}, part='again')
+            accept(out['picks'])
+        ok = not _unsupported(out['answer'], [tool_outputs('solo'), targets, message])
+        box.update(answer=out['answer'] if ok else '', picks=[p for p in out['picks'] if not any(t['name'] == p['need'] for t in targets)],
+                   unavailable=out['cannot'], findings=[{'by': 'solo', 'findings': [out['answer']]}] if ok else [])
+
+    mode, only = choose_mode(message)
+    if not single:
+        run.emit({'type': 'execution_mode', 'mode': mode, 'reason': f'{SPECIALISTS[only][1]} 한 영역의 질문' if only else '여러 영역을 함께 보거나 원인·조건을 따져야 함'})
+    if single:
+        handlers['solo'] = solo
+        _announce(run, {}, [task('solo', 'team-solo', '혼자 조사하고 답하기', [], '비교 기준')])
+    elif mode == 'single':
+        handlers[only] = specialist(only, only, message)
+        _announce(run, {}, [task(only, SPECIALISTS[only][0], SPECIALISTS[only][1], [], '한 영역의 질문이라 담당 하나가 답함')])
+    else:
+        handlers['triage'] = triage
+        _announce(run, {}, [task('triage', 'team-coordinator', '누구에게 맡길지 정하기', [], '조사가 필요한 질문')])
+    try:
+        await _execute(run, handlers, max_tasks=14)
+    except Exception as error:
+        if getattr(error, 'errorType', None) == 'cancelled':
+            raise
+        run.partial = True
+
+    lines = [f for group in box['findings'] if not (box['swaps'] and group['by'] == '대체 상품') for f in group['findings']]
+    answer = box['answer'] or ('\n'.join(f'· {f}' for f in lines[:8]) if lines else '지금은 조사하지 못했어요. 잠시 후 다시 말씀해 주세요.')
+    if box['swaps']:    # the amounts are computed here, so the app lists them itself
+        total = saved_total()
+        answer += '\n\n바꾸면 아낄 수 있는 것\n' + '\n'.join(f"· {s['from']} → {s['to']}: 한 달 약 {s['monthlySavingWon']:,}원" for s in box['swaps'])
+        answer += f'\n합계 한 달 약 {total:,}원'
+        if goal:
+            answer += f' (목표 {goal:,}원에는 {goal - total:,}원 모자라요)' if total < goal else f' (목표 {goal:,}원을 채워요)'
+    articles = {a['id']: a for a in box['news']}.values()
+    if articles:
+        answer += '\n\n참고 기사\n' + '\n'.join(f"· {a['source']} {a['publishedAt']}: {a['summary']}" for a in articles)
+    picks = [p for p in box['picks'] if p.get('productId')]
+    chosen = _merge(run.session_id, run.user_id, message, [{'title': p['need']} for p in picks], picks)
+    items, found = [], []
+    if WANTS_LIST.search(message) and not box['swaps']:
+        items = [_item(c, chosen[5]) for c in chosen[0]]
+    else:
+        usual = {p['productId'] for p in store.patterns(run.user_id)}
+        named = [] if box['swaps'] else [p['id'] for p in store.products if p['name'] in answer and p.get('available') and p['id'] in run.shop_seen | usual][:4]    # cards match the text
+        ids = dict.fromkeys([s['productId'] for s in box['swaps']] or named or [c['product']['id'] for c in chosen[0]])
+        found = [{**store.offer(i), 'imageUrl': store.get_product(i).get('imageUrl')} for i in ids]
+    missing = list(dict.fromkeys(box['unavailable']))[:3]
+    notes = [*box['notes'], *([f"지금 가진 자료로는 확인할 수 없어요: {', '.join(missing)}"] if missing else [])]
+    return finish(run, {'answer': answer, 'items': items, 'found': found, 'uncertainties': notes, 'grounded': bool(lines or box['swaps']),
+                        **({} if items else {'keepList': True})})

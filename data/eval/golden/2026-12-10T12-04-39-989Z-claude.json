@@ -1,0 +1,291 @@
+{
+ "at": "2026-12-10T12:04:39.989Z",
+ "provider": "claude",
+ "passed": 1,
+ "total": 1,
+ "partial": true,
+ "usage": {
+  "input": 16912,
+  "output": 1793,
+  "costUsd": 0.01467622
+ },
+ "humanReviewed": false,
+ "code": "1d453b8f595d",
+ "rows": [
+  {
+   "id": "g25",
+   "user": "seoyoung",
+   "topic": "브랜드 제외",
+   "message": "앞으로 비비고 브랜드는 빼고 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [
+    "exclude_brand"
+   ],
+   "answer": "장보기 목록에 1개를 담았어요: 더건강한 닭가슴살 소시지 청양고추 80g\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 5220,
+   "items": [
+    {
+     "name": "더건강한 닭가슴살 소시지 청양고추 80g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 20,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 16912,
+    "output": 1793,
+    "costUsd": 0.01467622
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "윤서영"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "2건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 닭가슴살 소시지 청양고추 80g"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "0건"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  }
+ ]
+}

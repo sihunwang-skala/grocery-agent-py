@@ -1,0 +1,3847 @@
+{
+ "at": "2026-12-13T13-46-30Z",
+ "provider": "claude",
+ "code": "b937ad907126",
+ "models": {
+  "router": {
+   "model": "claude-haiku-5-5"
+  },
+  "purchase-intelligence": {
+   "model": "claude-haiku-5-5"
+  },
+  "product-price-intelligence": {
+   "model": "claude-sonnet-5-5"
+  }
+ },
+ "trials": 2,
+ "cases": [
+  "g02",
+  "g05",
+  "g07",
+  "g14",
+  "g01",
+  "g17",
+  "m1",
+  "m2"
+ ],
+ "rows": [
+  {
+   "arm": "S",
+   "id": "g01",
+   "trial": 1,
+   "status": "completed",
+   "total": 24111,
+   "list": [
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP"
+   ],
+   "seconds": 13.48,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 15801,
+   "outputTokens": 1844,
+   "costUsd": 0.02794076,
+   "modelTurns": 10,
+   "workerCalls": 2,
+   "toolCalls": 6,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.98,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.0,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.0,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.01,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.8,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.8,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.8,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.81,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.82,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.83,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.44,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     13.48,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g01",
+   "trial": 1,
+   "status": "completed",
+   "total": 24111,
+   "list": [
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP"
+   ],
+   "seconds": 12.44,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 26289,
+   "outputTokens": 2747,
+   "costUsd": 0.027790085,
+   "modelTurns": 15,
+   "workerCalls": 3,
+   "toolCalls": 9,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.88,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.89,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.9,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.26,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     6.35,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     6.45,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     6.66,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.97,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.19,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.49,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.74,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.92,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.12,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     12.4,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.44,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "g02",
+   "trial": 1,
+   "status": "completed",
+   "total": 76715,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:SUBSTITUTE",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 6.85,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 11237,
+   "outputTokens": 978,
+   "costUsd": 0.0260706,
+   "modelTurns": 9,
+   "workerCalls": 1,
+   "toolCalls": 7,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.01,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.02,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     1.56,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     1.87,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.09,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.4,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.62,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.94,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     3.11,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.82,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.85,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g02",
+   "trial": 1,
+   "status": "completed",
+   "total": 76715,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:SUBSTITUTE",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 7.31,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 22016,
+   "outputTokens": 1926,
+   "costUsd": 0.02808039,
+   "modelTurns": 14,
+   "workerCalls": 2,
+   "toolCalls": 10,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.01,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     1.38,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     1.46,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     1.5,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     1.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.02,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.26,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.55,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.9,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     3.11,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     3.24,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     5.0,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     7.28,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     7.31,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "g05",
+   "trial": 1,
+   "status": "completed",
+   "total": 54966,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 11.06,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 14031,
+   "outputTokens": 1676,
+   "costUsd": 0.020380335,
+   "modelTurns": 9,
+   "workerCalls": 2,
+   "toolCalls": 5,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.49,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.5,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.5,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.51,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.18,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.71,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.99,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.18,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.04,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     11.06,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g05",
+   "trial": 1,
+   "status": "completed",
+   "total": 54966,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 10.23,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 24678,
+   "outputTokens": 2378,
+   "costUsd": 0.020926999999999998,
+   "modelTurns": 14,
+   "workerCalls": 3,
+   "toolCalls": 8,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.5,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.51,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.52,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.05,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     6.09,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.12,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     6.17,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     6.38,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.63,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.92,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.08,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.72,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     10.21,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.23,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "g07",
+   "trial": 1,
+   "status": "completed",
+   "total": 85267,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40184574x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:SUBSTITUTE",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 11.83,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 16864,
+   "outputTokens": 1861,
+   "costUsd": 0.029031484999999996,
+   "modelTurns": 12,
+   "workerCalls": 2,
+   "toolCalls": 8,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.52,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.53,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.53,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.54,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.17,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.52,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.78,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.03,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.32,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.55,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.85,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.97,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.79,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     11.83,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g07",
+   "trial": 1,
+   "status": "completed",
+   "total": 85267,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40184574x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:SUBSTITUTE",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 12.83,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 27686,
+   "outputTokens": 3046,
+   "costUsd": 0.031291975,
+   "modelTurns": 17,
+   "workerCalls": 3,
+   "toolCalls": 11,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.76,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.77,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.78,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.11,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     6.19,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     6.23,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     6.68,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.02,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.17,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.6,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.72,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.07,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.25,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.42,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.28,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     12.8,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.83,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "g14",
+   "trial": 1,
+   "status": "completed",
+   "total": 44185,
+   "list": [
+    "cj-40156827x1:KEEP",
+    "cj-40212600x2:CONFIRM",
+    "cj-40219700x1:KEEP",
+    "cj-40219930x1:KEEP"
+   ],
+   "seconds": 6.27,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 9673,
+   "outputTokens": 676,
+   "costUsd": 0.0193456,
+   "modelTurns": 8,
+   "workerCalls": 1,
+   "toolCalls": 6,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.01,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.01,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     2.07,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.37,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.58,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.85,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     3.12,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     3.27,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.24,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.27,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g14",
+   "trial": 1,
+   "status": "completed",
+   "total": 44185,
+   "list": [
+    "cj-40156827x1:KEEP",
+    "cj-40212600x2:CONFIRM",
+    "cj-40219700x1:KEEP",
+    "cj-40219930x1:KEEP"
+   ],
+   "seconds": 5.77,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 25767,
+   "outputTokens": 1452,
+   "costUsd": 0.021821915,
+   "modelTurns": 13,
+   "workerCalls": 2,
+   "toolCalls": 9,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.02,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     1.41,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     1.55,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     1.56,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     1.71,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.08,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.23,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.41,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     3.41,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     3.66,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     4.49,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.75,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.77,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "g17",
+   "trial": 1,
+   "status": "completed",
+   "total": 18409,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM"
+   ],
+   "seconds": 14.74,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 26441,
+   "outputTokens": 1578,
+   "costUsd": 0.029544984999999996,
+   "modelTurns": 14,
+   "workerCalls": 3,
+   "toolCalls": 7,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     2.29,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     2.3,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     2.3,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     2.31,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.42,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     4.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     4.9,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.22,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     5.49,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     5.62,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.1,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.13,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     13.61,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     14.72,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     14.74,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g17",
+   "trial": 1,
+   "status": "completed",
+   "total": 18409,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM"
+   ],
+   "seconds": 13.46,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 29000,
+   "outputTokens": 2732,
+   "costUsd": 0.02594476,
+   "modelTurns": 18,
+   "workerCalls": 4,
+   "toolCalls": 10,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     2.32,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     2.33,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     2.34,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     3.97,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     4.1,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     4.11,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     4.31,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     4.63,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     4.8,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.16,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     5.36,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     5.52,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.85,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.51,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     10.54,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.02,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     13.44,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     13.46,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "m1",
+   "trial": 1,
+   "status": "completed",
+   "total": 24111,
+   "list": [
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP"
+   ],
+   "seconds": 14.94,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 21719,
+   "outputTokens": 2180,
+   "costUsd": 0.029088620000000003,
+   "modelTurns": 10,
+   "workerCalls": 2,
+   "toolCalls": 6,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.12,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.13,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.13,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.14,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.79,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.06,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.48,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.43,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.6,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.93,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     14.94,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "m1",
+   "trial": 1,
+   "status": "completed",
+   "total": 24111,
+   "list": [
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP"
+   ],
+   "seconds": 15.4,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 31866,
+   "outputTokens": 3208,
+   "costUsd": 0.029359565,
+   "modelTurns": 15,
+   "workerCalls": 3,
+   "toolCalls": 9,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.6,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.61,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.62,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     7.53,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     7.54,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     7.54,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     7.89,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.21,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.37,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.55,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.98,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.16,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.81,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     15.38,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     15.4,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "m2",
+   "trial": 1,
+   "status": "completed",
+   "total": 43798,
+   "list": [
+    "cj-40152167x3:KEEP",
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "seconds": 11.27,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 15300,
+   "outputTokens": 1764,
+   "costUsd": 0.025233879999999997,
+   "modelTurns": 12,
+   "workerCalls": 2,
+   "toolCalls": 8,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     3.62,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     3.63,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     3.63,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     3.64,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.39,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.6,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.92,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.14,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.45,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.68,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.97,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.09,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.24,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     11.27,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "m2",
+   "trial": 1,
+   "status": "completed",
+   "total": 43798,
+   "list": [
+    "cj-40152167x3:KEEP",
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "seconds": 19.67,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 31361,
+   "outputTokens": 3363,
+   "costUsd": 0.025258049999999997,
+   "modelTurns": 18,
+   "workerCalls": 3,
+   "toolCalls": 11,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     6.01,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     6.02,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     7.34,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     7.41,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     7.46,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     12.31,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     12.33,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     14.24,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     14.58,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     14.71,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     14.99,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     15.25,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.72,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.77,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.95,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     19.63,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     19.67,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "g01",
+   "trial": 2,
+   "status": "completed",
+   "total": 24111,
+   "list": [
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP"
+   ],
+   "seconds": 12.83,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 15806,
+   "outputTokens": 1984,
+   "costUsd": 0.02498493,
+   "modelTurns": 10,
+   "workerCalls": 2,
+   "toolCalls": 6,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.08,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.09,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.09,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.1,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.63,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.96,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.16,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.48,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.71,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.89,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.8,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.83,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g01",
+   "trial": 2,
+   "status": "completed",
+   "total": 24111,
+   "list": [
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP"
+   ],
+   "seconds": 12.04,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 26282,
+   "outputTokens": 3119,
+   "costUsd": 0.02701233,
+   "modelTurns": 15,
+   "workerCalls": 3,
+   "toolCalls": 9,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.42,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.44,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.44,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.9,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     5.92,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     5.96,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     6.19,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.41,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.7,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.95,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.25,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.39,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.69,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     12.0,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.04,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "g02",
+   "trial": 2,
+   "status": "completed",
+   "total": 76715,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:SUBSTITUTE",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 6.58,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 11237,
+   "outputTokens": 955,
+   "costUsd": 0.0234103,
+   "modelTurns": 9,
+   "workerCalls": 1,
+   "toolCalls": 7,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.01,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.02,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     1.69,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.01,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.21,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.53,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.75,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     3.07,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     3.19,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.54,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.58,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g02",
+   "trial": 2,
+   "status": "completed",
+   "total": 76715,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:SUBSTITUTE",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 7.15,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 22015,
+   "outputTokens": 1993,
+   "costUsd": 0.025832439999999998,
+   "modelTurns": 14,
+   "workerCalls": 2,
+   "toolCalls": 10,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.01,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     1.33,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     1.41,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     1.46,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     1.57,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     1.88,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.1,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.49,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.67,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.94,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     3.09,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     5.22,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     7.12,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     7.15,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "g05",
+   "trial": 2,
+   "status": "completed",
+   "total": 54966,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 10.91,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 14031,
+   "outputTokens": 1597,
+   "costUsd": 0.01918008,
+   "modelTurns": 9,
+   "workerCalls": 2,
+   "toolCalls": 5,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.05,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.06,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.06,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.07,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.62,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.9,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.15,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.44,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.65,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.89,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.91,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g05",
+   "trial": 2,
+   "status": "completed",
+   "total": 54966,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 10.28,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 29380,
+   "outputTokens": 2307,
+   "costUsd": 0.01996171,
+   "modelTurns": 14,
+   "workerCalls": 3,
+   "toolCalls": 8,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.18,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.19,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.2,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.68,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     5.69,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     5.74,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     5.78,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.07,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.32,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.5,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.79,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.94,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     10.26,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.28,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "g07",
+   "trial": 2,
+   "status": "completed",
+   "total": 85267,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40184574x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:SUBSTITUTE",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 12.63,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 16877,
+   "outputTokens": 1917,
+   "costUsd": 0.027525559999999998,
+   "modelTurns": 12,
+   "workerCalls": 2,
+   "toolCalls": 8,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.33,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.34,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.34,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.35,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.42,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.65,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.83,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.12,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.0,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.08,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.6,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.63,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g07",
+   "trial": 2,
+   "status": "completed",
+   "total": 85267,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40184574x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:SUBSTITUTE",
+    "cj-40229248x1:SUBSTITUTE",
+    "cj-40239197x1:KEEP"
+   ],
+   "seconds": 12.16,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 27693,
+   "outputTokens": 3116,
+   "costUsd": 0.028476399999999995,
+   "modelTurns": 17,
+   "workerCalls": 3,
+   "toolCalls": 11,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.28,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.29,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.3,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.63,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     5.71,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     5.84,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     6.16,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.47,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.65,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.93,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.18,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.73,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.95,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.4,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     12.12,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.16,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "g14",
+   "trial": 2,
+   "status": "completed",
+   "total": 44185,
+   "list": [
+    "cj-40156827x1:KEEP",
+    "cj-40212600x2:CONFIRM",
+    "cj-40219700x1:KEEP",
+    "cj-40219930x1:KEEP"
+   ],
+   "seconds": 6.85,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 9670,
+   "outputTokens": 676,
+   "costUsd": 0.0171523,
+   "modelTurns": 8,
+   "workerCalls": 1,
+   "toolCalls": 6,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.01,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.01,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     2.41,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.62,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.79,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     3.07,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     3.35,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     3.51,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.83,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.85,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g14",
+   "trial": 2,
+   "status": "completed",
+   "total": 44185,
+   "list": [
+    "cj-40156827x1:KEEP",
+    "cj-40212600x2:CONFIRM",
+    "cj-40219700x1:KEEP",
+    "cj-40219930x1:KEEP"
+   ],
+   "seconds": 5.78,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 20463,
+   "outputTokens": 1441,
+   "costUsd": 0.018340969999999998,
+   "modelTurns": 13,
+   "workerCalls": 2,
+   "toolCalls": 9,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     0.01,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     1.5,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     1.6,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     1.61,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     1.88,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.13,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     2.67,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     3.01,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     3.18,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     4.42,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.75,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.78,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "g17",
+   "trial": 2,
+   "status": "completed",
+   "total": 18409,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM"
+   ],
+   "seconds": 11.77,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 19529,
+   "outputTokens": 1322,
+   "costUsd": 0.02260562,
+   "modelTurns": 13,
+   "workerCalls": 3,
+   "toolCalls": 7,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     2.45,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     2.46,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     2.46,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     2.47,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.27,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     4.56,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     4.77,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.14,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     5.36,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     5.53,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.85,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.89,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.3,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.76,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     11.77,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "g17",
+   "trial": 2,
+   "status": "completed",
+   "total": 18409,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM"
+   ],
+   "seconds": 12.21,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 29005,
+   "outputTokens": 2220,
+   "costUsd": 0.024288165,
+   "modelTurns": 18,
+   "workerCalls": 4,
+   "toolCalls": 10,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     2.26,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     2.28,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     2.28,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     3.57,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     3.66,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     3.7,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     4.01,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     4.32,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     4.5,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     4.8,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     5.05,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     5.22,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.5,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     9.25,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     9.28,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.2,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.21,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "m1",
+   "trial": 2,
+   "status": "completed",
+   "total": 24111,
+   "list": [
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP"
+   ],
+   "seconds": 19.29,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 25035,
+   "outputTokens": 2793,
+   "costUsd": 0.03451442,
+   "modelTurns": 11,
+   "workerCalls": 2,
+   "toolCalls": 6,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     6.41,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     6.42,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     6.42,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     6.43,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.38,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.67,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.87,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.2,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.42,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.6,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     19.27,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     19.29,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "m1",
+   "trial": 2,
+   "status": "completed",
+   "total": 24111,
+   "list": [
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP"
+   ],
+   "seconds": 15.5,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 31832,
+   "outputTokens": 3321,
+   "costUsd": 0.028205180000000003,
+   "modelTurns": 15,
+   "workerCalls": 3,
+   "toolCalls": 9,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     6.98,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     6.99,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     7.0,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.4,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     8.48,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     8.53,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     8.55,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.84,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.09,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.27,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.94,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.09,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.23,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     15.48,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     15.5,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "m2",
+   "trial": 2,
+   "status": "completed",
+   "total": 43798,
+   "list": [
+    "cj-40152167x3:KEEP",
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "seconds": 8.9,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 14035,
+   "outputTokens": 1401,
+   "costUsd": 0.016732579999999997,
+   "modelTurns": 9,
+   "workerCalls": 2,
+   "toolCalls": 5,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     3.6,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     3.61,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     3.61,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     3.62,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.16,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.45,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.7,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.06,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.13,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.89,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.9,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "m2",
+   "trial": 2,
+   "status": "completed",
+   "total": 43798,
+   "list": [
+    "cj-40152167x3:KEEP",
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "seconds": 18.33,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 25537,
+   "outputTokens": 3175,
+   "costUsd": 0.025682045,
+   "modelTurns": 17,
+   "workerCalls": 3,
+   "toolCalls": 11,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.7,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.71,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.96,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     6.05,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     6.09,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     11.04,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     11.06,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.65,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.92,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     13.18,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     13.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     13.73,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.02,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.26,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.43,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     18.3,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     18.33,
+     "done",
+     null,
+     null
+    ]
+   ]
+  }
+ ]
+}

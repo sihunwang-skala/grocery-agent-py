@@ -1,0 +1,72 @@
+[
+  {
+    "name": "CJ더마켓 상품 페이지 (크롤링)",
+    "url": "https://www.cjthemarket.com",
+    "kind": "수집 데이터",
+    "countKey": "products",
+    "fields": "상품명, 브랜드, 분류, 용량, 가격, 판매 여부, 이미지 주소, 상품 주소, 확인 시각",
+    "terms": "2026-12-10 이용약관 확인: 크롤링 금지 조항은 찾지 못함. 제23조는 사이트 저작물의 영리 목적 복제·배포에 사전 승낙을 요구. 법률 검토 아님",
+    "llm": "상품명·가격을 AI API로 전송",
+    "status": "사용 중"
+  },
+  {
+    "name": "한국소비자원 생필품 가격 정보 (참가격)",
+    "countKey": "survey",
+    "url": "https://www.data.go.kr/data/15083256/fileData.do",
+    "kind": "공식 CSV",
+    "fields": "상품명, 조사일, 판매가격, 판매업소, 제조사, 세일 여부",
+    "terms": "무료, 이용허락범위 제한 없음",
+    "llm": "조회한 상품의 요약만 전송",
+    "status": "도구·검색에서 사용"
+  },
+  {
+    "name": "한국소비자원 생필품 가격 상품별 통계 (2020~2024)",
+    "countKey": "monthly",
+    "url": "https://www.data.go.kr/data/15143890/fileData.do",
+    "kind": "공식 CSV",
+    "fields": "조사일, 상품명, 평균판매가격",
+    "terms": "무료, 이용허락범위 제한 없음",
+    "llm": "조회한 상품의 요약만 전송",
+    "status": "도구·검색에서 사용"
+  },
+  {
+    "name": "평가용 가상 이력",
+    "countKey": "evaluation",
+    "url": null,
+    "kind": "가상 데이터 (scripts/generate-eval.js, seed 20261210)",
+    "fields": "가구 100곳, 24~36개월, 구매일, 상품 ID, 수량, 금액",
+    "terms": "직접 생성",
+    "llm": "전송 안 함",
+    "status": "평가와 유사 가구 참고에 사용"
+  },
+  {
+    "name": "데모 구매 이력",
+    "url": null,
+    "kind": "가상 데이터 (scripts/seed.js)",
+    "countKey": "purchases",
+    "fields": "사용자 ID, 상품 ID, 구매일, 수량, 결제 금액",
+    "terms": "직접 생성",
+    "llm": "AI API로 전송",
+    "status": "사용 중"
+  },
+  {
+    "name": "성인 여성 식품 전자상거래 연구 (J Nutr Health 2019)",
+    "countKey": "research",
+    "url": "https://doi.org/10.4163/jnh.2019.52.3.310",
+    "kind": "연구 자료",
+    "fields": "40대 온라인 식품 구매 경험자 109명의 선택 기준과 이용 이유 (표 3)",
+    "terms": "수치 인용만 함. 원자료 없음",
+    "llm": "전송 안 함",
+    "status": "기획 근거"
+  },
+  {
+    "name": "소비자 인터뷰 기사 5건",
+    "countKey": "articles",
+    "url": null,
+    "kind": "공개 기사",
+    "fields": "행동 요약과 출처 링크 (사용자 · 페르소나 탭)",
+    "terms": "기사 전문과 취재원 개인정보는 저장하지 않음",
+    "llm": "전송 안 함",
+    "status": "페르소나 근거"
+  }
+]

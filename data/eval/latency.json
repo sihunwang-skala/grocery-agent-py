@@ -1,0 +1,462 @@
+[
+ {
+  "group": "장보기",
+  "title": "이번 주 장보기 챙기기",
+  "message": "이번 주 장보기 준비해 줘",
+  "firstMs": 308,
+  "totalMs": 16924,
+  "events": 46,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "장보기",
+  "title": "평소 먹던 것 담기",
+  "message": "평소 먹던 거 담아줘",
+  "firstMs": 23,
+  "totalMs": 1173,
+  "events": 16,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "장보기",
+  "title": "곧 떨어질 것 보기",
+  "message": "곧 떨어질 거 알려줘",
+  "firstMs": 16,
+  "totalMs": 961,
+  "events": 16,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "장보기",
+  "title": "이 상품 언제 떨어질까",
+  "message": "비비고 왕만두 곧 떨어질까?",
+  "firstMs": 17,
+  "totalMs": 977,
+  "events": 16,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "장보기",
+  "title": "계절 상품 챙기기",
+  "message": "계절 상품도 챙겨 줘",
+  "firstMs": 18,
+  "totalMs": 16048,
+  "events": 52,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "장보기",
+  "title": "살 만한 것 추천받기",
+  "message": "뭐 살 만한 거 추천해 줘",
+  "firstMs": 13,
+  "totalMs": 1324,
+  "events": 16,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "장보기",
+  "title": "구글 캘린더에 장보기 넣기",
+  "message": "장보기 캘린더에 넣어 줘",
+  "firstMs": 20,
+  "totalMs": 1227,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "장보기",
+  "title": "영양 정보 보기",
+  "message": "만두 영양 정보 알려 줘",
+  "firstMs": 19,
+  "totalMs": 1069,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "장보기",
+  "title": "손님 오는 주 준비",
+  "message": "손님이 와서 이번 주는 먹을 사람이 늘었어",
+  "firstMs": 16,
+  "totalMs": 13710,
+  "events": 43,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "장보기",
+  "title": "아이들 먹을 것 위주",
+  "message": "아이들 먹을 것 위주로 장보기 준비해 줘",
+  "firstMs": 12,
+  "totalMs": 12805,
+  "events": 48,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "목록",
+  "title": "상품 담기",
+  "message": "비비고 왕만두 담아줘",
+  "firstMs": 13,
+  "totalMs": 14,
+  "events": 8,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "목록",
+  "title": "원하는 개수로 담기",
+  "message": "비비고 왕만두 2개 담아줘",
+  "firstMs": 11,
+  "totalMs": 11,
+  "events": 8,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "목록",
+  "title": "상품 빼기",
+  "message": "비비고 왕만두 빼 줘",
+  "firstMs": 37,
+  "totalMs": 37,
+  "events": 8,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "목록",
+  "title": "담긴 목록 보기",
+  "message": "지금 담긴 거 보여줘",
+  "firstMs": 10,
+  "totalMs": 1408,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "목록",
+  "title": "지금 총액 보기",
+  "message": "지금 총 얼마야?",
+  "firstMs": 22,
+  "totalMs": 1193,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "목록",
+  "title": "장보기 마무리",
+  "message": "이대로 장보기 마무리해 줘",
+  "firstMs": 15,
+  "totalMs": 1130,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "절약",
+  "title": "금액 안에서 장보기",
+  "message": "5만 원 이하로 장보기",
+  "firstMs": 19,
+  "totalMs": 14236,
+  "events": 49,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "절약",
+  "title": "예산 정해 두기",
+  "message": "이번 장보기 예산은 5만 원이야",
+  "firstMs": 13,
+  "totalMs": 1211,
+  "events": 16,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "절약",
+  "title": "식비 줄이기",
+  "message": "식비를 좀 줄이고 싶어",
+  "firstMs": 20,
+  "totalMs": 12921,
+  "events": 49,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "절약",
+  "title": "10% 줄여서 준비",
+  "message": "평소보다 10% 줄여서 준비해 줘",
+  "firstMs": 12,
+  "totalMs": 14931,
+  "events": 51,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "절약",
+  "title": "더 싼 상품 찾기",
+  "message": "더 저렴한 상품 찾아줘",
+  "firstMs": 12,
+  "totalMs": 22889,
+  "events": 57,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "절약",
+  "title": "이 상품보다 싼 것",
+  "message": "비비고 왕만두 더 싼 거 찾아줘",
+  "firstMs": 11,
+  "totalMs": 6572,
+  "events": 27,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "절약",
+  "title": "대용량 빼고 담기",
+  "message": "대용량은 빼고 장보기 준비해 줘",
+  "firstMs": 15,
+  "totalMs": 16137,
+  "events": 47,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "절약",
+  "title": "오른 값이 부담될 때",
+  "message": "가격이 오른 건 부담돼서 다른 걸로 준비해 줘",
+  "firstMs": 13,
+  "totalMs": 13319,
+  "events": 38,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "절약",
+  "title": "미리 사둘지 판단",
+  "message": "가격 올랐는데 미리 사둘까?",
+  "firstMs": 14,
+  "totalMs": 3927,
+  "events": 24,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "가격",
+  "title": "비싸진 상품 보기",
+  "message": "지난번보다 비싼 상품 알려줘",
+  "firstMs": 16,
+  "totalMs": 13149,
+  "events": 38,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "가격",
+  "title": "이 상품 지금 얼마",
+  "message": "비비고 왕만두 지금 얼마야?",
+  "firstMs": 13,
+  "totalMs": 1167,
+  "events": 15,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "가격",
+  "title": "이 상품 비교하기",
+  "message": "비비고 왕만두 비교해 줘",
+  "firstMs": 31,
+  "totalMs": 31,
+  "events": 8,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "가격",
+  "title": "이런 상품 뭐 있어",
+  "message": "비비고 왕만두 뭐 있는지 다 보여줘",
+  "firstMs": 11,
+  "totalMs": 1421,
+  "events": 14,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "기록",
+  "title": "얼마 썼는지 보기",
+  "message": "최근 3개월 지출 보여줘",
+  "firstMs": 14,
+  "totalMs": 1014,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "기록",
+  "title": "이번 달 지출",
+  "message": "이번 달 얼마 썼어?",
+  "firstMs": 12,
+  "totalMs": 1334,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "기록",
+  "title": "자주 산 상품 순위",
+  "message": "최근 3개월에 몇 번 샀어?",
+  "firstMs": 19,
+  "totalMs": 1284,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "기록",
+  "title": "올해 많이 산 것",
+  "message": "올해 몇 번 샀어?",
+  "firstMs": 20,
+  "totalMs": 1279,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "기록",
+  "title": "작년 이맘때 산 것",
+  "message": "작년 이맘때 뭐 샀어?",
+  "firstMs": 21,
+  "totalMs": 1123,
+  "events": 10,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "기록",
+  "title": "작년 이맘때 몇 번 샀지",
+  "message": "비비고 왕만두 작년 이맘때 몇 번 샀어?",
+  "firstMs": 11,
+  "totalMs": 1164,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "기록",
+  "title": "최근에 몇 번 샀지",
+  "message": "비비고 왕만두 최근 3개월에 몇 번 샀어?",
+  "firstMs": 33,
+  "totalMs": 1173,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "기록",
+  "title": "얼마나 자주 사지",
+  "message": "비비고 왕만두는 얼마나 자주 사?",
+  "firstMs": 19,
+  "totalMs": 1224,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "기록",
+  "title": "마지막으로 언제 샀지",
+  "message": "비비고 왕만두 마지막으로 언제 샀어?",
+  "firstMs": 16,
+  "totalMs": 1479,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "취향",
+  "title": "이번 주만 빼기",
+  "message": "이번 주엔 비비고 왕만두은 빼 줘",
+  "firstMs": 10,
+  "totalMs": 1020,
+  "events": 14,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "취향",
+  "title": "브랜드 계속 빼기",
+  "message": "앞으로 비비고 브랜드는 빼고 장보기 준비해 줘",
+  "firstMs": 20,
+  "totalMs": 8693,
+  "events": 38,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "취향",
+  "title": "브랜드 유지하기",
+  "message": "브랜드는 바꾸지 말고 장보기 준비해 줘",
+  "firstMs": 19,
+  "totalMs": 15102,
+  "events": 48,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "취향",
+  "title": "아이 것은 브랜드 유지",
+  "message": "아이 먹는 건 브랜드 바꾸지 말고 준비해 줘",
+  "firstMs": 13,
+  "totalMs": 19327,
+  "events": 61,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "취향",
+  "title": "양이 많았을 때",
+  "message": "지난번 비비고 왕만두는 양이 너무 많았어",
+  "firstMs": 12,
+  "totalMs": 1153,
+  "events": 15,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "취향",
+  "title": "큰 용량 좋아함",
+  "message": "비비고 왕만두는 대용량이 좋아",
+  "firstMs": 12,
+  "totalMs": 1261,
+  "events": 14,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "취향",
+  "title": "담긴 대로 두기",
+  "message": "비비고 왕만두는 그대로 둬",
+  "firstMs": 18,
+  "totalMs": 1115,
+  "events": 13,
+  "end": "done",
+  "error": null
+ },
+ {
+  "group": "취향",
+  "title": "왜 담았는지 듣기",
+  "message": "왜 비비고 왕만두를 담았어?",
+  "firstMs": 11,
+  "totalMs": 3592,
+  "events": 24,
+  "end": "done",
+  "error": null
+ }
+]

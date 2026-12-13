@@ -1,0 +1,218 @@
+/* The first screen: a phone-width assistant, whatever the window size. */
+.assistant { max-width: 430px; height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; background: var(--surface); box-shadow: 0 0 40px rgba(0, 0, 0, .07); word-break: keep-all; }
+.assistant [hidden] { display: none !important; }
+.a-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding: 14px 16px 8px; }
+.a-round { justify-self: start; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--surface); box-shadow: 0 2px 14px rgba(0, 0, 0, .1); text-decoration: none; font-size: 20px; }
+.a-me { display: flex; flex-direction: column; align-items: center; }
+.a-face { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--brand-soft); font-size: 34px; }
+.a-me b { margin-top: -8px; padding: 3px 14px; border-radius: 999px; background: var(--surface); box-shadow: 0 2px 10px rgba(0, 0, 0, .09); font-size: 14px; }
+.a-top .who { justify-self: end; }
+
+.a-chat, .a-ideas { flex: 1; min-height: 0; }
+.a-chat { display: flex; flex-direction: column; }
+.assistant .chat { position: static; flex: 1; display: flex; flex-direction: column; min-height: 0; width: auto; max-height: none; margin: 0; padding: 0 14px 8px; border: 0; border-radius: 0; box-shadow: none; }
+.assistant .chat-head, .assistant .chat-context { display: none; }
+.assistant .chat .log { flex: 1 1 0; height: auto; max-height: none; min-height: 0; }
+.assistant .chat form input { border-radius: 999px; }
+.assistant .chat form button { border-radius: 999px; }
+.a-home { display: flex; flex-direction: column; }
+.a-home .a-sum { display: flex; justify-content: space-between; margin: 12px 4px 0; font-size: 18px; }
+.a-go { align-self: flex-start; margin: 8px 0 4px; padding: 10px 16px; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 700; text-decoration: none; }
+
+.a-ideas { overflow-y: auto; padding: 4px 16px 12px; }
+.a-areas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px; border-radius: 26px; box-shadow: 0 2px 18px rgba(0, 0, 0, .08); }
+.a-areas button { border: 0; background: none; border-radius: 999px; padding: 8px 0; color: var(--sub); }
+.a-areas button.on { background: var(--brand-soft); color: var(--ink); font-weight: 700; }
+.a-areas button:disabled { opacity: .45; cursor: default; }
+.a-ideas h2 { margin: 22px 0 10px; }
+.a-task { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; width: 100%; margin-bottom: 10px; padding: 16px; border: 0; border-radius: 20px; background: #f6f3f4; text-align: left; }
+.a-task b { display: block; }
+.a-task small { display: block; margin-top: 2px; color: var(--sub); }
+.a-task i { font-style: normal; font-size: 20px; color: var(--sub); }
+.a-icon { font-size: 28px; }
+
+.a-tabs { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 12px max(12px, env(safe-area-inset-bottom)); padding: 6px; border-radius: 999px; box-shadow: 0 2px 18px rgba(0, 0, 0, .12); }
+.a-tabs button { display: flex; flex-direction: column; align-items: center; border: 0; background: none; border-radius: 999px; padding: 5px 0; font-size: 11px; color: var(--sub); }
+.a-tabs button span { font-size: 20px; }
+.a-tabs button.on { background: var(--brand-soft); color: var(--ink); font-weight: 700; }
+
+.phone-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 100dvh; }
+.phone { width: 406px; height: min(860px, calc(100dvh - 60px)); border: 8px solid #231c20; border-radius: 44px; background: var(--surface); box-shadow: 0 18px 50px rgba(0, 0, 0, .18); }
+.phone-wide { color: var(--sub); font-size: 13px; }
+/* Both screens sit in the same phone on a wide window, so moving between them keeps the shape. */
+@media (min-width: 861px) {
+  .assistant { box-sizing: border-box; width: 406px; height: min(860px, calc(100dvh - 60px)); margin: max(0px, calc((100dvh - min(860px, calc(100dvh - 60px)) - 28px) / 2)) auto 0; overflow: hidden; border: 8px solid #231c20; border-radius: 44px; box-shadow: 0 18px 50px rgba(0, 0, 0, .18); }
+}
+.a-choices { margin: 0; padding: 0; list-style: none; }
+.a-choices li { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 12px 16px; border-radius: 20px; background: #f6f3f4; }
+.a-choices li > button { flex: none; margin-left: auto; }
+.a-choices li img { flex: none; width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
+.a-choices li img + span { flex: 1; min-width: 0; }
+.a-choices li img + span b { display: block; font-size: 14px; }
+.a-choices li img + span small { display: block; color: var(--sub); }
+.a-spent { margin: 8px 0 0; }
+.a-spent p { font-size: 24px; }
+.a-ask { display: block; width: 100%; margin: 0 0 8px; border: 0; cursor: pointer; text-align: center; }
+.a-shade { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .45); }
+.a-sheet { position: relative; width: 100%; max-width: 480px; max-height: 92%; overflow-y: auto; padding: 28px 20px 20px; border-radius: 28px 28px 0 0; background: var(--surface); text-align: center; }
+.a-sheet h3 { margin: 10px 0 8px; font-size: 20px; word-break: keep-all; }
+.a-sheet p { margin: 0 0 14px; color: var(--sub); word-break: keep-all; }
+.a-big { font-size: 48px; }
+.a-close { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 24px; cursor: pointer; }
+.a-example { margin-bottom: 12px; padding: 14px 16px; border-radius: 20px; background: #f6f3f4; text-align: left; }
+.a-example em { margin-right: 6px; padding: 2px 8px; border-radius: 999px; background: var(--surface); font-style: normal; font-size: 12px; }
+.a-example dl { margin: 10px 0 0; }
+.a-example dl div { display: flex; gap: 12px; justify-content: space-between; padding: 4px 0; }
+.a-example dt { color: var(--sub); }
+.a-example dd { margin: 0; text-align: right; }
+.a-words { font-size: 13px; }
+.a-start { width: 100%; padding: 14px; border: 0; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 700; cursor: pointer; }
+.a-task { grid-template-columns: 40px minmax(0, 1fr) auto; white-space: normal; word-break: keep-all; }
+/* The sheet stays inside the phone, also where the phone is drawn on a wide window. */
+.assistant { position: relative; }
+.a-shade { position: absolute; border-radius: inherit; }
+.a-screens { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.a-screens a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 16px; background: #f6f3f4; color: inherit; font-size: 12px; text-align: center; text-decoration: none; }
+.a-screens span { font-size: 24px; }
+.a-ideas h3 { margin: 16px 0 10px; color: var(--sub); font-size: 14px; }
+.a-ideas h2.a-hand { margin-bottom: 0; }
+.a-kinds { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0; }
+.a-kinds button { flex: none; padding: 8px 12px; border: 0; border-radius: 999px; background: #f6f3f4; cursor: pointer; }
+.a-kinds button.on { background: var(--brand); color: #fff; }
+.a-blank { margin-bottom: 12px; }
+.a-blank input { box-sizing: border-box; width: 100%; padding: 12px 16px; border: 1px solid #e4dde0; border-radius: 999px; font: inherit; }
+.a-blank div { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+.a-blank div button { padding: 6px 12px; border: 0; border-radius: 999px; background: #f6f3f4; cursor: pointer; }
+.a-blank div button.on { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+.a-example p { margin: 8px 0 0; font-size: 13px; white-space: pre-line; }
+.a-start:disabled { opacity: .45; cursor: default; }
+/* A way to another screen, not something the assistant said. */
+.a-detail { align-self: center; margin: 10px 0 2px; font-size: 13px; color: var(--sub); text-decoration: underline; }
+.assistant .chat form button.new-round { flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid #e4dde0; border-radius: 50%; background: var(--surface); color: var(--sub); font-size: 20px; }
+/* The shopping screen inside the phone: the same tabs stay at the bottom, and what floats there moves above them. */
+.a-tabs-shop { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; margin: 0 8px 8px; background: var(--surface); }
+.a-tabs-shop a { text-decoration: none; color: inherit; }
+body:has(.a-tabs-shop) { padding-bottom: 150px; }
+body:has(.a-tabs-shop) .mobile-cart { bottom: 146px; }
+/* A message box within reach on the shopping screen too: it opens the chat. */
+body:has(.a-tabs-shop) .fab { left: 12px; right: 12px; bottom: 92px; min-height: 46px; padding: 0 18px; border: 1px solid #e4dde0; border-radius: 999px; background: var(--surface); color: var(--sub); text-align: left; font-weight: 400; box-shadow: 0 4px 14px rgba(0, 0, 0, .1); }
+body:has(.a-tabs-shop) #shopping-list.sheet > .cart { bottom: 210px; }
+body:has(.a-tabs-shop) #shopping-list > .chat, body:has(.a-tabs-shop) .chat { bottom: 92px; }
+body:has(.a-tabs-shop) .toast { bottom: 170px; }
+.a-tabs-shop a { display: flex; flex-direction: column; align-items: center; border-radius: 999px; padding: 5px 0; font-size: 11px; line-height: 1.4; color: var(--sub); }
+.a-tabs-shop a span { font-size: 20px; }
+body:has(.a-tabs-shop) { overflow-x: hidden; }
+body:has(.a-tabs-shop) .search { margin: 0 16px 6px; max-width: none; }
+
+/* All products on a phone: one scrolling row of kinds, filters side by side, and one product per row. */
+body:has(.a-tabs-shop) .shop .categories { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; }
+body:has(.a-tabs-shop) .shop .categories button { flex: none; min-height: 34px; padding: 0 14px; font-size: 13px; }
+body:has(.a-tabs-shop) .shop .browse-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+body:has(.a-tabs-shop) .shop .browse-bar select { width: 100%; min-width: 0; min-height: 36px; padding: 0 6px; font-size: 13px; }
+body:has(.a-tabs-shop) .shop .grid:has(> .browse) { grid-template-columns: 1fr; gap: 8px; }
+body:has(.a-tabs-shop) .shop .card.browse { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border: 0; border-radius: 18px; background: #fff; }
+body:has(.a-tabs-shop) .shop .card.browse .photo { width: 84px; height: 84px; border-radius: 14px; overflow: hidden; }
+body:has(.a-tabs-shop) .shop .card.browse .photo img { width: 100%; height: 100%; object-fit: cover; }
+body:has(.a-tabs-shop) .shop .card.browse .info { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: center; padding: 0; }
+body:has(.a-tabs-shop) .shop .card.browse .info > * { grid-column: 1; margin: 0; text-align: left; }
+body:has(.a-tabs-shop) .shop .card.browse .info > .add { grid-column: 2; grid-row: 1 / span 4; width: auto; min-height: 38px; padding: 0 14px; }
+body:has(.a-tabs-shop) .shop .card.browse .name { min-height: 0; font-size: 14px; line-height: 1.4; }
+
+/* The list and the message box share one line, so less of the page is covered. */
+body:has(.a-tabs-shop) { padding-bottom: 150px; }
+body:has(.a-tabs-shop) .fab { right: 172px; }
+body:has(.a-tabs-shop) .mobile-cart { left: auto; right: 12px; bottom: 92px; width: 152px; min-height: 46px; padding: 4px 14px; gap: 6px; border-radius: 999px; }
+body:has(.a-tabs-shop) .mobile-cart > span:first-child { font-size: 0; }
+body:has(.a-tabs-shop) .mobile-cart > span:first-child b { font-size: 13px; }
+body:has(.a-tabs-shop) .mobile-cart strong { font-size: 14px; }
+body:has(.a-tabs-shop) #shopping-list.sheet > .cart { bottom: 146px; }
+
+/* Type and controls sit smaller, as in a phone app: the framed page is laid out wider than the frame and shrunk into it. */
+.phone { zoom: .87; width: 464px; height: calc(min(860px, 100dvh - 60px) / .87); }
+@media (max-width: 860px) { .assistant { max-width: 490px; } }
+.a-quick { width: 40px; min-height: 40px; padding: 0; border-radius: 50%; font-size: 18px; background: var(--surface); box-shadow: 0 2px 10px rgba(0, 0, 0, .1); }
+.a-top > .a-right { justify-self: end; display: flex; align-items: center; gap: 8px; }
+/* The talk screen draws its own phone on a wide window, so it is shrunk the same way. */
+@media (min-width: 491px) {
+  .assistant { zoom: .87; width: 464px; max-width: none; height: calc(min(860px, 100dvh - 60px) / .87); margin: calc(max(0px, (100dvh - min(860px, 100dvh - 60px) - 28px) / 2) / .87) auto 0; }
+}
+.a-example p { white-space: normal; text-align: left; }
+.a-shots { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.a-shots li { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px; background: var(--surface); text-align: left; }
+.a-shots img, .a-shots i { flex: none; width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: #eee9ea; }
+.a-shots span { flex: 1; min-width: 0; font-size: 13px; line-height: 1.35; color: var(--ink); }
+.a-shots b { flex: none; font-size: 14px; color: var(--ink); }
+.a-example .a-more { font-size: 12px; text-align: right; }
+/* The second row only narrows the first, so it sits in its own tinted box with smaller, squarer buttons. */
+.categories.small { display: flex; margin: 6px 0 10px; gap: 6px; }
+.categories.small button { min-height: 30px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--line); background: #fff; font-size: 12px; color: var(--ink); }
+.categories.small button.on { background: var(--brand); color: #fff; font-weight: 800; }
+.a-folder { margin-bottom: 8px; border-radius: 16px; background: #f6f3f4; }
+.a-folder summary { display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; list-style: none; }
+.a-folder summary::-webkit-details-marker { display: none; }
+.a-folder summary b { flex: 1; }
+.a-folder summary em { font-style: normal; font-weight: 700; color: var(--brand); }
+.a-folder summary em::after { content: ' ▾'; color: var(--sub); }
+.a-folder[open] summary em::after { content: ' ▴'; }
+.a-folder ul { list-style: none; margin: 0; padding: 0 8px 8px; display: grid; gap: 6px; }
+.a-folder li { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 12px; background: var(--surface); }
+.a-folder li img, .a-folder li > i { flex: none; width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: #eee9ea; }
+.a-folder li > span { flex: 1; min-width: 0; }
+.a-folder li > span > b { display: block; font-size: 13px; }
+.a-folder small { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.a-folder small button { min-height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12px; }
+.a-ideas .a-kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.a-ideas .a-kinds button { width: 100%; min-height: 36px; padding: 0 4px; font-size: 13px; white-space: nowrap; }
+/* The person in the middle opens the account menu. */
+.a-top details.a-me { margin: 0; justify-self: center; position: relative; font-weight: 400; }
+.a-top details.a-me summary { display: flex; flex-direction: column; align-items: center; cursor: pointer; list-style: none; }
+.a-top details.a-me .a-face { position: relative; }
+.a-top details.a-me .a-face i { position: absolute; right: -4px; bottom: 2px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 6px rgba(0, 0, 0, .18); font-style: normal; font-size: 12px; }
+.a-top details.a-me .menu { right: auto; left: 50%; transform: translateX(-50%); text-align: left; }
+.a-top .menu-note { font-size: 12px; font-weight: 700; color: var(--sub); }
+.a-top .menu-note em { margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-style: normal; }
+.a-top details.a-me .menu b { margin: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+.a-top .a-quick { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 52px; min-height: 46px; border: 0; border-radius: 16px; background: var(--brand-soft, #faedf3); color: var(--brand); box-shadow: none; font-size: 10.5px; font-weight: 800; }
+.a-today.a-spent { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.a-spent small { margin: 0; } .a-spent b { font-size: 22px; }
+.a-spent em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 700; color: #1f8a7a; } .a-spent em.up { color: #b5730f; }
+.a-spent em::after { content: ' (전 30일 대비)'; font-weight: 400; color: var(--sub); }
+body:has(.a-tabs-shop) .fab.shop-ask { display: flex; padding: 0 6px; }
+body:has(.a-tabs-shop) .shop-ask input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 12px; outline: none; font-size: 14px; }
+body:has(.a-tabs-shop) #shopping-list > .chat, body:has(.a-tabs-shop) .chat { left: 8px; right: 8px; width: auto; height: 52vh; max-height: 52vh; }
+/* In the sheet only the messages scroll; the message box stays in sight. */
+body:has(.a-tabs-shop) .chat { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 10px; }
+body:has(.a-tabs-shop) .chat > .log { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+body:has(.a-tabs-shop) .chat > :not(.log) { flex-shrink: 0; }
+.assistant .chat form button.new-round, .chat form button.new-round { flex: none; width: auto; min-width: max-content; padding: 0 10px; font-size: 12px; line-height: 1; }
+body:has(.a-tabs-shop) .shop-ask .shop-send { flex: none; align-self: center; min-height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--brand); color: #fff; font-size: 12.5px; font-weight: 700; }
+body:has(.a-tabs-shop) .shop-ask .shop-send:disabled { opacity: .45; }
+
+.a-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 6px; font-size: 17px; font-weight: 700; color: var(--ink); }
+.a-sentence input { min-width: 0; max-width: 100%; padding: 8px 10px; border: 2px solid var(--line, #e6d3db); border-radius: 12px; font: inherit; text-align: center; }
+.a-sentence input:focus { outline: 0; border-color: #b53d7f; }
+
+.obs-note { margin: 4px 14px 0; font-size: 13px; color: var(--ink, #222); }
+
+.obs { margin: 10px 0 14px; padding: 12px 14px; background: #fff; border: 1px solid #f0e2e8; border-radius: 18px; }
+.obs h3 { margin: 0; font-size: 15px; color: #222; display: flex; align-items: center; gap: 8px; }
+.obs .obs-note { margin: 4px 0 6px; font-size: 13px; color: #222; }
+.obs ul { list-style: none; margin: 0; padding: 0; }
+.obs li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #f0e2e8; }
+.obs li img, .obs li i { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex: none; background: #f4eef1; }
+.obs li span { display: flex; flex-direction: column; }
+.obs li b { font-weight: 700; font-size: 14px; color: #222; }
+.obs li small { font-size: 13px; color: #222; }
+.obs-more { margin-top: 6px; border: 0; background: none; color: #222; font-weight: 700; text-decoration: underline; font-size: 13px; padding: 4px 0; }
+.a-folder summary b { color: #222; }
+.obs li button { border: 0; background: none; color: #222; font-weight: 700; text-decoration: underline; font-size: 13px; padding: 2px 8px 2px 0; }
+.obs li small { display: block; }
+
+/* The framed shopping screen looks exactly like the talk screen: the same column, no phone bezel. */
+.phone { border: 0; border-radius: 0; box-shadow: 0 0 40px rgba(0, 0, 0, .07); }
+
+.obs.profile li { align-items: center; }
+.obs.profile li > span { flex: 1; }
+.obs.profile li small { color: #222; }
+.obs-edit { border: 0; background: none; color: #222; font-weight: 700; text-decoration: underline; font-size: 13px; padding: 4px 0 4px 8px; flex: none; }
+.obs.profile li b > span { display: inline; }

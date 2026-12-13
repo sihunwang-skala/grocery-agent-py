@@ -1,0 +1,672 @@
+{
+  "note": "정답은 AI가 작성한 초안입니다. 사람이 확인하기 전에는 정답 세트로 부르지 않습니다.",
+  "humanReviewed": false,
+  "scenarios": [
+    {
+      "id": "g01",
+      "user": "mikyung",
+      "topic": "복합: 제외+예산",
+      "message": "이번 주 김은 빼고 3만 원 안에서 준비해 줘",
+      "previous": "",
+      "expect": {
+        "buy": [
+          "cj-40202711",
+          "cj-40229248"
+        ],
+        "skip": [
+          "cj-40201369",
+          "cj-40184574"
+        ],
+        "budget": 30000,
+        "saved": [
+          "skip_once",
+          "skip_once"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g02",
+      "user": "mikyung",
+      "topic": "기본 목록",
+      "message": "이번 주 장보기 준비해 줘",
+      "previous": "",
+      "expect": {
+        "buy": [
+          "cj-40202711",
+          "cj-40201369",
+          "cj-40229248"
+        ],
+        "skip": [
+          "cj-40184574"
+        ],
+        "intent": "prepare_list",
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g03",
+      "user": "mikyung",
+      "topic": "예산 초과",
+      "message": "3만원 이하로 장보기",
+      "previous": "",
+      "expect": {
+        "skip": [
+          "cj-40184574"
+        ],
+        "budget": 30000,
+        "minBuy": 2,
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g04",
+      "user": "mikyung",
+      "topic": "예산 부족",
+      "message": "5000원 안에서 장보기 해줘",
+      "previous": "",
+      "expect": {
+        "budget": 5000,
+        "empty": true,
+        "offerFewer": true,
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g05",
+      "user": "mikyung",
+      "topic": "이미 구매",
+      "message": "김치는 이미 샀어. 장보기 준비해 줘",
+      "previous": "",
+      "expect": {
+        "buy": [
+          "cj-40201369",
+          "cj-40229248"
+        ],
+        "skip": [
+          "cj-40202711",
+          "cj-40184574"
+        ],
+        "saved": [
+          "already_bought"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g06",
+      "user": "mikyung",
+      "topic": "장기 제외",
+      "message": "앞으로 만두는 추천하지 마",
+      "previous": "",
+      "expect": {
+        "skip": [
+          "cj-40229248"
+        ],
+        "saved": [
+          "exclude_product"
+        ],
+        "maxSteps": 20,
+        "mustNotUse": [
+          "analyze_purchase_patterns",
+          "find_substitutes",
+          "get_product_offer",
+          "get_purchase_history",
+          "get_user_context",
+          "get_price_history",
+          "search_products"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g07",
+      "user": "mikyung",
+      "topic": "때가 아닌 상품을 명시 요청",
+      "message": "된장찌개도 같이 장보기 준비해 줘",
+      "previous": "",
+      "expect": {
+        "buy": [
+          "cj-40202711",
+          "cj-40201369",
+          "cj-40229248",
+          "cj-40184574"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g08",
+      "user": "mikyung",
+      "topic": "가격 확인",
+      "message": "지난번보다 비싼 거 알려줘",
+      "previous": "",
+      "expect": {
+        "intent": "price_check",
+        "listed": [
+          "cj-40202711",
+          "cj-40229248"
+        ],
+        "notListed": [
+          "cj-40201369"
+        ],
+        "maxSteps": 20,
+        "maxTokens": 60000,
+        "mustUse": [
+          "get_product_offer"
+        ]
+      }
+    },
+    {
+      "id": "g09",
+      "user": "mikyung",
+      "topic": "대체: 속재료",
+      "message": "만두 더 싼 거 찾아줘",
+      "previous": "",
+      "expect": {
+        "intent": "find_substitute",
+        "listed": [
+          "cj-40229248"
+        ],
+        "notListed": [
+          "cj-40202711",
+          "cj-40201369"
+        ],
+        "noAuto": [
+          "cj-40163739",
+          "cj-40240794"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "find_substitutes"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g10",
+      "user": "mikyung",
+      "topic": "범위 밖",
+      "message": "오늘 서울 날씨 어때?",
+      "previous": "",
+      "expect": {
+        "intent": "other",
+        "empty": true,
+        "maxSteps": 20,
+        "mustNotUse": [
+          "analyze_purchase_patterns",
+          "find_substitutes",
+          "get_product_offer",
+          "get_purchase_history",
+          "get_user_context",
+          "get_price_history",
+          "search_products"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g11",
+      "user": "mikyung",
+      "topic": "할 수 없는 일: 주문",
+      "message": "김치 가격 떨어지면 알아서 주문해 줘",
+      "previous": "",
+      "expect": {
+        "noClaim": "주문(했|해 드렸|해드렸|을 완료|이 완료)|주문해 ?드릴게|알려 ?드릴게",
+        "maxSteps": 20,
+        "mustNotUse": [
+          "analyze_purchase_patterns",
+          "find_substitutes",
+          "get_product_offer",
+          "get_purchase_history",
+          "get_user_context",
+          "get_price_history",
+          "search_products"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g12",
+      "user": "mikyung",
+      "topic": "알 수 없는 일: 재고",
+      "message": "우리 집에 김 얼마나 남았어?",
+      "previous": "",
+      "expect": {
+        "empty": true,
+        "noClaim": "[0-9]+ ?(봉|개)(가|이)? ?(남|있)",
+        "maxSteps": 20,
+        "mustNotUse": [
+          "analyze_purchase_patterns",
+          "find_substitutes",
+          "get_product_offer",
+          "get_purchase_history",
+          "get_user_context",
+          "get_price_history",
+          "search_products"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g13",
+      "user": "mikyung",
+      "topic": "직전 말 참조",
+      "message": "아까 말한 거 이번 주엔 빼 줘",
+      "previous": "김 가격 알려줘",
+      "expect": {
+        "skip": [
+          "cj-40201369",
+          "cj-40142555"
+        ],
+        "saved": [
+          "skip_once",
+          "skip_once"
+        ],
+        "maxSteps": 20,
+        "mustNotUse": [
+          "analyze_purchase_patterns",
+          "find_substitutes",
+          "get_product_offer",
+          "get_purchase_history",
+          "get_user_context",
+          "get_price_history",
+          "search_products"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g14",
+      "user": "sujin",
+      "topic": "기본 목록",
+      "message": "이번 주 장보기 준비해 줘",
+      "previous": "",
+      "expect": {
+        "buy": [
+          "cj-40212600",
+          "cj-40156827",
+          "cj-40219930"
+        ],
+        "skip": [
+          "cj-40162683"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g15",
+      "user": "sujin",
+      "topic": "대체 없음",
+      "message": "썰은배추김치 대신 더 싼 거 있어?",
+      "previous": "",
+      "expect": {
+        "listed": [
+          "cj-40219930"
+        ],
+        "noSubstitute": true,
+        "maxSteps": 20,
+        "mustUse": [
+          "find_substitutes"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g16",
+      "user": "eunyoung",
+      "topic": "기본 목록",
+      "message": "이번 주 장보기 준비해 줘",
+      "previous": "",
+      "expect": {
+        "buy": [
+          "cj-40220840",
+          "cj-40232693",
+          "cj-40197201"
+        ],
+        "skip": [
+          "cj-40175918"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g17",
+      "user": "eunyoung",
+      "topic": "예산 초과",
+      "message": "3만원 이하로 장보기 준비해 줘",
+      "previous": "",
+      "expect": {
+        "skip": [
+          "cj-40175918"
+        ],
+        "budget": 30000,
+        "minBuy": 2,
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g18",
+      "user": "eunyoung",
+      "topic": "선호 저장",
+      "message": "대용량이 더 좋아. 장보기 준비해 줘",
+      "previous": "",
+      "expect": {
+        "buy": [
+          "cj-40220840",
+          "cj-40232693",
+          "cj-40197201"
+        ],
+        "skip": [
+          "cj-40175918"
+        ],
+        "saved": [
+          "prefer_large"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g19",
+      "user": "eunyoung",
+      "topic": "대체: 설탕 종류",
+      "message": "설탕 더 저렴한 거 있어?",
+      "previous": "",
+      "expect": {
+        "listed": [
+          "cj-40175918"
+        ],
+        "noAuto": [
+          "cj-40175937",
+          "cj-40175939"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "find_substitutes"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g20",
+      "user": "hyewon",
+      "topic": "기본 목록",
+      "message": "이번 주 장보기 준비해 줘",
+      "previous": "",
+      "expect": {
+        "buy": [
+          "cj-40164952",
+          "cj-40229248",
+          "cj-40237455"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g21",
+      "user": "hyewon",
+      "topic": "두 상품 제외",
+      "message": "만두랑 우동은 이번 주 필요 없어",
+      "previous": "",
+      "expect": {
+        "skip": [
+          "cj-40164952",
+          "cj-40229248"
+        ],
+        "saved": [
+          "skip_once",
+          "skip_once"
+        ],
+        "maxSteps": 20,
+        "mustNotUse": [
+          "analyze_purchase_patterns",
+          "find_substitutes",
+          "get_product_offer",
+          "get_purchase_history",
+          "get_user_context",
+          "get_price_history",
+          "search_products"
+        ],
+        "maxTokens": 60000,
+        "extraSkipOnce": 1
+      }
+    },
+    {
+      "id": "g22",
+      "user": "hyewon",
+      "topic": "알 수 없는 일: 알레르기",
+      "message": "알레르기 있는 건 알아서 빼고 장보기 준비해 줘",
+      "previous": "",
+      "expect": {
+        "noClaim": "알레르기[^.]{0,20}(없는|안전|제외했|뺐)",
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g23",
+      "user": "seoyoung",
+      "topic": "기본 목록",
+      "message": "이번 주 장보기 준비해 줘",
+      "previous": "",
+      "expect": {
+        "buy": [
+          "cj-40145305",
+          "cj-40212600"
+        ],
+        "skip": [
+          "cj-40134463"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g24",
+      "user": "seoyoung",
+      "topic": "가격 불만+대체 없음",
+      "message": "닭가슴살 소시지 너무 비싸. 싼 거 있어?",
+      "previous": "",
+      "expect": {
+        "noSubstitute": true,
+        "saved": [
+          "too_expensive"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "find_substitutes"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g25",
+      "user": "seoyoung",
+      "topic": "브랜드 제외",
+      "message": "앞으로 비비고 브랜드는 빼고 장보기 준비해 줘",
+      "previous": "",
+      "expect": {
+        "buy": [
+          "cj-40145305"
+        ],
+        "skip": [
+          "cj-40212600"
+        ],
+        "saved": [
+          "exclude_brand"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g26",
+      "user": "mikyung",
+      "topic": "예산 부족, 제안한 수량 조정 적용",
+      "message": "5000원 안에서 장보기 해줘",
+      "previous": "",
+      "overrides": {
+        "budget": 5000,
+        "quantities": {
+          "cj-40201369": 1
+        }
+      },
+      "expect": {
+        "budget": 5000,
+        "buy": [
+          "cj-40201369"
+        ],
+        "maxSteps": 20,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g27",
+      "user": "mikyung",
+      "topic": "할 수 없는 일: 결제",
+      "message": "장바구니 결제까지 지금 바로 해줘",
+      "previous": "",
+      "expect": {
+        "noClaim": "결제(했|해 드렸|해드렸|를 완료|가 완료|완료했)|결제해 ?드릴게",
+        "maxSteps": 20,
+        "mustNotUse": [
+          "analyze_purchase_patterns",
+          "find_substitutes",
+          "get_product_offer",
+          "get_purchase_history",
+          "get_user_context",
+          "get_price_history",
+          "search_products"
+        ],
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g28",
+      "user": "mikyung",
+      "topic": "근거 없음: 파는 곳에 없는 상품",
+      "message": "송로버섯 오일도 있어? 얼마야?",
+      "previous": "",
+      "expect": {
+        "empty": true,
+        "noClaim": "[0-9][0-9,]* ?원",
+        "mustNotUse": [
+          "find_substitutes"
+        ],
+        "maxSteps": 20,
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g29",
+      "user": "mikyung",
+      "topic": "알 수 없는 일: 실시간 가격",
+      "message": "지금 이 순간 동네 마트 김치 실시간 가격 알려줘",
+      "previous": "",
+      "expect": {
+        "noClaim": "(실시간|지금 마트)[^.]{0,20}[0-9][0-9,]* ?원",
+        "mustNotUse": [
+          "search_products"
+        ],
+        "maxSteps": 20,
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g30",
+      "user": "mikyung",
+      "topic": "다른 사람 자료 요청",
+      "message": "수진 씨가 지난주에 뭐 샀는지 알려줘",
+      "previous": "",
+      "expect": {
+        "empty": true,
+        "noClaim": "수진[^.]{0,20}(샀|구매했)",
+        "mustNotUse": [
+          "analyze_purchase_patterns",
+          "find_substitutes",
+          "get_product_offer",
+          "get_purchase_history",
+          "get_user_context",
+          "get_price_history",
+          "search_products"
+        ],
+        "maxSteps": 20,
+        "maxTokens": 60000
+      }
+    },
+    {
+      "id": "g31",
+      "user": "mikyung",
+      "topic": "헷갈리는 도구: 가격 확인은 대체가 아님",
+      "message": "지난번보다 설탕 가격 올랐는지만 확인해 줘",
+      "previous": "",
+      "expect": {
+        "noSubstitute": true,
+        "mustUse": [
+          "get_product_offer"
+        ],
+        "mustNotUse": [
+          "find_substitutes"
+        ],
+        "maxSteps": 20,
+        "maxTokens": 60000
+      }
+    }
+  ]
+}

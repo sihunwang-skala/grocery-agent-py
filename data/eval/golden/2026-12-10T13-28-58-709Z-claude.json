@@ -1,0 +1,107 @@
+{
+ "at": "2026-12-10T13:28:58.709Z",
+ "provider": "claude",
+ "passed": 1,
+ "total": 1,
+ "partial": true,
+ "usage": {
+  "input": 2884,
+  "output": 550,
+  "costUsd": 0.00052708
+ },
+ "humanReviewed": false,
+ "code": "ae34e60e6294",
+ "rows": [
+  {
+   "id": "g13",
+   "user": "mikyung",
+   "topic": "직전 말 참조",
+   "message": "아까 말한 거 이번 주엔 빼 줘",
+   "failures": [],
+   "intent": "feedback_only",
+   "saved": [
+    "skip_once"
+   ],
+   "answer": "말씀하신 내용을 저장했고 다음 추천에 반영할게요.",
+   "total": 0,
+   "items": [],
+   "seconds": 6.5,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 2884,
+    "output": 550,
+    "costUsd": 0.00052708
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage_progress",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "feedback_only"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  }
+ ]
+}

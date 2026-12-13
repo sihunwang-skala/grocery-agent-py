@@ -1,0 +1,6421 @@
+{
+ "at": "2026-12-13T14-13-03Z",
+ "provider": "claude",
+ "code": "8efd7807189b",
+ "models": {
+  "router": {
+   "model": "claude-haiku-5-5"
+  },
+  "purchase-intelligence": {
+   "model": "claude-haiku-5-5"
+  },
+  "product-price-intelligence": {
+   "model": "claude-sonnet-5-5"
+  }
+ },
+ "trials": 3,
+ "cases": [
+  "b1",
+  "b2",
+  "b3",
+  "b4"
+ ],
+ "rows": [
+  {
+   "arm": "S",
+   "id": "b1",
+   "trial": 1,
+   "status": "completed",
+   "total": 67653,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP",
+    "cj-40239197x1:KEEP"
+   ],
+   "judged": {
+    "cj-40125301": "KEEP",
+    "cj-40202711": "KEEP",
+    "cj-40165032": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40159212": "KEEP",
+    "cj-40111336": "KEEP",
+    "cj-40134641": "KEEP",
+    "cj-40184574": "KEEP",
+    "cj-40090866": "KEEP",
+    "cj-40201369": "KEEP",
+    "cj-40177712": "KEEP",
+    "cj-40152204": "KEEP",
+    "cj-40239197": "KEEP",
+    "cj-40229248": "KEEP",
+    "cj-40142555": "KEEP",
+    "cj-40145160": "KEEP",
+    "cj-40113080": "KEEP",
+    "cj-40182969": "KEEP",
+    "cj-40176048": "KEEP"
+   },
+   "seen": 19,
+   "partial": false,
+   "seconds": 22.6,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 26955,
+   "outputTokens": 3935,
+   "costUsd": 0.06395806000000001,
+   "modelTurns": 29,
+   "workerCalls": 2,
+   "toolCalls": 25,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.39,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.4,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.4,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.41,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     9.72,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.74,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.74,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.74,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.74,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.01,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.26,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.55,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.81,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.07,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.32,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.61,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.85,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.14,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.39,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.69,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.91,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.22,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.45,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.75,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.91,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     22.56,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     22.6,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b1",
+   "trial": 1,
+   "status": "completed",
+   "total": 67653,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:CONFIRM",
+    "cj-40239197x1:KEEP"
+   ],
+   "judged": {
+    "cj-40125301": "KEEP",
+    "cj-40202711": "KEEP",
+    "cj-40165032": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40159212": "KEEP",
+    "cj-40111336": "KEEP",
+    "cj-40134641": "KEEP",
+    "cj-40184574": "KEEP",
+    "cj-40090866": "KEEP",
+    "cj-40201369": "KEEP",
+    "cj-40177712": "KEEP",
+    "cj-40152204": "KEEP",
+    "cj-40239197": "KEEP",
+    "cj-40229248": "CONFIRM",
+    "cj-40142555": "KEEP",
+    "cj-40145160": "KEEP",
+    "cj-40113080": "KEEP",
+    "cj-40182969": "KEEP",
+    "cj-40176048": "KEEP"
+   },
+   "seen": 19,
+   "partial": false,
+   "seconds": 14.28,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 62362,
+   "outputTokens": 5553,
+   "costUsd": 0.07052635,
+   "modelTurns": 43,
+   "workerCalls": 6,
+   "toolCalls": 30,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     7.3,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     7.32,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     7.33,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     7.33,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     7.34,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     7.35,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.73,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     8.87,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     8.88,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     9.09,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.1,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.26,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.39,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.39,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.39,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.53,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.62,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.62,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.66,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.77,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.92,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.92,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.92,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.06,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.13,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.15,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.16,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.19,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.26,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.46,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.46,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.61,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.69,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.87,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.68,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.85,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.57,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.58,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     13.16,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     13.19,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     14.24,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     14.28,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "b2",
+   "trial": 1,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 19.26,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 24196,
+   "outputTokens": 3626,
+   "costUsd": 0.056534835000000006,
+   "modelTurns": 24,
+   "workerCalls": 2,
+   "toolCalls": 20,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     7.03,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     7.04,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     7.04,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     7.05,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.57,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.85,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.1,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.39,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.64,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.92,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.17,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.71,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.99,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.24,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.53,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.78,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.07,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.32,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.6,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.94,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     13.15,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.46,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.57,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     19.24,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     19.26,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b2",
+   "trial": 1,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 12.58,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 47923,
+   "outputTokens": 4764,
+   "costUsd": 0.070681225,
+   "modelTurns": 35,
+   "workerCalls": 6,
+   "toolCalls": 23,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.32,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.33,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.34,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.34,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.35,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.35,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.65,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     6.79,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     6.8,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     6.92,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.96,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.97,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.18,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.32,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.32,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.43,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.49,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.51,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.67,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.72,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.84,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.86,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.06,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.22,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.23,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.5,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.75,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.04,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.18,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.24,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     10.27,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.99,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     11.52,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.56,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.58,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "b3",
+   "trial": 1,
+   "status": "completed",
+   "total": 67653,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP",
+    "cj-40239197x1:KEEP"
+   ],
+   "judged": {
+    "cj-40125301": "KEEP",
+    "cj-40202711": "KEEP",
+    "cj-40165032": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40159212": "KEEP",
+    "cj-40111336": "CONFIRM",
+    "cj-40134641": "KEEP",
+    "cj-40184574": "KEEP",
+    "cj-40090866": "KEEP",
+    "cj-40201369": "KEEP",
+    "cj-40177712": "KEEP",
+    "cj-40152204": "KEEP",
+    "cj-40239197": "KEEP",
+    "cj-40229248": "KEEP",
+    "cj-40142555": "CONFIRM",
+    "cj-40145160": "KEEP",
+    "cj-40113080": "KEEP",
+    "cj-40182969": "KEEP",
+    "cj-40176048": "KEEP"
+   },
+   "seen": 19,
+   "partial": false,
+   "seconds": 26.09,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 30739,
+   "outputTokens": 5031,
+   "costUsd": 0.09130081,
+   "modelTurns": 42,
+   "workerCalls": 2,
+   "toolCalls": 38,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.35,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.36,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.36,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.37,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.27,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.62,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.79,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.04,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.31,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.58,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.84,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.11,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.36,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.66,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.89,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.17,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.48,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.79,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.95,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.3,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.48,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.82,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.02,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.3,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.56,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.94,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.07,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.36,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.63,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.96,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.15,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.47,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.69,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.96,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.21,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.52,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.76,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.03,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.27,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.73,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.81,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.98,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     26.03,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     26.09,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b3",
+   "trial": 1,
+   "status": "completed",
+   "total": 67653,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP",
+    "cj-40239197x1:KEEP"
+   ],
+   "judged": {
+    "cj-40125301": "KEEP",
+    "cj-40202711": "KEEP",
+    "cj-40165032": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40159212": "KEEP",
+    "cj-40111336": "CONFIRM",
+    "cj-40134641": "KEEP",
+    "cj-40184574": "KEEP",
+    "cj-40090866": "KEEP",
+    "cj-40201369": "KEEP",
+    "cj-40177712": "KEEP",
+    "cj-40152204": "KEEP",
+    "cj-40239197": "KEEP",
+    "cj-40229248": "KEEP",
+    "cj-40142555": "CONFIRM",
+    "cj-40145160": "KEEP",
+    "cj-40113080": "KEEP",
+    "cj-40182969": "KEEP",
+    "cj-40176048": "KEEP"
+   },
+   "seen": 19,
+   "partial": false,
+   "seconds": 15.97,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 55073,
+   "outputTokens": 6368,
+   "costUsd": 0.10219848000000001,
+   "modelTurns": 53,
+   "workerCalls": 6,
+   "toolCalls": 41,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.55,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.56,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.57,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.58,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.58,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.59,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     7.19,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     7.28,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     7.3,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.3,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     7.3,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.33,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.59,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.59,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.61,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.62,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.84,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.84,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.86,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.96,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.1,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.12,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.12,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.15,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.37,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.38,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.38,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.49,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.64,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.67,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.68,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.68,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.91,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.93,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.01,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.01,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.09,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.17,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.21,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.22,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.55,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.55,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.55,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.61,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.65,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.7,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.87,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.68,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     11.23,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.33,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     13.9,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     15.91,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     15.97,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "b4",
+   "trial": 1,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 16.7,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 24161,
+   "outputTokens": 3021,
+   "costUsd": 0.05657303500000001,
+   "modelTurns": 24,
+   "workerCalls": 2,
+   "toolCalls": 20,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     3.7,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     3.71,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     3.71,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     3.72,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.72,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.99,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.23,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.51,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.76,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.21,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.29,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.58,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.83,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.24,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.36,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.78,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.89,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.17,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.43,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.71,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.96,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.25,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.52,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.7,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     16.68,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     16.7,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b4",
+   "trial": 1,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 10.71,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 47846,
+   "outputTokens": 4450,
+   "costUsd": 0.06794763,
+   "modelTurns": 35,
+   "workerCalls": 6,
+   "toolCalls": 23,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.4,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.41,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.42,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.43,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.43,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.44,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.05,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.34,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.52,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.52,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.55,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     6.58,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.74,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     6.75,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.75,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     6.79,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.81,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.87,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.99,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.01,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.02,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.02,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.28,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.28,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.3,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.44,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.49,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.81,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.92,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.93,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     9.93,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.27,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.57,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     10.7,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.71,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "b1",
+   "trial": 2,
+   "status": "completed",
+   "total": 67653,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP",
+    "cj-40239197x1:KEEP"
+   ],
+   "judged": {
+    "cj-40125301": "KEEP",
+    "cj-40202711": "KEEP",
+    "cj-40165032": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40159212": "KEEP",
+    "cj-40111336": "KEEP",
+    "cj-40134641": "KEEP",
+    "cj-40184574": "KEEP",
+    "cj-40090866": "KEEP",
+    "cj-40201369": "KEEP",
+    "cj-40177712": "KEEP",
+    "cj-40152204": "KEEP",
+    "cj-40239197": "KEEP",
+    "cj-40229248": "KEEP",
+    "cj-40142555": "KEEP",
+    "cj-40145160": "KEEP",
+    "cj-40113080": "KEEP",
+    "cj-40182969": "KEEP",
+    "cj-40176048": "KEEP"
+   },
+   "seen": 19,
+   "partial": false,
+   "seconds": 20.83,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 26956,
+   "outputTokens": 3995,
+   "costUsd": 0.06341176,
+   "modelTurns": 29,
+   "workerCalls": 2,
+   "toolCalls": 25,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.47,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.48,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.48,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.49,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     7.21,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.56,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.75,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.09,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.27,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.61,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.81,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.14,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.34,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.66,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.87,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.19,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.45,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.71,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.93,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.23,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.47,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.76,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.0,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.3,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.53,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.82,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.06,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.36,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.49,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     20.79,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     20.83,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b1",
+   "trial": 2,
+   "status": "completed",
+   "total": 67653,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP",
+    "cj-40239197x1:KEEP"
+   ],
+   "judged": {
+    "cj-40125301": "KEEP",
+    "cj-40202711": "KEEP",
+    "cj-40165032": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40159212": "KEEP",
+    "cj-40111336": "KEEP",
+    "cj-40134641": "KEEP",
+    "cj-40184574": "KEEP",
+    "cj-40090866": "KEEP",
+    "cj-40201369": "KEEP",
+    "cj-40177712": "KEEP",
+    "cj-40152204": "KEEP",
+    "cj-40239197": "KEEP",
+    "cj-40229248": "KEEP",
+    "cj-40142555": "KEEP",
+    "cj-40145160": "KEEP",
+    "cj-40113080": "KEEP",
+    "cj-40182969": "KEEP",
+    "cj-40176048": "KEEP"
+   },
+   "seen": 19,
+   "partial": false,
+   "seconds": 14.04,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 56106,
+   "outputTokens": 6206,
+   "costUsd": 0.07677809999999999,
+   "modelTurns": 42,
+   "workerCalls": 6,
+   "toolCalls": 30,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.62,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.63,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.64,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.65,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.65,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.66,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     7.03,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     7.18,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     7.19,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     7.24,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.26,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.44,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.53,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.54,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.72,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.77,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.84,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.84,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.97,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.07,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.08,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.23,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.23,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.26,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.32,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.33,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.39,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.61,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.61,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.86,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.86,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.05,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.16,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.3,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.81,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.9,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.33,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     11.38,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.43,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     13.56,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     14.0,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     14.04,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "b2",
+   "trial": 2,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 17.86,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 24191,
+   "outputTokens": 3331,
+   "costUsd": 0.051012140000000004,
+   "modelTurns": 24,
+   "workerCalls": 2,
+   "toolCalls": 20,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.77,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.78,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.78,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.79,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     7.52,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.82,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.05,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.34,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.58,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.87,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.12,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.4,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.65,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.94,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.19,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.47,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.01,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.26,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.55,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.79,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.09,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.33,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     12.54,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     17.84,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     17.86,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b2",
+   "trial": 2,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 12.18,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 47929,
+   "outputTokens": 4630,
+   "costUsd": 0.0628193,
+   "modelTurns": 35,
+   "workerCalls": 6,
+   "toolCalls": 23,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.47,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.48,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.49,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.49,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.5,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.51,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.89,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     6.97,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     7.01,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     7.27,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.27,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.27,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.47,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.47,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.54,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.79,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.79,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.79,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.8,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.0,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.0,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.07,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.12,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.14,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.33,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.33,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.33,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.43,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.89,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     10.0,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.8,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     11.1,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.16,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.18,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "b3",
+   "trial": 2,
+   "status": "completed",
+   "total": 67653,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP",
+    "cj-40239197x1:KEEP"
+   ],
+   "judged": {
+    "cj-40125301": "KEEP",
+    "cj-40202711": "KEEP",
+    "cj-40165032": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40159212": "KEEP",
+    "cj-40111336": "CONFIRM",
+    "cj-40134641": "KEEP",
+    "cj-40184574": "KEEP",
+    "cj-40090866": "KEEP",
+    "cj-40201369": "KEEP",
+    "cj-40177712": "KEEP",
+    "cj-40152204": "KEEP",
+    "cj-40239197": "KEEP",
+    "cj-40229248": "KEEP",
+    "cj-40142555": "CONFIRM",
+    "cj-40145160": "KEEP",
+    "cj-40113080": "KEEP",
+    "cj-40182969": "KEEP",
+    "cj-40176048": "KEEP"
+   },
+   "seen": 19,
+   "partial": false,
+   "seconds": 31.95,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 36799,
+   "outputTokens": 5830,
+   "costUsd": 0.090296,
+   "modelTurns": 43,
+   "workerCalls": 2,
+   "toolCalls": 38,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     6.19,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     6.2,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     6.2,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     6.21,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.72,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.99,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.24,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.53,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.77,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.06,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.31,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.59,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.84,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.12,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.37,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.66,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.9,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.19,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.44,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.72,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.97,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     13.26,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     13.5,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     13.78,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.05,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.36,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.57,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.85,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.12,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.38,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.64,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     15.91,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     16.17,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     16.45,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     16.7,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     16.98,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     17.24,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     17.52,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     17.76,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     18.03,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     18.29,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     18.47,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     31.88,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     31.95,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b3",
+   "trial": 2,
+   "status": "completed",
+   "total": 67653,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP",
+    "cj-40239197x1:KEEP"
+   ],
+   "judged": {
+    "cj-40125301": "KEEP",
+    "cj-40202711": "KEEP",
+    "cj-40165032": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40159212": "KEEP",
+    "cj-40111336": "CONFIRM",
+    "cj-40134641": "KEEP",
+    "cj-40184574": "KEEP",
+    "cj-40090866": "KEEP",
+    "cj-40201369": "KEEP",
+    "cj-40177712": "KEEP",
+    "cj-40152204": "KEEP",
+    "cj-40239197": "KEEP",
+    "cj-40229248": "KEEP",
+    "cj-40142555": "CONFIRM",
+    "cj-40145160": "KEEP",
+    "cj-40113080": "KEEP",
+    "cj-40182969": "KEEP",
+    "cj-40176048": "KEEP"
+   },
+   "seen": 19,
+   "partial": false,
+   "seconds": 14.2,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 55083,
+   "outputTokens": 6036,
+   "costUsd": 0.093966465,
+   "modelTurns": 53,
+   "workerCalls": 6,
+   "toolCalls": 41,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.04,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.05,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.06,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.07,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.08,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.08,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.61,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     5.61,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     5.65,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     5.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.76,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.77,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.01,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.14,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.14,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.26,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.28,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.29,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.3,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.54,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.66,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.66,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.66,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.76,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.78,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.83,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.84,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.05,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.07,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.2,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.2,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.29,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.32,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.36,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.42,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.54,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.58,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.6,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.72,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.84,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.85,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.96,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.02,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.08,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.11,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.37,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.54,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.3,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     9.51,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     9.99,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     11.8,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     14.13,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     14.2,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "b4",
+   "trial": 2,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 17.92,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 29891,
+   "outputTokens": 3200,
+   "costUsd": 0.051031660000000006,
+   "modelTurns": 25,
+   "workerCalls": 2,
+   "toolCalls": 20,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.6,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.61,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.61,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.62,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.65,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.93,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.16,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.44,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.68,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.04,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.22,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.55,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.76,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.07,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.28,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.58,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.81,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.1,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.34,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.71,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.88,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.17,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.43,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.58,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     17.9,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     17.92,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b4",
+   "trial": 2,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 9.7,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 47772,
+   "outputTokens": 4278,
+   "costUsd": 0.061273145,
+   "modelTurns": 35,
+   "workerCalls": 6,
+   "toolCalls": 23,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     3.68,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     3.69,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     3.7,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     3.71,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     3.71,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     3.72,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.14,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     5.22,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     5.26,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     5.35,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.36,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.49,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.49,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.63,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.64,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.66,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.7,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.88,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.89,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.98,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.99,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.14,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.17,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.18,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.19,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.31,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.32,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.53,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.63,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.33,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.38,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.62,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     9.68,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     9.69,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     9.7,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "b1",
+   "trial": 3,
+   "status": "completed",
+   "total": 67653,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP",
+    "cj-40239197x1:KEEP"
+   ],
+   "judged": {
+    "cj-40125301": "KEEP",
+    "cj-40202711": "KEEP",
+    "cj-40165032": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40159212": "KEEP",
+    "cj-40111336": "KEEP",
+    "cj-40134641": "KEEP",
+    "cj-40184574": "KEEP",
+    "cj-40090866": "KEEP",
+    "cj-40201369": "KEEP",
+    "cj-40177712": "KEEP",
+    "cj-40152204": "KEEP",
+    "cj-40239197": "KEEP",
+    "cj-40229248": "KEEP",
+    "cj-40142555": "KEEP",
+    "cj-40145160": "KEEP",
+    "cj-40113080": "KEEP",
+    "cj-40182969": "KEEP",
+    "cj-40176048": "KEEP"
+   },
+   "seen": 19,
+   "partial": false,
+   "seconds": 23.06,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 27040,
+   "outputTokens": 4122,
+   "costUsd": 0.06375696,
+   "modelTurns": 29,
+   "workerCalls": 2,
+   "toolCalls": 25,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.74,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.75,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.75,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.76,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.44,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.88,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.97,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.26,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.5,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.81,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.04,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.32,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.57,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.03,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.1,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.39,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.65,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.06,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.16,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.54,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     12.77,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     13.06,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     13.29,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     13.6,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     13.76,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.21,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.29,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.65,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     14.75,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     23.03,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     23.06,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b1",
+   "trial": 3,
+   "status": "completed",
+   "total": 67653,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP",
+    "cj-40239197x1:KEEP"
+   ],
+   "judged": {
+    "cj-40125301": "KEEP",
+    "cj-40202711": "KEEP",
+    "cj-40165032": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40159212": "KEEP",
+    "cj-40111336": "KEEP",
+    "cj-40134641": "KEEP",
+    "cj-40184574": "KEEP",
+    "cj-40090866": "KEEP",
+    "cj-40201369": "KEEP",
+    "cj-40177712": "KEEP",
+    "cj-40152204": "KEEP",
+    "cj-40239197": "KEEP",
+    "cj-40229248": "KEEP",
+    "cj-40142555": "KEEP",
+    "cj-40145160": "KEEP",
+    "cj-40113080": "KEEP",
+    "cj-40182969": "KEEP",
+    "cj-40176048": "KEEP"
+   },
+   "seen": 19,
+   "partial": false,
+   "seconds": 12.19,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 56136,
+   "outputTokens": 5317,
+   "costUsd": 0.07717499500000001,
+   "modelTurns": 42,
+   "workerCalls": 6,
+   "toolCalls": 30,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.43,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.44,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.45,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.46,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.47,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.47,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.96,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     6.06,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     6.09,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.1,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     6.1,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.13,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.37,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.39,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.42,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.62,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.63,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.64,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.67,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.91,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.91,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.92,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.96,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.07,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.14,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.16,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.3,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.43,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.44,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.51,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.56,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.65,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.69,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.87,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.04,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.05,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     9.22,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.06,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.58,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     11.62,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.16,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.19,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "b2",
+   "trial": 3,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 17.55,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 24199,
+   "outputTokens": 3172,
+   "costUsd": 0.05116884,
+   "modelTurns": 24,
+   "workerCalls": 2,
+   "toolCalls": 20,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.65,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.66,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.67,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.67,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.91,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.2,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.45,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.97,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.26,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.51,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.79,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.04,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.32,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.57,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.86,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.14,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.39,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.64,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.93,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.17,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     11.46,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.7,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     11.89,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     17.53,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     17.55,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b2",
+   "trial": 3,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 11.15,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 47900,
+   "outputTokens": 4569,
+   "costUsd": 0.06250903000000001,
+   "modelTurns": 35,
+   "workerCalls": 6,
+   "toolCalls": 23,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     5.36,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     5.37,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     5.38,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.38,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.39,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.4,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     6.81,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     6.92,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     6.93,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     7.02,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.04,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.22,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.31,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.32,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.5,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.56,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.58,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.75,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.84,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.86,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.98,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.0,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.03,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.1,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.15,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.18,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.27,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.93,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.08,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     10.75,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.79,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     11.13,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     11.15,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "b3",
+   "trial": 3,
+   "status": "completed",
+   "total": 0,
+   "list": [],
+   "judged": {},
+   "seen": 0,
+   "partial": false,
+   "seconds": 6.15,
+   "failures": [
+    "get_product_offer 안 씀"
+   ],
+   "grades": {
+    "answer": true,
+    "tool_choice": false,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 5087,
+   "outputTokens": 1213,
+   "costUsd": 0.00107295,
+   "modelTurns": 2,
+   "workerCalls": 1,
+   "toolCalls": 0,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     6.14,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     6.15,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b3",
+   "trial": 3,
+   "status": "completed",
+   "total": 67653,
+   "list": [
+    "cj-40145160x2:KEEP",
+    "cj-40201369x2:KEEP",
+    "cj-40202711x1:KEEP",
+    "cj-40229248x1:KEEP",
+    "cj-40239197x1:KEEP"
+   ],
+   "judged": {
+    "cj-40125301": "KEEP",
+    "cj-40202711": "KEEP",
+    "cj-40165032": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40159212": "KEEP",
+    "cj-40111336": "CONFIRM",
+    "cj-40134641": "KEEP",
+    "cj-40184574": "KEEP",
+    "cj-40090866": "KEEP",
+    "cj-40201369": "KEEP",
+    "cj-40177712": "KEEP",
+    "cj-40152204": "KEEP",
+    "cj-40239197": "KEEP",
+    "cj-40229248": "KEEP",
+    "cj-40142555": "CONFIRM",
+    "cj-40145160": "KEEP",
+    "cj-40113080": "KEEP",
+    "cj-40182969": "KEEP",
+    "cj-40176048": "KEEP"
+   },
+   "seen": 19,
+   "partial": false,
+   "seconds": 14.18,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 55162,
+   "outputTokens": 6284,
+   "costUsd": 0.09088043500000001,
+   "modelTurns": 53,
+   "workerCalls": 6,
+   "toolCalls": 41,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     4.15,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     4.16,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     4.17,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.17,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.18,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     4.19,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.7,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.94,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     5.99,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.04,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     6.06,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     6.24,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.42,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.42,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.53,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.57,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.66,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.67,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.77,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.93,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.94,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.94,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.07,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.07,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.19,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.2,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.31,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.35,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.48,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.6,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.72,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.75,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.88,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     7.98,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.0,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.13,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.25,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.29,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.51,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.51,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.53,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.67,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.68,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.69,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.84,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     9.66,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     10.12,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     10.85,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     12.39,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     14.11,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     14.18,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "S",
+   "id": "b4",
+   "trial": 3,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 16.21,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 24161,
+   "outputTokens": 2965,
+   "costUsd": 0.05122198,
+   "modelTurns": 24,
+   "workerCalls": 2,
+   "toolCalls": 20,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     3.91,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     3.92,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     3.92,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     3.92,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.45,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.98,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.27,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.52,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.8,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.05,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.46,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.59,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     7.97,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.12,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.49,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     8.66,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.01,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.2,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.53,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     9.73,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     10.07,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.27,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     10.44,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     16.2,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     16.21,
+     "done",
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "arm": "P",
+   "id": "b4",
+   "trial": 3,
+   "status": "completed",
+   "total": 38329,
+   "list": [
+    "cj-40197201x1:KEEP",
+    "cj-40220840x4:CONFIRM",
+    "cj-40232693x1:KEEP"
+   ],
+   "judged": {
+    "cj-40152167": "KEEP",
+    "cj-40220840": "CONFIRM",
+    "cj-40182970": "KEEP",
+    "cj-40187505": "KEEP",
+    "cj-40232693": "KEEP",
+    "cj-40190924": "KEEP",
+    "cj-40197201": "KEEP",
+    "cj-30182616": "KEEP",
+    "cj-40113725": "KEEP",
+    "cj-40182980": "KEEP",
+    "cj-40162656": "KEEP",
+    "cj-40176164": "KEEP",
+    "cj-40202829": "KEEP",
+    "cj-40162615": "KEEP",
+    "cj-40175918": "KEEP",
+    "cj-40156781": "KEEP",
+    "cj-40145067": "KEEP"
+   },
+   "seen": 17,
+   "partial": false,
+   "seconds": 15.07,
+   "failures": [],
+   "grades": {
+    "answer": true,
+    "tool_choice": true,
+    "refusal": true,
+    "cost_steps": true
+   },
+   "inputTokens": 53145,
+   "outputTokens": 6093,
+   "costUsd": 0.06347269,
+   "modelTurns": 36,
+   "workerCalls": 6,
+   "toolCalls": 23,
+   "retries": 0,
+   "denied": 0,
+   "marks": [
+    [
+     0.01,
+     "worker_start",
+     "router",
+     null
+    ],
+    [
+     3.67,
+     "worker_result",
+     "router",
+     null
+    ],
+    [
+     3.68,
+     "worker_start",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     3.69,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     3.69,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     3.7,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     3.7,
+     "worker_start",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     5.09,
+     "tool_call",
+     "purchase-intelligence",
+     "get_user_context"
+    ],
+    [
+     5.18,
+     "tool_call",
+     "purchase-intelligence",
+     "get_purchase_history"
+    ],
+    [
+     5.19,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.21,
+     "tool_call",
+     "purchase-intelligence",
+     "analyze_purchase_patterns"
+    ],
+    [
+     5.26,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.4,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.41,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.47,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.55,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.68,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.69,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.72,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.8,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.93,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.96,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     5.97,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.0,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.22,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.23,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.26,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.43,
+     "tool_call",
+     "product-price-intelligence",
+     "get_product_offer"
+    ],
+    [
+     6.43,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     6.44,
+     "tool_call",
+     "product-price-intelligence",
+     "find_substitutes"
+    ],
+    [
+     8.12,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.41,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     8.58,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     11.01,
+     "worker_result",
+     "product-price-intelligence",
+     null
+    ],
+    [
+     15.05,
+     "worker_result",
+     "purchase-intelligence",
+     null
+    ],
+    [
+     15.07,
+     "done",
+     null,
+     null
+    ]
+   ]
+  }
+ ]
+}

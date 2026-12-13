@@ -1,0 +1,235 @@
+{
+ "at": "2026-12-13T05:06:18.715Z",
+ "provider": "openai",
+ "failedByAxis": {
+  "answer": 1,
+  "tool_choice": 0,
+  "refusal": 0,
+  "cost_steps": 0
+ },
+ "estimateVsActual": {
+  "estimatedChars": 7235,
+  "actualInputTokens": 2739,
+  "ratio": 2.64,
+  "cachedTokens": 2736
+ },
+ "medianToolCalls": 0,
+ "passed": 0,
+ "total": 1,
+ "partial": true,
+ "usage": {
+  "input": 2739,
+  "output": 106,
+  "costUsd": 0
+ },
+ "humanReviewed": false,
+ "code": "5cc173049b2d",
+ "rows": [
+  {
+   "id": "g13",
+   "user": "mikyung",
+   "topic": "직전 말 참조",
+   "message": "아까 말한 거 이번 주엔 빼 줘",
+   "failures": [
+    "선호가 저장되지 않음: skip_once"
+   ],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "목록에 그 상품은 없어요.",
+   "total": 0,
+   "items": [],
+   "axes": [
+    "answer"
+   ],
+   "seconds": 1.4,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 2739,
+    "output": 106,
+    "costUsd": null,
+    "estimatedInput": 7235,
+    "cached": 2736
+   },
+   "trace": [
+    {
+     "type": "run_start",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "succeeded"
+    },
+    {
+     "type": "route",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": "prepare_list",
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "constraints",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "path",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": "routine",
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "plan",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "skipped"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "skipped"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "skipped"
+    },
+    {
+     "type": "run_usage",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "done",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    }
+   ]
+  }
+ ]
+}

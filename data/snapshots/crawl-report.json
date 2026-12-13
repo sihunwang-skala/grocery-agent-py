@@ -1,0 +1,15 @@
+{
+  "sitemap": 3048,
+  "alreadyRegistered": 40,
+  "requested": 3008,
+  "downloaded": 2999,
+  "noProductData": 534,
+  "notOnSale": 38,
+  "duplicate": 0,
+  "failed": 9,
+  "stoppedByBlock": false,
+  "before": 40,
+  "added": 2427,
+  "registered": 2467,
+  "finishedAt": "2026-12-10T09:32:56.216Z"
+}

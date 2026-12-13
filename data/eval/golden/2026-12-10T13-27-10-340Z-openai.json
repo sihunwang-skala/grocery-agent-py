@@ -1,0 +1,180 @@
+{
+ "at": "2026-12-10T13:27:10.340Z",
+ "provider": "openai",
+ "passed": 1,
+ "total": 2,
+ "partial": true,
+ "usage": {
+  "input": 1727,
+  "output": 193,
+  "costUsd": 0
+ },
+ "humanReviewed": false,
+ "code": "ae34e60e6294",
+ "rows": [
+  {
+   "id": "g13",
+   "user": "mikyung",
+   "topic": "직전 말 참조",
+   "message": "아까 말한 거 이번 주엔 빼 줘",
+   "failures": [],
+   "intent": "feedback_only",
+   "saved": [
+    "skip_once"
+   ],
+   "answer": "말씀하신 내용을 저장했고 다음 추천에 반영할게요.",
+   "total": 0,
+   "items": [],
+   "seconds": 1.4,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 897,
+    "output": 105,
+    "costUsd": null
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "feedback_only"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g25",
+   "user": "seoyoung",
+   "topic": "브랜드 제외",
+   "message": "앞으로 비비고 브랜드는 빼고 장보기 준비해 줘",
+   "failures": [
+    "담아야 하는데 없음: 더건강한 닭가슴살 소시지 청양고추 80g"
+   ],
+   "intent": "feedback_only",
+   "saved": [
+    "exclude_brand"
+   ],
+   "answer": "말씀하신 내용을 저장했고 다음 추천에 반영할게요.",
+   "total": 0,
+   "items": [],
+   "seconds": 3.3,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 830,
+    "output": 88,
+    "costUsd": null
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "feedback_only"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  }
+ ]
+}

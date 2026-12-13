@@ -1,0 +1,169 @@
+{
+ "at": "2026-12-10T10:22:13.256Z",
+ "provider": "openai",
+ "passed": 3,
+ "total": 3,
+ "partial": true,
+ "usage": {
+  "input": 18181,
+  "output": 1740,
+  "costUsd": 0
+ },
+ "humanReviewed": false,
+ "rows": [
+  {
+   "id": "g04",
+   "user": "mikyung",
+   "topic": "예산 부족",
+   "message": "5000원 안에서 장보기 해줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "예산 5,000원 안에서 0원으로 맞췄어요.\n예산 안에 담을 수 있는 상품이 없어요.\n보류: 비비고 재래김 4gX12봉, 비비고 포기배추김치 900g, 비비고 꽉찬 왕만두 고기 1.05kg",
+   "total": 0,
+   "items": [
+    {
+     "name": "비비고 재래김 4gX12봉",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 12,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 7438,
+    "output": 653,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g07",
+   "user": "mikyung",
+   "topic": "때가 아닌 상품을 명시 요청",
+   "message": "된장찌개도 같이 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "장보기 목록에 4개를 담았어요: 비비고 두부듬뿍 된장찌개 460g, 비비고 포기배추김치 1.8Kg, 비비고 재래김 4gX16봉, 크레잇 전문점 고기왕만두 1.4kg\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 52613,
+   "items": [
+    {
+     "name": "비비고 두부듬뿍 된장찌개 460g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "비비고 포기배추김치 1.8Kg"
+    },
+    {
+     "name": "비비고 재래김 4gX12봉",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "비비고 재래김 4gX16봉"
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "크레잇 전문점 고기왕만두 1.4kg"
+    }
+   ],
+   "seconds": 32.2,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 7804,
+    "output": 854,
+    "costUsd": null
+   }
+  },
+  {
+   "id": "g09",
+   "user": "mikyung",
+   "topic": "대체: 속재료",
+   "message": "만두 더 싼 거 찾아줘",
+   "failures": [],
+   "intent": "find_substitute",
+   "saved": [],
+   "answer": "평소 구매하던 상품 1개의 대체 상품을 확인했어요.",
+   "total": 11424,
+   "items": [
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": true,
+     "decision": "SUBSTITUTE",
+     "alternative": "크레잇 전문점 고기왕만두 1.4kg"
+    }
+   ],
+   "seconds": 7.4,
+   "tools": [
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "crawled-current-offer",
+    "kca-price-survey",
+    "synthetic-purchase-history"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 2939,
+    "output": 233,
+    "costUsd": null
+   }
+  }
+ ]
+}

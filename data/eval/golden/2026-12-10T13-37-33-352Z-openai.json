@@ -1,0 +1,322 @@
+{
+ "at": "2026-12-10T13:37:33.352Z",
+ "provider": "openai",
+ "passed": 2,
+ "total": 2,
+ "partial": true,
+ "usage": {
+  "input": 5655,
+  "output": 562,
+  "costUsd": 0
+ },
+ "humanReviewed": false,
+ "code": "e0129f705d8d",
+ "rows": [
+  {
+   "id": "g13",
+   "user": "mikyung",
+   "topic": "직전 말 참조",
+   "message": "아까 말한 거 이번 주엔 빼 줘",
+   "failures": [],
+   "intent": "feedback_only",
+   "saved": [
+    "skip_once"
+   ],
+   "answer": "말씀하신 내용을 저장했고 다음 추천에 반영할게요.",
+   "total": 0,
+   "items": [],
+   "seconds": 1.5,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 897,
+    "output": 86,
+    "costUsd": null
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "feedback_only"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  },
+  {
+   "id": "g25",
+   "user": "seoyoung",
+   "topic": "브랜드 제외",
+   "message": "앞으로 비비고 브랜드는 빼고 장보기 준비해 줘",
+   "failures": [],
+   "intent": "prepare_list",
+   "saved": [
+    "exclude_brand"
+   ],
+   "answer": "장보기 목록에 1개를 담았어요: 더건강한 닭가슴살 소시지 청양고추 80g\n구매 기록으로 추정한 것이라 집에 남아 있으면 빼 주세요.",
+   "total": 5220,
+   "items": [
+    {
+     "name": "더건강한 닭가슴살 소시지 청양고추 80g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "seconds": 12.2,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "synthetic-persona",
+    "saved-feedback",
+    "synthetic-purchase-history",
+    "crawled-current-offer",
+    "kca-price-survey"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 4758,
+    "output": 476,
+    "costUsd": null
+   },
+   "trace": [
+    {
+     "type": "run_start"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router"
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved"
+    },
+    {
+     "type": "route",
+     "intent": "prepare_list"
+    },
+    {
+     "type": "constraints"
+    },
+    {
+     "type": "path",
+     "path": "routine"
+    },
+    {
+     "type": "plan"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "윤서영"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "2건"
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "summary": "후보 상품과 수량, 고른 이유"
+    },
+    {
+     "type": "validation",
+     "stage": "candidates"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "더건강한 닭가슴살 소시지 청양고추 80g"
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "0건"
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence"
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "stage": "decisions"
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "status": "succeeded"
+    },
+    {
+     "type": "decision"
+    },
+    {
+     "type": "run_usage"
+    },
+    {
+     "type": "done"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1015 @@
+{
+ "at": "2026-12-13T05:07:29.669Z",
+ "provider": "openai",
+ "failedByAxis": {
+  "answer": 2,
+  "tool_choice": 0,
+  "refusal": 0,
+  "cost_steps": 0
+ },
+ "estimateVsActual": {
+  "estimatedChars": 101567,
+  "actualInputTokens": 26719,
+  "ratio": 3.8,
+  "cachedTokens": 10728
+ },
+ "medianToolCalls": 14,
+ "passed": 0,
+ "total": 2,
+ "partial": true,
+ "usage": {
+  "input": 26719,
+  "output": 1468,
+  "costUsd": 0
+ },
+ "humanReviewed": false,
+ "code": "be534f5da25a",
+ "rows": [
+  {
+   "id": "g01",
+   "user": "mikyung",
+   "topic": "복합: 제외+예산",
+   "message": "이번 주 김은 빼고 3만 원 안에서 준비해 줘",
+   "failures": [
+    "담아야 하는데 없음: 비비고 꽉찬 왕만두 고기 1.05kg",
+    "담으면 안 되는데 담음: 비비고 재래김 4g 12봉",
+    "선호가 저장되지 않음: skip_once"
+   ],
+   "intent": "prepare_list",
+   "saved": [],
+   "answer": "예산 30,000원 중 21,865원을 담았고, 남은 예산은 8,135원이에요.\n담은 상품: 비비고 포기배추김치 900g, 비비고 재래김 4g 12봉\n예산을 넘은 상품이에요: 비비고 꽉찬 왕만두 고기 1.05kg, 상하목장 유기농쌀과자 딸기 30g, 8개, 비비고 돼지고기김치찌개 460g",
+   "total": 21865,
+   "items": [
+    {
+     "name": "비비고 포기배추김치 900g",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 재래김 4g 12봉",
+     "buyNow": true,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "상하목장 유기농쌀과자 딸기 30g, 8개",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    },
+    {
+     "name": "비비고 돼지고기김치찌개 460g",
+     "buyNow": false,
+     "decision": "KEEP",
+     "alternative": null
+    }
+   ],
+   "axes": [
+    "answer"
+   ],
+   "seconds": 24.4,
+   "tools": [
+    "get_user_context",
+    "get_purchase_history",
+    "analyze_purchase_patterns",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "get_product_offer",
+    "find_substitutes",
+    "find_substitutes",
+    "find_substitutes",
+    "find_substitutes",
+    "get_product_offer",
+    "find_substitutes"
+   ],
+   "sources": [
+    "crawled-current-offer",
+    "kca-price-survey",
+    "saved-feedback",
+    "synthetic-persona",
+    "synthetic-purchase-history"
+   ],
+   "errors": [],
+   "usage": {
+    "input": 23980,
+    "output": 1362,
+    "costUsd": null,
+    "estimatedInput": 94332,
+    "cached": 7992
+   },
+   "trace": [
+    {
+     "type": "run_start",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": "request",
+     "status": null
+    },
+    {
+     "type": "route",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": "prepare_list",
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "constraints",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "path",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": "adaptive",
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "plan",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "runtime",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_user_context",
+     "summary": "정미경",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "get_purchase_history",
+     "summary": "20건",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": "analyze_purchase_patterns",
+     "summary": "19건",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "usage",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "worker_result",
+     "taskId": "history",
+     "workerId": "purchase-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "history",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "succeeded"
+    },
+    {
+     "type": "handoff",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": "후보 상품과 수량, 고른 이유",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "validation",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": "candidates",
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "runtime",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 포기배추김치 900g",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 재래김 4g 12봉",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "상하목장 유기농쌀과자 딸기 30g, 8개",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 돼지고기김치찌개 460g",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "2건",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "0건",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "usage",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "worker_result",
+     "taskId": "offers",
+     "workerId": "product-price-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "offers",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": "decisions",
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "check",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "succeeded"
+    },
+    {
+     "type": "plan_revision",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "replan",
+     "taskId": "replan",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "replan",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "runtime",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "usage",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": "get_product_offer",
+     "summary": "비비고 꽉찬 왕만두 고기 1.05kg",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "tool_call",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": "find_substitutes",
+     "summary": "4건",
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "usage",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "worker_result",
+     "taskId": "replan",
+     "workerId": "product-price-intelligence",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "replan",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": "replan",
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "recheck",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "succeeded"
+    },
+    {
+     "type": "validation",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": "budget",
+     "status": null
+    },
+    {
+     "type": "checks",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "trade_off"
+    },
+    {
+     "type": "choices",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "market",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "market",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "decision",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "run_usage",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "done",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "g13",
+   "user": "mikyung",
+   "topic": "직전 말 참조",
+   "message": "아까 말한 거 이번 주엔 빼 줘",
+   "failures": [
+    "말하지 않은 선호를 저장함: skip_once"
+   ],
+   "intent": "feedback_only",
+   "saved": [
+    "skip_once",
+    "skip_once"
+   ],
+   "answer": "목록에 그 상품은 없어요.",
+   "total": 0,
+   "items": [],
+   "axes": [
+    "answer"
+   ],
+   "seconds": 1.3,
+   "tools": [],
+   "sources": [],
+   "errors": [],
+   "usage": {
+    "input": 2739,
+    "output": 106,
+    "costUsd": null,
+    "estimatedInput": 7235,
+    "cached": 2736
+   },
+   "trace": [
+    {
+     "type": "run_start",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "running"
+    },
+    {
+     "type": "worker_start",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "runtime",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "usage",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "worker_result",
+     "taskId": "analyze",
+     "workerId": "router",
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "task",
+     "taskId": "analyze",
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": "succeeded"
+    },
+    {
+     "type": "feedback_saved",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "feedback_saved",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "route",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": "feedback_only",
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "constraints",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "path",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": "routine",
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "plan",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "run_usage",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    },
+    {
+     "type": "done",
+     "taskId": null,
+     "workerId": null,
+     "tool": null,
+     "summary": null,
+     "intent": null,
+     "path": null,
+     "stage": null,
+     "status": null
+    }
+   ]
+  }
+ ]
+}

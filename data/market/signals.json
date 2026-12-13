@@ -1,0 +1,22 @@
+[
+ {
+  "id": "cabbage-supply-2026-11",
+  "match": "배추김치",
+  "type": "supply_up",
+  "summary": "김치 원재료인 겨울배추 생산이 작년보다 7% 늘 것으로 전망",
+  "source": "이투데이",
+  "url": "https://www.etoday.co.kr/news/view/2646852",
+  "publishedAt": "2026-11-11",
+  "simulated": false
+ },
+ {
+  "id": "laver-price-2026-11",
+  "match": "재래김|파래김|들기름김",
+  "type": "price_high",
+  "summary": "마른김 10장 소매가가 11월 6일 1,427원으로 평년보다 33.5% 높음",
+  "source": "한국경제",
+  "url": "https://www.hankyung.com/article/202611108657i",
+  "publishedAt": "2026-11-11",
+  "simulated": false
+ }
+]

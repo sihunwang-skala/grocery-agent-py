@@ -1,0 +1,617 @@
+{
+ "at": "2026-12-13T14-26-53Z",
+ "rows": [
+  {
+   "arm": "one",
+   "id": "o1",
+   "trial": 1,
+   "seconds": 10.04,
+   "items": 3,
+   "names": [
+    "비비고 계란옷 입은 고기완자 480g",
+    "CJ 꼬마 돈까스 400g",
+    "햇반 210g 8개"
+   ],
+   "total": 26160,
+   "costUsd": 0.0343,
+   "workerCalls": 1,
+   "toolCalls": 7,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o1",
+   "trial": 1,
+   "seconds": 7.03,
+   "items": 4,
+   "names": [
+    "비비고 계란옷 입은 고기완자 480g",
+    "고메 크리스피너겟 450g",
+    "CJ 꼬마 돈까스 400g",
+    "비비고 두부듬뿍 된장찌개 460g"
+   ],
+   "total": 25628,
+   "costUsd": 0.0764,
+   "workerCalls": 6,
+   "toolCalls": 11,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o2",
+   "trial": 1,
+   "seconds": 4.32,
+   "items": 4,
+   "names": [
+    "CJ 꼬마 돈까스 400g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "비비고 재래김 4g 12봉",
+    "햇반컵반 치킨마요덮밥 233g"
+   ],
+   "total": 33205,
+   "costUsd": 0.0119,
+   "workerCalls": 1,
+   "toolCalls": 4,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o2",
+   "trial": 1,
+   "seconds": 6.96,
+   "items": 5,
+   "names": [
+    "CJ 꼬마 돈까스 400g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "햇반 참치마요 주먹밥 500g",
+    "비비고 재래김 4g 12봉",
+    "백설 정말 맛있는 소시지 160g"
+   ],
+   "total": 57900,
+   "costUsd": 0.0637,
+   "workerCalls": 6,
+   "toolCalls": 10,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o3",
+   "trial": 1,
+   "seconds": 6.19,
+   "items": 4,
+   "names": [
+    "햇반컵반 스팸김치덮밥 251g",
+    "맥스봉 빅소시지 150g",
+    "비비고 두부듬뿍 된장찌개 460g",
+    "백설 찹쌀 호떡믹스 400g"
+   ],
+   "total": 33792,
+   "costUsd": 0.0202,
+   "workerCalls": 1,
+   "toolCalls": 4,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o3",
+   "trial": 1,
+   "seconds": 8.91,
+   "items": 6,
+   "names": [
+    "비비고 스팸부대찌개 460g",
+    "백설 한입쏙 칼집 비엔나 120g 2개",
+    "햇반컵반 직화짜장덮밥 281g",
+    "고메 크리스피너겟 450g",
+    "비비고 포기배추김치 900g",
+    "비비고 재래김 4g 12봉"
+   ],
+   "total": 72526,
+   "costUsd": 0.0886,
+   "workerCalls": 6,
+   "toolCalls": 14,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o4",
+   "trial": 1,
+   "seconds": 6.64,
+   "items": 4,
+   "names": [
+    "비비고 계란옷 입은 고기완자 480g",
+    "고메 크리스피너겟 450g",
+    "미정당 순 쌀떡볶이 401.2g",
+    "CJ 꼬마 돈까스 400g 2개"
+   ],
+   "total": 28935,
+   "costUsd": 0.0262,
+   "workerCalls": 1,
+   "toolCalls": 5,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o4",
+   "trial": 1,
+   "seconds": 7.46,
+   "items": 5,
+   "names": [
+    "고메 크리스피너겟 450g",
+    "미정당 가래떡 떡볶이 310g",
+    "비비고 두부듬뿍 된장찌개 460g",
+    "햇반컵반 치킨마요덮밥 233g",
+    "상하목장 유기농주스 사과오렌지케일 125ml 24팩"
+   ],
+   "total": 45460,
+   "costUsd": 0.0774,
+   "workerCalls": 6,
+   "toolCalls": 12,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o5",
+   "trial": 1,
+   "seconds": 4.72,
+   "items": 4,
+   "names": [
+    "고메 크리스피너겟 450g",
+    "고메 오리지널 핫도그 400g",
+    "상하목장 유기농주스 사과오렌지케일 125ml 24팩",
+    "미정당 순 쌀떡볶이 401.2g"
+   ],
+   "total": 37581,
+   "costUsd": 0.0239,
+   "workerCalls": 1,
+   "toolCalls": 4,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o5",
+   "trial": 1,
+   "seconds": 6.46,
+   "items": 4,
+   "names": [
+    "고메 크리스피너겟 450g",
+    "미정당 가래떡 떡볶이 310g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "상하목장 유기농주스 사과오렌지케일 125ml 24팩"
+   ],
+   "total": 39396,
+   "costUsd": 0.0653,
+   "workerCalls": 6,
+   "toolCalls": 11,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o1",
+   "trial": 2,
+   "seconds": 6.93,
+   "items": 4,
+   "names": [
+    "비비고 포기배추김치 900g",
+    "비비고 두부듬뿍 된장찌개 460g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "행복한콩 국산콩100% 두부 부침용 180g"
+   ],
+   "total": 27551,
+   "costUsd": 0.0324,
+   "workerCalls": 1,
+   "toolCalls": 5,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o1",
+   "trial": 2,
+   "seconds": 8.15,
+   "items": 4,
+   "names": [
+    "비비고 스팸부대찌개 460g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "고메 크리스피너겟 450g",
+    "CJ 꼬마 돈까스 400g"
+   ],
+   "total": 26618,
+   "costUsd": 0.0814,
+   "workerCalls": 6,
+   "toolCalls": 12,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o2",
+   "trial": 2,
+   "seconds": 4.02,
+   "items": 4,
+   "names": [
+    "CJ 꼬마 돈까스 400g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "햇반컵반 치킨마요덮밥 233g",
+    "비비고 재래김 4g 12봉"
+   ],
+   "total": 39177,
+   "costUsd": 0.0098,
+   "workerCalls": 1,
+   "toolCalls": 4,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o2",
+   "trial": 2,
+   "seconds": 7.34,
+   "items": 5,
+   "names": [
+    "CJ 꼬마 돈까스 400g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "햇반컵반 치킨마요덮밥 233g",
+    "비비고 재래김 4g 12봉",
+    "상하목장 유기농주스 사과오렌지케일 125ml 24팩"
+   ],
+   "total": 79026,
+   "costUsd": 0.0605,
+   "workerCalls": 6,
+   "toolCalls": 11,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o3",
+   "trial": 2,
+   "seconds": 4.92,
+   "items": 4,
+   "names": [
+    "햇반컵반 직화짜장덮밥 281g",
+    "고메 오리지널 핫도그 400g",
+    "백설 정말 맛있는 소시지 160g",
+    "백설 찹쌀 호떡믹스 400g"
+   ],
+   "total": 37962,
+   "costUsd": 0.0186,
+   "workerCalls": 1,
+   "toolCalls": 4,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o3",
+   "trial": 2,
+   "seconds": 7.72,
+   "items": 6,
+   "names": [
+    "비비고 스팸부대찌개 460g",
+    "햇반컵반 치킨마요덮밥 233g",
+    "맥스봉 빅소시지 150g",
+    "비비고 포기배추김치 900g",
+    "비비고 재래김 4g 12봉",
+    "고메 오리지널 핫도그 400g"
+   ],
+   "total": 70482,
+   "costUsd": 0.0848,
+   "workerCalls": 6,
+   "toolCalls": 15,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o4",
+   "trial": 2,
+   "seconds": 6.23,
+   "items": 4,
+   "names": [
+    "비비고 꽉찬 왕만두 고기 1.05kg",
+    "비비고 계란옷 입은 고기완자 480g",
+    "미정당 순 쌀떡볶이 401.2g",
+    "고메 크리스피너겟 450g"
+   ],
+   "total": 30001,
+   "costUsd": 0.0287,
+   "workerCalls": 1,
+   "toolCalls": 5,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o4",
+   "trial": 2,
+   "seconds": 7.7,
+   "items": 6,
+   "names": [
+    "고메 크리스피너겟 450g",
+    "비비고 수제 진한 고기만두 327g",
+    "고메 오리지널 핫도그 400g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "미정당 가래떡 떡볶이 310g",
+    "비비고 두부듬뿍 된장찌개 460g"
+   ],
+   "total": 34473,
+   "costUsd": 0.076,
+   "workerCalls": 6,
+   "toolCalls": 12,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o5",
+   "trial": 2,
+   "seconds": 4.62,
+   "items": 4,
+   "names": [
+    "고메 크리스피너겟 450g",
+    "고메 오리지널 핫도그 400g",
+    "상하목장 유기농주스 사과오렌지케일 125ml 24팩",
+    "미정당 순 쌀떡볶이 401.2g"
+   ],
+   "total": 37581,
+   "costUsd": 0.0219,
+   "workerCalls": 1,
+   "toolCalls": 4,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o5",
+   "trial": 2,
+   "seconds": 6.72,
+   "items": 5,
+   "names": [
+    "고메 크리스피너겟 450g",
+    "미정당 가래떡 떡볶이 310g",
+    "CJ 꼬마 돈까스 400g",
+    "상하목장 유기농주스 사과오렌지케일 125ml 24팩",
+    "백설 찹쌀 호떡믹스 400g"
+   ],
+   "total": 39537,
+   "costUsd": 0.0692,
+   "workerCalls": 6,
+   "toolCalls": 12,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o1",
+   "trial": 3,
+   "seconds": 5.74,
+   "items": 3,
+   "names": [
+    "비비고 두부듬뿍 된장찌개 460g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "비비고 포기배추김치 900g"
+   ],
+   "total": 25939,
+   "costUsd": 0.0244,
+   "workerCalls": 1,
+   "toolCalls": 4,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o1",
+   "trial": 3,
+   "seconds": 7.92,
+   "items": 3,
+   "names": [
+    "비비고 스팸부대찌개 460g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "비비고 포기배추김치 900g"
+   ],
+   "total": 26929,
+   "costUsd": 0.0903,
+   "workerCalls": 6,
+   "toolCalls": 13,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o2",
+   "trial": 3,
+   "seconds": 4.22,
+   "items": 4,
+   "names": [
+    "CJ 꼬마 돈까스 400g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "햇반컵반 스팸김치덮밥 251g",
+    "비비고 재래김 4g 12봉"
+   ],
+   "total": 27225,
+   "costUsd": 0.013,
+   "workerCalls": 1,
+   "toolCalls": 4,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o2",
+   "trial": 3,
+   "seconds": 6.89,
+   "items": 5,
+   "names": [
+    "CJ 꼬마 돈까스 400g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "햇반컵반 치킨마요덮밥 233g",
+    "비비고 재래김 4g 12봉",
+    "상하목장 유기농주스 사과오렌지케일 125ml 24팩"
+   ],
+   "total": 97630,
+   "costUsd": 0.0668,
+   "workerCalls": 6,
+   "toolCalls": 11,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o3",
+   "trial": 3,
+   "seconds": 5.54,
+   "items": 4,
+   "names": [
+    "햇반컵반 스팸김치덮밥 251g",
+    "맥스봉 빅소시지 150g",
+    "비비고 두부듬뿍 된장찌개 460g",
+    "백설 찹쌀 호떡믹스 400g"
+   ],
+   "total": 32554,
+   "costUsd": 0.0188,
+   "workerCalls": 1,
+   "toolCalls": 4,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o3",
+   "trial": 3,
+   "seconds": 6.03,
+   "items": 6,
+   "names": [
+    "햇반컵반 스팸김치덮밥 251g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "비비고 두부듬뿍 된장찌개 460g",
+    "고메 크리스피너겟 450g",
+    "상하목장 유기농주스 사과오렌지케일 125ml 24팩",
+    "비비고 재래김 4g 12봉"
+   ],
+   "total": 95689,
+   "costUsd": 0.0747,
+   "workerCalls": 6,
+   "toolCalls": 12,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o4",
+   "trial": 3,
+   "seconds": 6.89,
+   "items": 5,
+   "names": [
+    "비비고 꽉찬 왕만두 고기 1.05kg",
+    "고메 크리스피너겟 450g",
+    "비비고 계란옷 입은 고기완자 480g",
+    "미정당 순 쌀떡볶이 401.2g",
+    "CJ 꼬마 돈까스 400g"
+   ],
+   "total": 35981,
+   "costUsd": 0.0261,
+   "workerCalls": 1,
+   "toolCalls": 6,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o4",
+   "trial": 3,
+   "seconds": 9.4,
+   "items": 5,
+   "names": [
+    "고메 크리스피너겟 450g",
+    "미정당 가래떡 떡볶이 310g",
+    "비비고 두부듬뿍 된장찌개 460g",
+    "삼호 부산어묵 골드사각 540g",
+    "상하목장 유기농주스 사과오렌지케일 125ml 24팩"
+   ],
+   "total": 46112,
+   "costUsd": 0.0758,
+   "workerCalls": 6,
+   "toolCalls": 11,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "one",
+   "id": "o5",
+   "trial": 3,
+   "seconds": 4.6,
+   "items": 4,
+   "names": [
+    "고메 크리스피너겟 450g",
+    "고메 오리지널 핫도그 400g",
+    "상하목장 유기농주스 사과오렌지케일 125ml 24팩",
+    "미정당 순 쌀떡볶이 401.2g"
+   ],
+   "total": 37581,
+   "costUsd": 0.0064,
+   "workerCalls": 1,
+   "toolCalls": 4,
+   "partial": false,
+   "failures": [],
+   "error": null
+  },
+  {
+   "arm": "orch",
+   "id": "o5",
+   "trial": 3,
+   "seconds": 8.86,
+   "items": 4,
+   "names": [
+    "고메 크리스피너겟 450g",
+    "미정당 가래떡 떡볶이 310g",
+    "맥스봉 직화구이 꼬치바 오리지널 70g",
+    "상하목장 유기농주스 사과오렌지케일 125ml 24팩"
+   ],
+   "total": 32107,
+   "costUsd": 0.0724,
+   "workerCalls": 6,
+   "toolCalls": 12,
+   "partial": false,
+   "failures": [],
+   "error": null
+  }
+ ]
+}
