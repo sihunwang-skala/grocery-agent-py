@@ -25,7 +25,7 @@ The product UI and sample requests are in Korean; English meanings are given her
 | Target customer | Korean women aged 35\~50 who mainly shop for their household |
 | Tech stack | Python, FastAPI, Claude Agent SDK, OpenAI Responses API, React |
 | Scope | 46 grocery requests, 12 personal settings, Claude Agent SDK specialist workers, 5 execution modes |
-| Verification | 271/271 server tests, 16/16 UI tests, 32/33 live-model (OpenAI) scenarios, median 1.3 s over 46 typical requests (local) |
+| Verification | 272/272 server tests, 16/16 UI tests, 32/33 live-model (OpenAI) scenarios, median 1.3 s over 46 typical requests (local) |
 
 ### How the requirements are met
 
@@ -586,7 +586,7 @@ The execution mode follows the nature of the request. Clear requests are decided
 | Code | Sentences the rules handle completely | No model call |
 | Workflow | Preparing the list, checking prices | Request analysis, purchase pattern, product price |
 | Single Agent | A situation (camping, lunch boxes), research on one subject | One worker |
-| Parallel Multi-Agent | Reviewing every frequently bought product | Product workers in parallel groups |
+| Parallel Multi-Agent | Reviewing every frequently bought product; plans whose sentence names several areas | Product workers or specialists in parallel |
 | Adaptive Multi-Agent | Causes, saving plans, household conditions | Specialists chosen by the coordinator |
 
 ```mermaid
@@ -608,6 +608,7 @@ flowchart TB
 | Nutrition | Reference values from public food data | `get_nutrition`, `search_products` |
 | Product scout | Search and suitability of substitutes | `search_products` |
 
+- Data whose lookup the sentence already settles is read by code and handed to the specialist.
 - At most two follow-up rounds; a missed budget or saving target is sent back with its reason.
 - A finding is used only when the tool it names was read and holds its figures. Articles are shown with source and date.
 - A product is chosen only from this run's search results or from candidates the code handed over.
@@ -619,7 +620,7 @@ Recommendation policy, agent quality, latency and code stability were evaluated 
 
 | Item | Result |
 |---|---|
-| Automated tests (no API calls) | **271/271 server, 16/16 UI** |
+| Automated tests (no API calls) | **272/272 server, 16/16 UI** |
 | OpenAI scenario evaluation | **32/33 passed** (31 compound conversations, 2 price events) |
 | 46 Idea-tab requests | **46/46 completed**, median **1.3 s** locally |
 | Temporal backtesting | 100 synthetic households, 37,226 records, 797 cut points |

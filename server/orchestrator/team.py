@@ -9,6 +9,7 @@ import os
 import re
 
 from .. import store, team_tools, workers
+from ..kind import kind_of
 from ..market_signals import REAL_SIGNALS
 from ..request import parse_budget
 from .occasion import _item, _merge
@@ -46,6 +47,40 @@ DOMAINS = {'market': r'기사|뉴스|물가|폭설|한파|태풍|장마|(?:가�
            'preference': r'패턴|습관|취향|좋아하는지|선호|공통점|구매 ?경험', 'family': r'아이는|남편|아내|부모님|가족',
            'meal': r'식단|냉장고|남은|남아|반찬', 'nutrition': r'당류|나트륨|영양|칼로리|단백질'}
 COMBINES = re.compile(r'원인|왜|해결|줄[이일여]|절감|절약|계획|대안|대체|종합|만 ?원|장보기|담아|준비|챙겨')
+
+
+# When the sentence itself names two or more subjects, code sends those specialists out at once: no planning call,
+# and a further look by the coordinator only when a figure the customer asked for is not met.
+def first_wave(message):
+    if re.search(r'원인|왜', message):    # a cause: what is found decides who is asked next
+        return []
+    hits = [key for key, pattern in DOMAINS.items() if re.search(pattern, message)]
+    if re.search(r'절감|절약|줄[이일여]|아끼|해결', message):
+        hits.append('alternatives')
+    hits = list(dict.fromkeys(hits))
+    return hits[:4] if len(hits) >= 2 else []
+
+
+AT_HOME = re.compile(r'(?:남은|남아 ?있는|냉장고(?:에)?(?: 있는| 남은)?|집에) ?((?:[가-힣]{1,6}(?:, ?|· ?|이랑 |랑 |하고 )?){1,5}?)(?:를|을|이|가|로|으로)? ?(?:활용|써|쓰|남아|있|넣)')
+
+
+def at_home(message):
+    """Foods the sentence says the household already has."""
+    m = AT_HOME.search(message)
+    words = re.split(r', ?|· ?|이랑 |랑 |하고 | ', m.group(1)) if m else []
+    return [w for w in (re.sub(r'(?:를|을|이|가|로|으로|도)$', '', w) for w in words) if w and w not in ('남은', '남아', '재료', '음식')]
+
+
+def fixed_lookups(run, key, message):
+    """Lookups whose arguments the sentence already settles. Code reads them once, so a worker needs no round trip to ask."""
+    days = 90 if re.search(r'3 ?개월|석 ?달|분기', message) else 60
+    return {
+        'market': {'read_news': lambda: team_tools.news(), 'get_price_changes': lambda: team_tools.price_changes(run.user_id)},
+        'spending': {'get_monthly_spending': lambda: team_tools.monthly_spending(run.user_id), 'compare_spending': lambda: team_tools.compare_spending(run.user_id, days)},
+        'preference': {'get_habits': lambda: team_tools.habits(run.user_id), 'get_saved_preferences': lambda: team_tools.saved(run.session_id, run.user_id)},
+        'meal': {'get_probably_at_home': lambda: team_tools.probably_at_home(run.user_id)},
+        'family': {'get_habits': lambda: team_tools.habits(run.user_id), 'get_saved_preferences': lambda: team_tools.saved(run.session_id, run.user_id)},
+    }.get(key, {})
 
 
 def is_team(message):
@@ -109,6 +144,7 @@ async def run_team(run, message):
     targets = team_tools.replaceable(run.session_id, run.user_id)
     goal = savings_goal(message, team_tools.monthly_average(run.user_id))
     budget = None if goal else parse_budget(message)
+    home = at_home(message)
 
     def task(task_id, owner, title, depends_on, reason, **extra):
         return {'taskId': task_id, 'owner': owner, 'title': title, 'dependsOn': depends_on, 'status': 'pending', 'reason': reason, **extra}
@@ -129,6 +165,21 @@ async def run_team(run, message):
             if e['type'] == 'tool_call' and e.get('taskId') == task_id and not e.get('failed'):
                 out.setdefault(e['tool'], []).append(e['output'])
         return out
+
+    fast = os.environ.get('ORCH_TEAM_LLM_PLAN') != '1'    # off: the team as it was, for comparison
+
+    def prefetch(task_id, worker, keys):
+        """Records each lookup as a tool call of the task, so findings are checked against it the same way."""
+        data = {}
+        for key in keys if fast else []:
+            for name, read in fixed_lookups(run, key, message).items():
+                data[name] = read()
+                run.emit({'type': 'tool_call', 'taskId': task_id, 'workerId': worker.id, 'tool': name, 'input': {}, 'output': data[name], 'prefetched': True,
+                          'summary': '코드가 먼저 조회'})
+        if not data:
+            return worker, {}
+        rest = lambda r: [t for t in worker.tools(r) if t['name'] not in data]
+        return workers.Worker(worker.id, worker.label, worker.system, worker.output, rest, worker.parser), {'data': data}
 
     def saved_total():
         return sum(s['monthlySavingWon'] for s in box['swaps'])
@@ -186,13 +237,14 @@ async def run_team(run, message):
                 return
             if key == 'scout':
                 context = {'needs': [], 'question': question, 'findings': box['findings'],
-                           'rule': 'Never pick what the request says is already at home. Pick every product the findings say must be bought.', **({'budgetWon': budget} if budget else {})}
+                           'rule': 'Never pick what the request says is already at home. Pick every product the findings say must be bought.', **({'alreadyAtHome': home} if home else {}), **({'budgetWon': budget} if budget else {})}
                 out = await guarded(task_id, workers.shopper, context, f'{title} 결과를 받지 못했어요.')
                 if out:
                     box['picks'] = out['picks']
                     box['findings'].append({'by': title, 'findings': [f"{p['need']}: {(store.get_product(p['productId']) or {}).get('name', '없음')} ({p['reason']})" for p in out['picks']]})
                 return
-            out = await guarded(task_id, workers.ANALYSTS[key], {'question': question}, f'{title} 결과를 받지 못했어요.')
+            worker, given = prefetch(task_id, workers.ANALYSTS[key], [key])
+            out = await guarded(task_id, worker, {'question': question, **given}, f'{title} 결과를 받지 못했어요.')
             if out:
                 kept, dropped = verified(out['findings'], tool_outputs(task_id), message)
                 if dropped:
@@ -204,7 +256,7 @@ async def run_team(run, message):
 
     async def write(_revise):
         total = saved_total()
-        material = {'request': message, 'findings': box['findings'], 'unavailable': box['unavailable'],
+        material = {'request': message, 'findings': box['findings'], 'unavailable': box['unavailable'], **({'alreadyAtHome': home} if home else {}),
                     **({'totals': {'swapMonthlyWon': total, **({'goalWon': goal, 'shortWon': max(0, goal - total)} if goal else {})}} if box['swaps'] else {})}
         lost = '답을 정리하지 못해 조사 결과를 그대로 보여 드려요.'
         out = await guarded('write', workers.writer, material, lost)
@@ -267,25 +319,47 @@ async def run_team(run, message):
         hand_out(list(chosen.items())[:3], 'triage', 1, '먼저 볼 담당이 정해짐', revise)
 
     async def solo(_revise):
-        out = await delegate(run, 'solo', workers.solo, message, {'replace': targets})
+        worker, given = prefetch('solo', workers.solo, ['market', 'spending', 'preference', 'meal'])    # the baseline gets the same head start
+        out = await delegate(run, 'solo', worker, message, {'replace': targets, **given})
         accept(out['picks'])
         wrong = _unsupported(out['answer'], [tool_outputs('solo'), targets, message])    # the baseline is held to the same rule,
         if wrong:                                                                          # and gets the same one rewrite
-            out = await delegate(run, 'solo', workers.solo, message, {'replace': targets, 'rejectedFigures': wrong}, part='again')
+            out = await delegate(run, 'solo', worker, message, {'replace': targets, **given, 'rejectedFigures': wrong}, part='again')
             accept(out['picks'])
         ok = not _unsupported(out['answer'], [tool_outputs('solo'), targets, message])
         box.update(answer=out['answer'] if ok else '', picks=[p for p in out['picks'] if not any(t['name'] == p['need'] for t in targets)],
                    unavailable=out['cannot'], findings=[{'by': 'solo', 'findings': [out['answer']]}] if ok else [])
 
+    async def check(revise):
+        missed = unmet()
+        if missed and goal:    # asking again cannot raise what the cheaper candidates save: code states the gap and what to use up first
+            home_now = team_tools.probably_at_home(run.user_id)[:6]
+            box['findings'].append({'by': '목표 확인', 'findings': [missed, f"아직 남아 있을 수 있어 새로 사기를 미뤄도 되는 상품(추정): {', '.join(x['name'] for x in home_now)}"]})
+            missed = None
+        if missed:
+            handlers['review1'] = review(1)
+            revise([task('review1', 'team-coordinator', '못 맞춘 조건을 보고 다시 맡기기', ['check'], missed)], f'조건을 못 맞춤: {missed}')
+        else:
+            hand_out([], 'check', ROUNDS + 1, '조건 확인을 마치고 정리', revise)
+
     mode, only = choose_mode(message)
+    wave = [] if single or mode == 'single' or os.environ.get('ORCH_TEAM_LLM_PLAN') == '1' else first_wave(message)
     if not single:
-        run.emit({'type': 'execution_mode', 'mode': mode, 'reason': f'{SPECIALISTS[only][1]} 한 영역의 질문' if only else '여러 영역을 함께 보거나 원인·조건을 따져야 함'})
+        run.emit({'type': 'execution_mode', 'mode': 'parallel' if wave else mode, 'reason': f'{SPECIALISTS[only][1]} 한 영역의 질문' if only else '여러 영역을 함께 보거나 원인·조건을 따져야 함'})
     if single:
         handlers['solo'] = solo
         _announce(run, {}, [task('solo', 'team-solo', '혼자 조사하고 답하기', [], '비교 기준')])
     elif mode == 'single':
         handlers[only] = specialist(only, only, message)
         _announce(run, {}, [task(only, SPECIALISTS[only][0], SPECIALISTS[only][1], [], '한 영역의 질문이라 담당 하나가 답함')])
+    elif wave:
+        added = []
+        for key in wave:
+            handlers[key] = specialist(key, key, message)
+            box['asked'].append(key)
+            added.append(task(key, SPECIALISTS[key][0], SPECIALISTS[key][1], [], '문장에 드러난 영역이라 바로 동시에 시작'))
+        handlers['check'] = check
+        _announce(run, {}, [*added, task('check', 'code', '목표와 예산 확인', wave, '못 맞춘 게 있을 때만 다시 맡김', tolerates=wave)])
     else:
         handlers['triage'] = triage
         _announce(run, {}, [task('triage', 'team-coordinator', '누구에게 맡길지 정하기', [], '조사가 필요한 질문')])
@@ -307,7 +381,8 @@ async def run_team(run, message):
     articles = {a['id']: a for a in box['news']}.values()
     if articles:
         answer += '\n\n참고 기사\n' + '\n'.join(f"· {a['source']} {a['publishedAt']}: {a['summary']}" for a in articles)
-    picks = [p for p in box['picks'] if p.get('productId')]
+    picks = [p for p in box['picks'] if p.get('productId')
+             and not any((store.get_product(p['productId']) or {}).get('keyword') == w or kind_of((store.get_product(p['productId']) or {}).get('name', '')) == w for w in home)]
     chosen = _merge(run.session_id, run.user_id, message, [{'title': p['need']} for p in picks], picks)
     items, found = [], []
     if WANTS_LIST.search(message) and not box['swaps']:

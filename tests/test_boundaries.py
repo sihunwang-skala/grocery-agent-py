@@ -342,10 +342,12 @@ async def _team(session, message, reviews=(), judge=None, user='sujin', broken=N
         if worker == 'shopping-scout':
             picks = judge(context) if judge else [{'need': t['name'], 'productId': t['candidates'][0]['productId'], 'quantity': 1, 'reason': 'r'} for t in context['replace']]
             return {'picks': picks}
+        read = list(k['context'].get('data') or {})    # what code looked up beforehand
         for t in k['tools']:
-            if t['name'] == 'compare_spending':
-                await t['run']({'days': 60})
-        return {'findings': claims or [{'text': '많이 사서 늘었어요.', 'source': t['name']}], 'cannot': []}
+            if not read:
+                await t['run']({'days': 60} if t['name'] == 'compare_spending' else {})
+                read = [t['name']]
+        return {'findings': claims or [{'text': '많이 사서 늘었어요.', 'source': read[-1] if read else 'none'}], 'cannot': []}
     events = []
     result = await run_request(session, user, message, runtime=runtime, onEvent=events.append)
     return result, seen, events
@@ -377,8 +379,10 @@ async def test_a_pick_outside_the_candidates_goes_back_once_and_savings_come_fro
     saving = asked[0]['replace'][0]['candidates'][0]['monthlySavingWon']
     assert f'합계 한 달 약 {saving:,}원' in result['answer'] and f'{100000 - saving:,}원 모자라요' in result['answer']
     assert result['items'] == [] and len(result['found']) == 1
-    later = [c for w, c in seen if w == 'team-coordinator' and c.get('unmet')]
-    assert later
+    # a savings target the candidates cannot reach is not asked about again: code states the gap to the writer
+    assert not [w for w, _ in seen if w == 'team-coordinator']
+    written = next(c for w, c in seen if w == 'team-writer')
+    assert any(g['by'] == '목표 확인' for g in written['findings'])
 
 
 async def test_an_answer_still_comes_when_the_review_fails():
@@ -456,3 +460,14 @@ async def test_a_single_specialist_answers_without_a_coordinator():
     result, seen, events = await _team('team-test-08', '내 소비 패턴을 알려 줘')
     assert [w for w, _ in seen] == ['preference-analyst']
     assert any(e['type'] == 'execution_mode' and e['mode'] == 'single' for e in events)
+
+
+async def test_subjects_named_in_the_sentence_start_together_without_a_planning_call():
+    from server.orchestrator.team import at_home, first_wave
+    plan = '최근 물가 기사랑 내 식비를 같이 보고 절감 계획을 세워 줘'
+    assert first_wave(plan) == ['market', 'spending', 'alternatives'] and first_wave('식비가 늘어난 원인을 조사해 줘') == []
+    assert first_wave('도와줘') == []
+    assert at_home('집에 남은 계란, 두부, 김치를 활용하고 준비해 줘') == ['계란', '두부', '김치']
+    result, seen, events = await _team('team-test-09', plan)
+    assert 'team-coordinator' not in [w for w, _ in seen] and seen[-1][0] == 'team-writer'
+    assert any(e['type'] == 'execution_mode' and e['mode'] == 'parallel' for e in events)
