@@ -260,22 +260,28 @@ function RecordInChat({ productId, onOps, inList }) {
 
 // What is not on the list yet: needed soon, or left out because it was bought recently. Both home screens show it.
 export function Later({ home }) {
-  const box = (title, rows) => rows.length > 0 && (
-    <section className="shop-group later">
-      <p className="shop-say">{title}</p>
-      {rows.map(({ key, product, note, outlook }) => (
-        <div className="shop-row" key={key}>
-          <ShotRow p={{ productId: product.productId, name: product.name, imageUrl: product.imageUrl, price: product.price, note }} />
-          <Outlook view={outlook} />
-        </div>
-      ))}
-    </section>
-  );
+  // `folded`: the box starts closed and opens when its title is pressed.
+  const box = (title, rows, folded) => {
+    if (!rows.length) return null;
+    const Tag = folded ? 'details' : 'section';
+    const Title = folded ? 'summary' : 'p';
+    return (
+      <Tag className="shop-group later">
+        <Title className="shop-say">{title}{folded && ` (${rows.length})`}</Title>
+        {rows.map(({ key, product, note, outlook }) => (
+          <div className="shop-row" key={key}>
+            <ShotRow p={{ productId: product.productId, name: product.name, imageUrl: product.imageUrl, price: product.price, note }} />
+            <Outlook view={outlook} />
+          </div>
+        ))}
+      </Tag>
+    );
+  };
   const soon = (home.upcoming ?? []).map((n) => ({ key: n.productId, product: n.product, outlook: n.outlook,
     note: n.seasonal && n.evidence?.type === 'seasonal' ? `Bought around ${evidenceText(n.evidence.facts[0].value)} last year` : n.lapsed ? `Not bought for ${n.daysSinceLast} days` : `Usually due around ${day(n.nextExpectedAt)}` }));
   const held = (home.holding ?? []).map((n) => ({ key: n.productId, product: n.product, outlook: n.outlook,
     note: `${n.evidence.facts.map((f) => f.label === '마지막 구매' ? `Last bought ${evidenceText(f.value)}` : f.label === '보통' ? evidenceText(f.value) : evidenceText(f.value)).join(' · ')}${n.priceRose ? ' · Price increased' : ''}` }));
-  return <>{box('You may need these soon', soon)}{box('Recently bought, so left out', held)}</>;
+  return <>{box('You may need these soon', soon, true)}{box('Recently bought, so left out', held, true)}</>;
 }
 
 // Questions that belong to the list above them. Nothing is shown until asked, and one answer covers every product.
