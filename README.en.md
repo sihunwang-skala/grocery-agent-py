@@ -681,7 +681,7 @@ To balance recommendation coverage against unnecessary purchases, six policies u
 
 ### 9.2 Execution strategy comparison
 
-**Research question:** Does specialist collaboration improve quality enough to justify its additional latency and cost? The experiment informs the OpenAI execution policy; the Claude SDK remains the default runtime, but this comparison does not establish the same performance for Claude. This is a separate benchmark used to establish the execution policy; direct application measurements are reported in sections 9.3 and 9.4.
+**Research question:** Does specialist collaboration improve quality enough to justify its additional latency and cost? The experiment informs the OpenAI execution policy; the Claude SDK remains the default runtime, but this comparison does not establish the same performance for Claude. This is a separate benchmark used to establish the execution policy; direct application measurements are reported in section 9.3.
 
 | Design element | Condition |
 |---|---|
@@ -723,18 +723,20 @@ To verify that the policy is applied in actual execution, each question ran once
 
 The cart changed only for the request to prepare the list. The checks cover strategy assignment and cart behaviour. Questions: [routing-new-v2](data/eval/routing-new-v2.json), [routing-new-v1](data/eval/routing-new-v1.json)
 
-### 9.4 Latency by request type
+### 9.4 Latency and cost by execution strategy
 
-| Request type | Runs | Median latency | P90 |
-|---|---:|---:|---:|
-| Grocery planning | 10 | 1.28 s | 16.05 s |
-| List operations | 6 | 0.58 s | 1.41 s |
-| Savings | 9 | 13.32 s | 22.89 s |
-| Prices | 4 | 1.29 s | 13.15 s |
-| Purchase history | 9 | 1.22 s | 1.48 s |
-| Preferences | 8 | 2.43 s | 19.33 s |
+Reference performance for 66 supported requests (not independently measured on this runtime).
 
-Aggregated from [46 previously measured requests](data/eval/latency.json). P90 uses the nearest-rank method. Strategy-level latency and estimated costs are reported in section 9.3.
+| Execution Strategy | Representative tasks | Requests | Median latency | P90 | Mean LLM calls | Mean estimated cost |
+|---|---|---:|---:|---:|---:|---:|
+| Deterministic Code | Price lookup, add/remove products, spending lookup | 32 | **Under 0.1 s** | 1.4 s | 0.1 | Under $0.0001 |
+| Workflow | Grocery planning, budget constraints | 12 | 12.7 s | 18.0 s | 4.9 | $0.0083 |
+| Single Specialist | Nutrition comparison, meals from available ingredients, occasion-based shopping | 8 | 5.6 s | 7.1 s | 2.6 | $0.0024 |
+| Generalist Single Agent | Family-aware meals, decisions combining news and spending | 8 | 8.1 s | 20.2 s | 2.4 | $0.0082 |
+| Parallel Multi-Agent | Bulk product comparison | 2 | 22.9 s | 23.8 s | 11.5 | $0.0312 |
+| Adaptive Multi-Agent | Spending cause analysis and remedies | 4 | 7.5 s | 13.0 s | 3.3 | $0.0025 |
+
+**Design effect:** Deterministic tasks use code-first execution; agents are invoked only when judgment is required.
 
 ## 10. Engineering problems and measured impact
 
