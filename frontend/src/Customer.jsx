@@ -3,7 +3,7 @@ import { sessionId, won, getJson, postJson, streamRun } from './api.js';
 import { totals, defaultPick, swapAsAnswered } from './totals.js';
 import History, { Detail } from './History.jsx';
 import { whyLine, storeLine, surveyLine, changeLine, betterLine } from './ask-lines.js';
-import { eventProgress, runSteps } from './flow.js';
+import { eventProgress, investigated, runSteps } from './flow.js';
 import { applyList, applyOps, cartOf } from './cart.js';
 import { Pic, Answer, ShotRow, NamedRow, Fold, CartContext, rich } from './pictures.jsx';
 import { IDEAS } from './ideas.js';
@@ -600,7 +600,7 @@ function summaryOf(t) {
 
 // The pictures and the list already show what was put in and what was left out, so the answer keeps only its sentences.
 // The "i" is only worth showing when there is something behind the answer: a list, a swap, a check.
-const hasGrounds = (x) => (x.items?.length > 0 || x.picked?.length > 0 || x.checks?.length > 0 || x.steps?.some((st) => st.detail?.length > 0 || st.rows?.length > 0));
+const hasGrounds = (x) => (x.items?.length > 0 || x.picked?.length > 0 || x.checks?.length > 0 || x.steps?.some((st) => st.detail?.length > 0 || st.rows?.length > 0 || st.label?.endsWith('확인') || st.label?.endsWith('대조')));
 const withoutNames = (text) => String(text ?? '').split('\n').filter((line) => !/^(담은 상품|예산을 넘어 담지 못한 상품|예산을 넘은 상품이에요|보류): /.test(line)).join('\n');
 
 function Turn({ turn, onRestore }) {
@@ -927,7 +927,8 @@ function ChatInner({ onResult, onAdd, onOps, cart, cartCount, cartTotal, phone, 
         const text = prepared ? answer.split('\n').slice(2).join('\n') : picked ? withoutNames(answer.replace(/\s*담은 상품:[^\n]*/, '')) : withoutNames(answer);
         // A greeting has no grounds to show.
         const chatted = events.some((e) => e.type === 'route' && e.intent === 'other');
-        say('agent', text, chatted || found || items.length === 0 ? undefined : withRows(runSteps(events), items), { found, showing, picked, choices: kept, checks: verdict?.checks, list, unsure: uncertainties.slice(0, 2) });
+        // An investigated answer shows what was looked up even when no product comes with it.
+        say('agent', text, !investigated(events) && (chatted || found || items.length === 0) ? undefined : withRows(runSteps(events), items), { found, showing, picked, choices: kept, checks: verdict?.checks, list, unsure: uncertainties.slice(0, 2) });
         // A result that is only partly checked says so on screen, so it is never read as complete.
         if (endingNote(last.result)) say('note', endingNote(last.result));
         if (items.length && !last.result.keepList) onResult(items, last.result.replaceList !== false);

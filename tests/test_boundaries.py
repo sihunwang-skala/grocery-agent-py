@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 """Tool results, what a tool is declared to be, and who may read the run history."""
 import json
@@ -328,6 +329,8 @@ async def _team(session, message, reviews=(), judge=None, user='sujin', broken=N
 
     async def runtime(**k):
         worker, context = k['worker_id'], k['context']
+        if worker == 'router':    # no kind named: the rules' own reading decides who answers
+            return {'intent': 'other', 'feedback': [], 'targetProductIds': []}
         seen.append((worker, context))
         if worker == broken and 'findings' in context:
             raise RuntimeError('down')
@@ -354,15 +357,15 @@ async def _team(session, message, reviews=(), judge=None, user='sujin', broken=N
 
 
 async def test_what_is_found_decides_who_is_asked_next():
-    message = '식비가 왜 늘었는지 분석해 줘'
+    message = '구매 습관이 왜 바뀌었는지 분석해 줘'
     result, seen, _ = await _team('team-test-01', message, reviews=[['preference'], []])
-    assert [w for w, _ in seen] == ['team-coordinator', 'spending-analyst', 'team-coordinator', 'preference-analyst', 'team-coordinator', 'team-writer']
+    assert [w for w, _ in seen] == ['team-coordinator', 'spending-analyst', 'team-coordinator', 'preference-analyst', 'team-coordinator', 'team-writer', 'team-writer']    # the second: the cause was not said
     result, seen, _ = await _team('team-test-02', message)
-    assert [w for w, _ in seen] == ['team-coordinator', 'spending-analyst', 'team-coordinator', 'team-writer']
+    assert [w for w, _ in seen] == ['team-coordinator', 'spending-analyst', 'team-coordinator', 'team-writer', 'team-writer']
 
 
 async def test_no_specialist_is_asked_twice_and_the_rounds_stop():
-    _, seen, _ = await _team('team-test-03', '식비가 왜 늘었는지 분석해 줘', reviews=[['spending', 'preference'], ['preference', 'market'], ['alternatives']])
+    _, seen, _ = await _team('team-test-03', '구매 습관이 왜 바뀌었는지 분석해 줘', reviews=[['spending', 'preference'], ['preference', 'market'], ['alternatives']])
     workers_ = [w for w, _ in seen]
     assert workers_.count('spending-analyst') == workers_.count('preference-analyst') == workers_.count('market-researcher') == 1
     assert workers_.count('team-coordinator') == 3 and 'shopping-scout' not in workers_ and workers_[-1] == 'team-writer'
@@ -386,7 +389,7 @@ async def test_a_pick_outside_the_candidates_goes_back_once_and_savings_come_fro
 
 
 async def test_an_answer_still_comes_when_the_review_fails():
-    result, seen, _ = await _team('team-test-05', '식비가 왜 늘었는지 분석해 줘', broken='team-coordinator')
+    result, seen, _ = await _team('team-test-05', '구매 습관이 왜 바뀌었는지 분석해 줘', broken='team-coordinator')
     assert result['partial'] and result['answer'] == '정리했어요.'
 
 
@@ -395,7 +398,8 @@ def test_a_limit_said_with_an_bare_ane_is_read():
     assert parse_budget('3만 원 안에 준비해 줘') == 30000 and parse_budget('3만원 안에서 차려') == 30000
 
 
-async def test_a_finding_the_tools_do_not_show_is_dropped():
+async def test_a_finding_the_tools_do_not_show_is_dropped(monkeypatch):
+    monkeypatch.setenv('ORCH_TEAM_MULTI', '1')    # how the team works, whoever the request would go to
     claims = [{'text': '식비가 999,999원 늘었어요.', 'source': 'compare_spending'}, {'text': '읽지 않은 곳의 말', 'source': 'read_news'},
               {'text': '많이 사서 늘었어요.', 'source': 'compare_spending'}]
     result, seen, events = await _team('team-test-06', '식비가 왜 늘었는지 분석해 줘', claims=claims)
@@ -404,7 +408,8 @@ async def test_a_finding_the_tools_do_not_show_is_dropped():
     assert any(e['type'] == 'validation' and e.get('stage') == 'findings' and e['dropped'] == 2 for e in events)
 
 
-async def test_checked_findings_are_not_reported_as_a_failed_run():
+async def test_checked_findings_are_not_reported_as_a_failed_run(monkeypatch):
+    monkeypatch.setenv('ORCH_TEAM_MULTI', '1')    # how the team works, whoever the request would go to
     result, _, _ = await _team('team-test-07', '식비가 왜 늘었는지 분석해 줘', writer_fails=True)
     assert result['status'] == 'partial' and '많이 사서' in result['answer']
 
@@ -451,7 +456,8 @@ def test_a_prefixed_or_double_source_still_counts():
 def test_one_subject_goes_to_one_specialist_and_a_mix_to_the_team():
     from server.orchestrator.team import choose_mode
     assert choose_mode('최근에 달라진 선호도를 알려 줘') == ('single', 'preference')
-    assert choose_mode('평소 먹는 것보다 나트륨이 적은 상품 찾아 줘') == ('single', 'nutrition')
+    assert choose_mode('나트륨이 적은 상품 찾아 줘') == ('single', 'nutrition')
+    assert choose_mode('평소 먹는 것보다 나트륨이 적은 상품 찾아 줘')[0] == 'adaptive'    # what is usual is in the records
     assert choose_mode('식비가 늘어난 원인을 조사하고 해결책을 찾아 줘') == ('adaptive', None)
     assert choose_mode('기사와 내 구매 기록을 종합해서 절감 계획 만들어 줘') == ('adaptive', None)
 
@@ -462,15 +468,18 @@ async def test_a_single_specialist_answers_without_a_coordinator():
     assert any(e['type'] == 'execution_mode' and e['mode'] == 'single' for e in events)
 
 
-async def test_subjects_named_in_the_sentence_start_together_without_a_planning_call():
+async def test_subjects_named_in_the_sentence_start_together_without_a_planning_call(monkeypatch):
     from server.orchestrator.team import at_home, first_wave
+    monkeypatch.setenv('ORCH_TEAM_MULTI', '1')    # how the team works, whoever the request would go to
     plan = '최근 물가 기사랑 내 식비를 같이 보고 절감 계획을 세워 줘'
     assert first_wave(plan) == ['market', 'spending', 'alternatives'] and first_wave('식비가 늘어난 원인을 조사해 줘') == []
     assert first_wave('도와줘') == []
     assert at_home('집에 남은 계란, 두부, 김치를 활용하고 준비해 줘') == ['계란', '두부', '김치']
     result, seen, events = await _team('team-test-09', plan)
     assert 'team-coordinator' not in [w for w, _ in seen] and seen[-1][0] == 'team-writer'
-    assert any(e['type'] == 'execution_mode' and e['mode'] == 'parallel' for e in events)
+    assert any(e['type'] == 'execution_mode' and e['mode'] == 'sequential' for e in events)    # the swaps wait for what the news says
+    swaps = next(c for w, c in seen if w == 'shopping-scout')
+    assert [g['by'] for g in swaps['findings']] == ['시장 조사']
 
 
 def test_a_brand_that_ends_like_a_connective_is_not_cut_in_two():
@@ -481,3 +490,195 @@ def test_a_brand_that_ends_like_a_connective_is_not_cut_in_two():
     two = parse('비비고 만두 빼고 김치 담아줘')
     assert [(a, [t['word'] for t in targets]) for a, targets in two] == [('remove', ['비비고 만두']), ('add', ['김치'])]
     assert len(parse('김치 빼고, 라면 비교해 줘')) == 2
+
+
+def test_natural_phrasings_reach_the_specialists():
+    from server.orchestrator.team import is_team, choose_mode, first_wave
+    money = '요즘 장볼 때마다 돈이 더 나가는 것 같아. 가격이 올라서 그런 건지 확인해 줘'
+    assert is_team(money) and choose_mode(money)[0] == 'adaptive' and first_wave(money) == []
+    timing = '요즘 김이랑 김치 가격 관련 기사들이 나오던데, 우리 집 구매 기록과 실제 상품 가격을 비교해서 지금 미리 사둘지 판단해 줘'
+    assert is_team(timing) and first_wave(timing) == ['market', 'preference']
+
+
+def test_less_salt_is_not_read_as_saving_money():
+    from server.orchestrator.team import first_wave, at_home
+    meal = '집에 두부와 김치가 남아 있어. 이걸 활용해서 저녁 식단을 짜고 나트륨이 높은 음식은 줄이고 싶어'
+    assert 'alternatives' not in first_wave(meal)
+    assert at_home(meal) == ['두부', '김치']
+
+
+def test_everyday_words_reach_the_specialists():
+    from server.orchestrator.team import is_team, first_wave, choose_mode
+    for said in ('김값 올랐다는 뉴스 봤어. 지금 쟁여 둬야 해?', '남은 계란이랑 두부로 덜 짜게 저녁 차리고 싶어',
+                 '남편은 매콤한 거 좋아하는데 애는 매운 걸 못 먹어', '이번 달 카드값 보니까 먹는 데 너무 썼더라. 돈이 많이 나갔어'):
+        assert is_team(said), said
+    assert first_wave('지난달보다 장보기에 돈을 더 쓴 이유가 궁금해') == [] and choose_mode('지난달보다 장보기에 돈을 더 쓴 이유가 궁금해')[0] == 'adaptive'
+    for plain in ('애들 간식 담아 줘', '라면 5개 담아 줘', '매운 라면 담아 줘'):
+        assert not is_team(plain), plain
+
+
+def test_another_pack_size_of_a_basket_product_is_not_called_missing():
+    from server.orchestrator.team import unbought
+    cart = [{'product': {'name': '더건강한 닭가슴살 통살 100g', 'brand': '더건강한'}}]
+    others = [{'name': '더건강한 닭가슴살 통살 200g', 'brand': '더건강한'}, {'name': '비비고 연어 스테이크 60g', 'brand': '비비고'}]
+    assert unbought(others, cart, '닭가슴살 통살과 연어 스테이크를 드세요') == ['비비고 연어 스테이크 60g']
+
+
+async def test_a_why_about_spending_is_planned_from_the_measured_split_without_a_coordinator(monkeypatch):
+    monkeypatch.setenv('ORCH_TEAM_MULTI', '1')    # how the team works, whoever the request would go to
+    result, seen, events = await _team('team-test-20', '식비가 왜 늘었는지 분석하고 해결책도 알려 줘')
+    who = [w for w, _ in seen]
+    # sujin's prices did not move, so no market research; new and dropped products call for the preference analyst
+    assert 'team-coordinator' not in who and 'market-researcher' not in who
+    assert who.index('shopping-scout') > who.index('preference-analyst') and 'spending-analyst' in who
+    assert any(e['type'] == 'execution_mode' and e['mode'] == 'adaptive' for e in events)
+
+
+def test_the_strategy_follows_what_the_request_needs():
+    from server.orchestrator.team import plan_team
+    still = {'fromPriceWon': 0, 'fromQuantityWon': 0, 'fromProductsNotBoughtInThePeriodBeforeWon': 0}
+    up = {'fromPriceWon': 9000, 'fromQuantityWon': -10, 'fromProductsNotBoughtInThePeriodBeforeWon': 0}
+    assert plan_team('식비가 왜 늘었는지 알려 줘', None, up)[:2] == ('adaptive', ['spending', 'market'])
+    assert plan_team('식비가 왜 늘었는지 알려 줘', None, still)[:2] == ('adaptive', ['spending'])
+    assert plan_team('이번 달 식비를 5만 원 줄이고 싶은데 평소 먹는 상품은 유지해 줘', 50000, still)[:2] == ('workflow', ['alternatives'])
+    assert plan_team('라면 값 기사가 나오던데 평소 주기 보면 지금 사 둘까?', None, still)[:2] == ('single', ['market'])
+    assert plan_team('가족별 선호를 보고 나트륨 낮은 상품 비교해 줘', None, still)[0] == 'sequential'
+    assert plan_team('요즘 우리 집 어때?', None, still)[:2] == ('adaptive', [])
+    assert plan_team('요즘 우리 집 어때?', None, still, ['preference'])[:2] == ('single', ['preference'])
+
+
+def test_a_sentence_that_contradicts_the_product_is_taken_out():
+    from server.orchestrator.checks import check_text, unanswered
+    from server.orchestrator.team import core_name
+    products = [{'name': '후추 통살 닭가슴살 100g', 'brand': None}]
+    for bad in ('후추 통살 닭가슴살은 양념 없는 상품이에요.', '후추 통살 닭가슴살을 아이가 좋아하시니 담으세요.'):
+        text, problems = check_text(f'단백질을 챙기세요. {bad}', '저녁 준비해 줘', products, [], core_name)
+        assert text == '단백질을 챙기세요.' and len(problems) == 1
+    assert check_text('두부는 나트륨 120mg이에요.', '', products, [], core_name)[1]
+    assert check_text('참고값으로 김치는 100g당 나트륨 1.7g이에요.', '', products, [], core_name)[1]
+    assert not check_text('두부는 100g당 참고값 나트륨 120mg이에요.', '', products, [], core_name)[1]
+    assert not check_text('남편이 좋아하는 김치를 담으세요.', '남편은 김치를 좋아해', products, [], core_name)[1]
+    assert [r['key'] for r in unanswered('식비가 왜 늘었는지 알려 주고 저녁 식단도 짜 줘', '저녁은 두부찌개로 하세요.')] == ['cause']
+
+
+@pytest.mark.parametrize('research,command,team_runs', [(['spending'], None, True), (['spending'], {'action': 'total', 'targets': []}, False), (None, None, False)])
+async def test_a_sentence_the_rules_cannot_place_goes_where_the_router_says(research, command, team_runs):
+    from server.orchestrator.orchestrator import run_request
+    seen = []
+
+    async def runtime(**k):
+        seen.append(k['worker_id'])
+        if k['worker_id'] == 'router':
+            return {'intent': 'other', 'feedback': [], 'targetProductIds': [], 'constraints': {}, 'command': command, 'research': research, 'reply': '네.'}
+        return {'findings': [], 'cannot': []}
+    await run_request('team-test-30', 'sujin', '우리 집 먹는 데 드는 게 예전 같지가 않네', runtime=runtime)
+    assert ('spending-analyst' in seen) == team_runs
+
+
+async def test_a_general_word_the_router_hears_as_a_product_still_gets_the_list():
+    from server.orchestrator.orchestrator import run_request
+    seen = []
+
+    async def runtime(**k):
+        seen.append(k['worker_id'])
+        if k['worker_id'] == 'router':
+            return {'intent': 'prepare_list', 'feedback': [], 'targetProductIds': [], 'constraints': {}, 'wanted': '먹을 것들', 'command': None}
+        raise RuntimeError('stop')
+    result = await run_request('team-test-31', 'mikyung', '이번 주 먹을 것들 목록 뽑아 줘', runtime=runtime)
+    assert '상품이 없어요' not in result['answer'] and len(seen) > 1
+
+
+def test_usual_food_and_grocery_money_in_everyday_words():
+    from server.orchestrator.team import is_team, plan_team
+    still = {'fromPriceWon': 0, 'fromQuantityWon': 0, 'fromProductsNotBoughtInThePeriodBeforeWon': 0}
+    said = '늘 사 먹는 만두 중에서 덜 짠 걸로 갈아탈 만한 게 있을까?'
+    assert is_team(said) and plan_team(said, None, still)[:2] == ('sequential', ['preference', 'nutrition'])
+    why = '식료품비가 확 뛰었던데 왜 그런지 알려 줘'
+    assert is_team(why) and plan_team(why, None, still)[:2] == ('adaptive', ['spending'])
+    assert not is_team('늘 사 먹는 라면 담아 줘')
+    assert plan_team('좀 싱거운 걸로 바꿀 수 있나 당류도 봐 줘', None, still, ['preference', 'nutrition'])[:2] == ('sequential', ['nutrition', 'preference'])
+
+
+def test_conditions_that_pull_apart_get_ways_to_keep_both():
+    from server.orchestrator.checks import conflict_options
+    assert len(conflict_options('나트륨은 줄여야 하는데 애는 소시지랑 라면만 찾아')) == 3
+    assert '덜어' in conflict_options('아이는 매운 걸 못 먹고 남편은 매운 걸 좋아해')[0]
+    assert not conflict_options('나트륨 적은 라면 찾아 줘') and not conflict_options('애들 간식 담아 줘')
+
+
+def test_no_fit_from_the_openai_adapter_is_read_as_no_pick():
+    from server.workers import ShopOutput
+    assert ShopOutput.model_validate({'picks': [{'need': '교자', 'quantity': 1, 'reason': '대안 없음'}]}).picks[0].productId is None
+
+
+def test_a_team_only_where_it_did_better_than_one_worker(monkeypatch):
+    from server.orchestrator.team import savings_goal, strategy
+    change = {'fromPriceWon': 0, 'fromQuantityWon': -1, 'fromProductsNotBoughtInThePeriodBeforeWon': 1}
+    how = lambda said: strategy(said, savings_goal(said, 300000), change)[0]
+    family = '아이 좋아하는 건 빼지 말고 가족 입맛에 맞게 식비 3만 원 줄일 방법을 구매 습관이랑 같이 봐 줘'
+    for provider in ('openai', 'claude'):
+        monkeypatch.setenv('AI_PROVIDER', provider)
+        assert how('식비가 왜 늘었는지 보고, 가격 때문이면 더 싼 걸로 바꾸고 많이 사서면 뭘 줄일지 알려 줘') == 'adaptive'    # cause and fix
+        assert how(family) == ('sequential' if provider == 'claude' else 'solo')    # saving with the family's tastes
+        for said in ('최근 식료품 물가 기사를 보고 우리 집에서 자주 사는 상품 중 영향을 받는 게 있는지 알려 줘. 지금 바꾸면 좋은 상품과 나중에 사도 되는 상품을 구분해 줘.',
+                     '집에 계란, 두부, 김치가 남아 있어. 저녁 식단을 짜고 나트륨이 높은 음식은 줄이고 부족한 상품만 담아 줘.'):
+            assert how(said) == 'solo'
+        assert how('라면 값 기사가 나오던데 평소 주기 보면 지금 사 둘까?') == 'single'
+
+
+# Requests that went to the wrong place in the unseen-question run of 2026-12-14.
+def test_the_kind_of_request_decides_who_answers_for_each_provider(monkeypatch):
+    from server.orchestrator.team import savings_goal, strategy
+    down = {'fromPriceWon': 0, 'fromQuantityWon': -14870, 'fromProductsNotBoughtInThePeriodBeforeWon': 0}
+    up = {'fromPriceWon': 0, 'fromQuantityWon': -26180, 'fromProductsNotBoughtInThePeriodBeforeWon': 40110}
+    how = lambda said, kind, change=up: strategy(said, savingsGoal(said), change, None, kind)
+    savingsGoal = lambda said: savings_goal(said, 300000)
+    hd1 = '지난 두 달 생활비 중 장보기가 왜 늘었는지 알려 주고 다음 달에 다시 안 늘게 하는 법도 알려 줘.'
+    hd2 = '식비가 줄었는지 늘었는지부터 확인하고, 줄었으면 어디서 줄었는지, 늘었으면 뭘 손볼지 알려 줘.'
+    hc1 = '김치랑 김 뉴스 때문에 식비가 걱정돼. 우리 구매 기록 기준으로 이번 달에 어디서 아낄지 정해 줘.'
+    ha1 = '두부랑 어묵은 우리 애들이 잘 먹어서 그대로 두고 싶어. 그 밖에서 한 달에 만 원이라도 아낄 수 있게 바꿔 줘.'
+    for provider in ('openai', 'claude'):
+        monkeypatch.setenv('AI_PROVIDER', provider)
+        mode, wave, *_ = how(hd1, 'why_and_fix')
+        assert mode == 'adaptive' and wave == ['spending', 'preference']    # no price effect: nobody researches the market
+        assert how(hd2, 'why_and_fix', down)[:2] == ('adaptive', ['spending'])    # nothing grew: only the spending figures
+        assert how(hc1, 'other')[0] == 'solo'    # "뉴스 때문에" is not a why-question
+        assert (how(ha1, 'save_with_family')[0] == 'solo') == (provider == 'openai')
+
+
+def test_another_filling_is_not_offered_as_a_substitute():
+    from server import store
+    for product in store.patterns('sujin') + store.patterns('mikyung'):
+        for candidate in store.substitutes('t-filling', 'sujin', product['productId']):
+            assert not ('잡채' in product['name'] and '잡채' not in candidate['name'])
+            assert not ('김밥김' in product['name'] and '김밥김' not in candidate['name'])
+            assert not ('부침용' in product['name'] and '찌개' in candidate['name'])
+
+
+async def test_the_list_changes_only_when_the_customer_asked_for_it():
+    from server.orchestrator.orchestrator import run_request
+
+    async def runtime(**k):
+        if k['worker_id'] == 'router':
+            return {'intent': 'prepare_list', 'feedback': [], 'targetProductIds': [], 'shape': 'bulk_compare'}
+        return {'items': [], 'candidates': [], 'answer': '', 'uncertainties': []}
+
+    async def ask(message):
+        return await run_request(sessionId=f's-cart-{len(message)}', userId='sujin', message=message, runtime=runtime, onEvent=lambda e: None)
+    looked = await ask('평소 사던 것 전부 가격 비교해 줘')
+    assert looked['items'] and looked['keepList'] and not looked['replaceList'] and '담았어요' not in looked['answer']
+    asked = await ask('평소 사던 것 전부 가격 비교해서 장보기 목록 다시 짜 줘')
+    assert asked['items'] and not asked.get('keepList')
+
+
+def test_asking_words_korean_amounts_and_the_routers_reading_are_settled_by_code():
+    from server.orchestrator.orchestrator import read_shape
+    from server.request import asks_cart_change, normalize_amounts
+    for said in ('이번 주 장보기 준비해 줘', '우유도 담아 줘', '3만 원 이하로 장보기', '다음 장보기를 짜 줘', '응 해 줘'):
+        assert asks_cart_change(said), said
+    for said in ('식비가 왜 늘었는지 알려 줘', '단백질이 챙겨지는지 봐 줘', '자주 담는 상품 비교해 줘', '두부랑 어묵은 두고 아낄 수 있게 바꿔 줘'):
+        assert not asks_cart_change(said), said
+    assert normalize_amounts('만 원이라도, 만오천 원만, 삼만 원, 1만5천원, 두부만 원해') == '1만 원이라도, 1.5만 원만, 3만 원, 1.5만 원, 두부만 원해'
+    assert read_shape('why_and_fix', '김치랑 김 뉴스 때문에 식비가 걱정돼. 어디서 아낄지 정해 줘.') == 'other'
+    assert read_shape('why_and_fix', '뉴스 때문인지 왜 늘었는지 알려 줘') == 'why_and_fix'
+    assert read_shape('bulk_compare', '우리가 자주 먹는 것 중 지금 사 둘 게 있긴 해?') == 'other'

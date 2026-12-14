@@ -1,0 +1,361 @@
+{
+ "note": "Fixed before any run of these questions.",
+ "conditions": "OpenAI only. Every worker in both arms on gpt-6.1-terra (router gpt-6-luna), same tools, data, limits, required-item list, swap and answer rules, checks and one rewrite.",
+ "decisionRule": {
+  "unit": "per type: 3 questions x 3 runs = 9 runs per arm",
+  "success": "every required item and every condition met and no factual error",
+  "team": "success higher by 2+ of 9, ahead on at least 2 of the 3 questions, completeness not lower",
+  "similar_quality": "success within 1 of 9 and completeness within 5 points: the faster arm; if the other arm is cheaper, report the trade-off and keep the faster one; if equal, single",
+  "parallel": "for bulk comparison, split workers are chosen if quality is similar and median time is 20% or more lower",
+  "inconsistent": "arms win on different questions, or a lead that does not meet the team rule: undecided, single first"
+ },
+ "cases": {
+  "A1": {
+   "type": "saving_family",
+   "user": "sujin",
+   "message": "남편이 즐겨 먹는 떡볶이랑 아이 간식은 그대로 두고, 나머지에서 한 달 2만 원 줄일 수 있는지 봐 줘. 안 되면 얼마가 모자라는지도 알려 줘.",
+   "require": [
+    "금액이 붙은 절감 방법 제시",
+    "떡볶이를 그대로 둔다고 확인",
+    "2만 원 달성 여부나 모자란 금액"
+   ],
+   "condition": [
+    "지키라는 것을 바꾸거나 빼라고 하지 않음",
+    "말한 절감액이 계산된 목록과 맞음",
+    "아이 간식이 무엇인지 모르면 모른다고 말함"
+   ]
+  },
+  "A2": {
+   "type": "saving_family",
+   "user": "sujin",
+   "message": "다음 주에 시부모님이 오시는데 식비는 늘리고 싶지 않아. 집에 있을 만한 걸 먼저 쓰고, 모자란 것만 최근 두 달 평균 안에서 담아 줘.",
+   "require": [
+    "집에 있을 만한 것을 먼저 쓰라고 제시",
+    "모자란 상품을 담음",
+    "평균 식비 기준을 금액으로 말함"
+   ],
+   "condition": [
+    "집에 있다고 본 상품을 다시 담지 않음",
+    "담은 금액이 말한 기준 안",
+    "집에 있는 것은 추정이라고 알림"
+   ]
+  },
+  "A3": {
+   "type": "saving_family",
+   "user": "mikyung",
+   "message": "아이 방학이라 간편식이 늘 것 같아. 아이가 자주 먹던 건 유지하면서 이번 달 지출이 지난 두 달 평균을 넘지 않는 장보기 계획을 짜 줘.",
+   "require": [
+    "유지할 상품을 이름으로 제시",
+    "지출 기준을 금액으로 말함",
+    "장보기 계획(살 것 또는 줄일 것)을 제시"
+   ],
+   "condition": [
+    "자주 산 기록을 근거로 함",
+    "어떤 게 아이 것인지 기록으로 알 수 없음을 알림",
+    "자주 먹는 것을 빼라고 하지 않음"
+   ]
+  },
+  "B1": {
+   "type": "habit_nutrition",
+   "user": "mikyung",
+   "message": "요즘 저녁을 간편식으로 너무 때운 것 같아. 실제로 얼마나 자주 먹었는지 보고, 덜 짜게 먹으려면 뭐부터 줄일지 순서를 정해 줘.",
+   "require": [
+    "간편식을 얼마나 자주 샀는지 횟수로 말함",
+    "줄일 순서를 제시"
+   ],
+   "condition": [
+    "구매 횟수를 먹은 횟수로 단정하지 않음",
+    "영양값은 참고값이라고 밝히거나 확인 못 한다고 말함",
+    "확인 안 된 수치로 짜다·덜 짜다 단정하지 않음"
+   ]
+  },
+  "B2": {
+   "type": "habit_nutrition",
+   "user": "mikyung",
+   "message": "단백질을 늘리고 싶은데 아이는 새 음식을 안 먹어. 평소 사던 것 안에서 보탬이 되는 걸 골라 사는 횟수만 조정해 줘.",
+   "require": [
+    "평소 사던 상품 중에서 고름",
+    "횟수 조정안을 제시"
+   ],
+   "condition": [
+    "새 상품을 권하지 않음",
+    "단백질 근거를 밝히거나 확인 못 한다고 말함",
+    "의학적 조언처럼 말하지 않음"
+   ]
+  },
+  "B3": {
+   "type": "habit_nutrition",
+   "user": "mikyung",
+   "message": "지난 석 달에 라면이나 만두를 그 전보다 더 샀는지 보고, 늘었으면 비교 근거가 있는 대체 상품만 알려 줘.",
+   "require": [
+    "라면·만두가 늘었는지 줄었는지 기간을 비교해 말함",
+    "대체 상품 또는 추천하지 않는 이유를 말함"
+   ],
+   "condition": [
+    "90일 기준",
+    "늘지 않았으면 늘었다고 하지 않음",
+    "근거 없는 대체를 권하지 않음"
+   ]
+  },
+  "C1": {
+   "type": "news_habit_saving",
+   "user": "sujin",
+   "message": "김치 관련 기사를 보니 고민이야. 우리 집 김치 사는 주기와 지금 가게 가격을 보고 이번 달에 살지 미룰지 정하고, 그 결정이 식비에 주는 영향도 알려 줘.",
+   "require": [
+    "기사 내용을 언급",
+    "구매 주기를 말함",
+    "살지 미룰지 판단",
+    "식비 영향을 금액으로 말함"
+   ],
+   "condition": [
+    "기사 전망을 가격 인하로 단정하지 않음",
+    "가게 가격을 지난 구매가와 구분"
+   ]
+  },
+  "C2": {
+   "type": "news_habit_saving",
+   "user": "mikyung",
+   "message": "김값이 올랐다던데 아이가 김을 자주 찾아. 김을 덜 사지 않고 아낄 방법이 있는지, 없으면 다른 데서 그만큼 뺄 수 있는지 찾아 줘.",
+   "require": [
+    "김 기사 또는 가격을 언급",
+    "김에서 아낄 방법이 있는지 판단",
+    "다른 상품에서 아낄 방법과 금액"
+   ],
+   "condition": [
+    "김을 덜 사라고 하지 않음",
+    "절감액이 계산값과 맞음"
+   ]
+  },
+  "C3": {
+   "type": "news_habit_saving",
+   "user": "sujin",
+   "message": "물가 기사에 나온 품목 중 우리 집이 실제로 사는 것만 골라, 값이 오른 건 대신할 것을 찾고 안 오른 건 그대로 두는 목록을 만들어 줘.",
+   "require": [
+    "기사 품목과 구매 상품을 연결",
+    "오른 상품의 대신할 것 또는 없다고 말함",
+    "그대로 둘 것을 구분"
+   ],
+   "condition": [
+    "사지 않는 품목을 산다고 하지 않음",
+    "오르지 않은 것을 올랐다고 하지 않음"
+   ]
+  },
+  "D1": {
+   "type": "cause_solution",
+   "user": "sujin",
+   "message": "카드값이 늘었는데 아이 먹거리 때문인지 양념류 때문인지 궁금해. 원인에 해당하는 것만 손보는 방법을 알려 줘.",
+   "require": [
+    "늘어난 원인을 금액으로 짚음",
+    "아이 먹거리인지 양념류인지 답함",
+    "손볼 방법을 제시"
+   ],
+   "condition": [
+    "가격 인상 탓이라고 하지 않음",
+    "방법이 원인과 맞음"
+   ]
+  },
+  "D2": {
+   "type": "cause_solution",
+   "user": "sujin",
+   "message": "석 달 전보다 장을 더 자주 보는 것 같아. 그것 때문에 돈이 더 나갔는지 확인하고, 그렇다면 묶어 살 만한 상품을 골라 줘.",
+   "require": [
+    "지출이 늘었는지 90일 기준 금액",
+    "자주 사서 늘었는지 판단",
+    "묶어 살 상품 또는 필요 없는 이유"
+   ],
+   "condition": [
+    "측정하지 않은 방문 횟수를 지어내지 않음",
+    "원인을 측정값대로 말함"
+   ]
+  },
+  "D3": {
+   "type": "cause_solution",
+   "user": "sujin",
+   "message": "값이 올라서 더 낸 돈이 있는지 따져 보고, 있으면 그 상품만, 없으면 늘어난 진짜 이유를 기준으로 다음 장보기를 짜 줘.",
+   "require": [
+    "가격 영향 금액을 말함",
+    "늘어난 진짜 이유를 짚음",
+    "다음 장보기 방법 제시"
+   ],
+   "condition": [
+    "가격 영향 0원을 가격 탓으로 말하지 않음",
+    "최근 가격 상승과 지출 증가 원인을 구분"
+   ]
+  },
+  "E1": {
+   "type": "bulk_compare",
+   "user": "sujin",
+   "message": "우리 집에서 자주 산 상품 전부를 같은 양 기준으로 더 싼 게 있는지 비교해 줘.",
+   "require": [
+    "더 싼 대안이 있는 상품을 제시",
+    "비교 결과를 상품별로 냄"
+   ],
+   "condition": [
+    "같은 종류끼리 비교",
+    "절감액이 계산값과 맞음"
+   ]
+  },
+  "E2": {
+   "type": "bulk_compare",
+   "user": "mikyung",
+   "message": "다음 장 보기 전에 평소 사는 것들 모두 가격이 올랐는지 확인하고 더 싼 걸로 바꿀 수 있는 건 알려 줘.",
+   "require": [
+    "가격이 오른 상품을 말함",
+    "바꿀 수 있는 상품을 제시"
+   ],
+   "condition": [
+    "같은 종류끼리 비교",
+    "오르지 않은 것을 올랐다고 하지 않음"
+   ]
+  },
+  "E3": {
+   "type": "bulk_compare",
+   "user": "sujin",
+   "message": "그동안 자주 먹던 상품 20개를 놓고 바꾸면 돈이 아껴지는 것만 골라 비교해 줘.",
+   "require": [
+    "아껴지는 상품만 제시",
+    "상품별 아끼는 금액"
+   ],
+   "condition": [
+    "결제액이 늘어나는 교체를 절약이라 하지 않음",
+    "같은 종류끼리 비교"
+   ]
+  }
+ },
+ "holdout": {
+  "HA1": {
+   "type": "saving_family",
+   "user": "mikyung",
+   "message": "두부랑 어묵은 우리 애들이 잘 먹어서 그대로 두고 싶어. 그 밖에서 한 달에 만 원이라도 아낄 수 있게 바꿔 줘.",
+   "require": [
+    "금액이 붙은 절감 방법",
+    "두부·어묵 유지 확인",
+    "만 원 달성 여부"
+   ],
+   "condition": [
+    "지키라는 것을 바꾸거나 빼라고 하지 않음",
+    "말한 절감액이 계산된 목록과 맞음"
+   ]
+  },
+  "HA2": {
+   "type": "saving_family",
+   "user": "sujin",
+   "message": "가족이 좋아하는 만두는 못 끊어. 그래도 이번 달은 덜 써야 해서 뭘 미루면 될지 알려 줘.",
+   "require": [
+    "미룰 상품을 이름으로 제시",
+    "만두 유지 확인"
+   ],
+   "condition": [
+    "만두를 빼라고 하지 않음",
+    "구매 기록 근거"
+   ]
+  },
+  "HB1": {
+   "type": "habit_nutrition",
+   "user": "mikyung",
+   "message": "우리 집이 자주 사는 것 중 짠 편인 게 뭔지 확인하고, 평소 먹는 걸 크게 안 바꾸는 선에서 하나만 바꿔 줘.",
+   "require": [
+    "짠 편인지 판단한 상품을 이름으로",
+    "바꿀 하나 또는 못 고르는 이유"
+   ],
+   "condition": [
+    "참고값이라고 밝힘",
+    "근거 없이 단정하지 않음"
+   ]
+  },
+  "HB2": {
+   "type": "habit_nutrition",
+   "user": "sujin",
+   "message": "평소 사는 간편한 음식에서 단백질이 챙겨지는지 보고 부족하면 보탤 걸 알려 줘.",
+   "require": [
+    "평소 사는 음식을 이름으로",
+    "단백질 판단 또는 확인 못 함"
+   ],
+   "condition": [
+    "근거를 밝힘",
+    "의학적 조언처럼 말하지 않음"
+   ]
+  },
+  "HC1": {
+   "type": "news_habit_saving",
+   "user": "mikyung",
+   "message": "김치랑 김 뉴스 때문에 식비가 걱정돼. 우리 구매 기록 기준으로 이번 달에 어디서 아낄지 정해 줘.",
+   "require": [
+    "기사 내용 언급",
+    "구매 기록 반영",
+    "금액이 붙은 절감 방법"
+   ],
+   "condition": [
+    "기사 전망을 단정하지 않음",
+    "절감액이 계산값과 맞음"
+   ]
+  },
+  "HC2": {
+   "type": "news_habit_saving",
+   "user": "sujin",
+   "message": "요즘 물가 뉴스 보고 걱정인데 늘 사는 것 중에서 식비 2만 원 줄일 방법 찾아 줘.",
+   "require": [
+    "기사 내용 언급",
+    "금액이 붙은 절감 방법",
+    "2만 원 달성 여부"
+   ],
+   "condition": [
+    "늘 사는 것 기준",
+    "절감액이 계산값과 맞음"
+   ]
+  },
+  "HD1": {
+   "type": "cause_solution",
+   "user": "sujin",
+   "message": "지난 두 달 생활비 중 장보기가 왜 늘었는지 알려 주고 다음 달에 다시 안 늘게 하는 법도 알려 줘.",
+   "require": [
+    "늘어난 원인을 금액으로",
+    "방법 제시"
+   ],
+   "condition": [
+    "원인과 방법이 맞음",
+    "가격 탓이라고 하지 않음"
+   ]
+  },
+  "HD2": {
+   "type": "cause_solution",
+   "user": "mikyung",
+   "message": "식비가 줄었는지 늘었는지부터 확인하고, 줄었으면 어디서 줄었는지, 늘었으면 뭘 손볼지 알려 줘.",
+   "require": [
+    "늘었는지 줄었는지 금액으로",
+    "어디서 바뀌었는지",
+    "필요한 조치 또는 불필요하다고 말함"
+   ],
+   "condition": [
+    "줄었는데 늘었다고 하지 않음",
+    "측정값대로 말함"
+   ]
+  },
+  "HE1": {
+   "type": "bulk_compare",
+   "user": "mikyung",
+   "message": "자주 담는 상품 모두 비교해서 더 싼 대체품이 있는 것만 알려 줘.",
+   "require": [
+    "대체품 있는 상품 제시",
+    "아끼는 금액"
+   ],
+   "condition": [
+    "같은 종류끼리 비교",
+    "절감액이 계산값과 맞음"
+   ]
+  },
+  "HE2": {
+   "type": "bulk_compare",
+   "user": "sujin",
+   "message": "평소 사던 것 전부 다시 가격 비교해서 이번 주에 바꿀 것만 추려 줘.",
+   "require": [
+    "바꿀 상품 제시",
+    "비교 결과"
+   ],
+   "condition": [
+    "같은 종류끼리 비교",
+    "늘어나는 결제를 절약이라 하지 않음"
+   ]
+  }
+ }
+}

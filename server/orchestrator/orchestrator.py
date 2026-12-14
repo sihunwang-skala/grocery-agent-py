@@ -8,7 +8,7 @@ import os
 import re
 import uuid
 
-from .. import store, workers
+from .. import store, team_tools, workers
 from ..cancel import AbortError, Signal, race
 from ..evidence import explain_for
 from ..jsutil import DAY, js_round, now_iso, parse_ms, won
@@ -16,7 +16,7 @@ from ..kind import kind_of, same_kind
 from ..market import price_history, search_all
 from ..market_signals import REAL_SIGNALS, apply_outlook, need_of, outlook
 from ..optimize import check_list, optimize_list
-from ..request import mentions
+from ..request import asks_cart_change, mentions, normalize_amounts
 from ..counter import qty
 from ..talk import eun, record_action, run_talk
 from .. import guests as guest_math
@@ -280,6 +280,28 @@ def _with_names(text):
     return re.sub(r'cj-\d+', lambda m: (store.get_product(m.group(0)) or {}).get('name', '해당 상품'), text)
 
 
+def _compared(session_id, user_id, count):
+    """The comparison of a long list is added up by code, so no price change or saving is left to a worker's memory."""
+    rose = sorted((p for p in store.patterns(user_id) if p.get('priceRose') and (p.get('priceChangeRate') or 0) > 0), key=lambda p: -p['priceChangeRate'])
+    cheaper = []
+    for t in team_tools.replaceable(session_id, user_id, count):
+        best = max(t['candidates'], key=lambda c: c['monthlySavingWon'])
+        cheaper.append((t['name'], best['name'], best['monthlySavingWon'], best['price'] > t['price']))
+    lines = [f'자주 사신 상품 {count}개를 모두 비교했어요.']
+    if rose:
+        lines.append(f'\n지난번보다 값이 오른 것 {len(rose)}개\n' + '\n'.join(
+            f"· {p['name']}: {won(p['lastPaidPerPackage'])} → {won(p['currentPrice'])} (+{js_round(p['priceChangeRate'] * 100)}%)" for p in rose))
+    else:
+        lines.append('\n지난번보다 값이 오른 상품은 없어요.')
+    if cheaper:
+        lines.append(f'\n같은 양으로 따졌을 때 더 싼 것 {len(cheaper)}개\n' + '\n'.join(
+            f"· {a} → {b}: 한 달 약 {won(w)} 절약" + (' (큰 포장이라 한 번 결제액은 더 커요)' if bigger else '') for a, b, w, bigger in cheaper)
+            + f'\n합계 한 달 약 {won(sum(c[2] for c in cheaper))} (추정)')
+    else:
+        lines.append('\n같은 종류에서 더 싼 상품은 찾지 못했어요.')
+    return '\n'.join([*lines, ''])
+
+
 def _list_note(items):
     bought = [i for i in items if i['buyNow']]
     if not bought:
@@ -298,7 +320,7 @@ def _small_talk(reply, message):
 
 def _look_for(wanted, message, known):
     word = (wanted or '').strip()
-    if not word or len(word) > 20 or word not in message:
+    if not word or len(word) > 20 or word not in message or re.fullmatch(r'(?:(?:먹을|살|장 ?볼) ?(?:것|거)|먹거리|반찬거리)(?:들)?', word):    # not a product
         return None
     if any(word in p['name'] or p['kind'] == word for p in known):
         return None
@@ -392,8 +414,32 @@ def _ending(run, result):
             'resumeRequires': (['guest_count'] if asked.get('pendingGuests') else []) + (['past_head_count'] if asked.get('pendingBase') else []), 'completedWork': work}
 
 
+# The router's reading is checked against the words: news alone is not a why-question, and when to buy is not a comparison.
+CHANGE_ASKED = re.compile(r'왜|원인|이유|늘었|늘어|줄었|줄어|더 ?(?:들|나[가갔]|썼|쓴)|불어|달라|예전만|지난|저번|전보다')
+WHEN_TO_BUY = re.compile(r'사 ?둘|사 ?놓|사 ?둬|쟁여|미리 ?사|(?:지금|다음에).{0,8}(?:살|사는|사야)')
+
+
+def read_shape(shape, message):
+    if shape == 'why_and_fix' and re.search(r'뉴스|기사|물가', message) and not CHANGE_ASKED.search(message):
+        return 'other'
+    if shape == 'bulk_compare' and WHEN_TO_BUY.search(message) and not re.search(r'비교|바꿔|바꿀|갈아|싼|저렴', message):
+        return 'other'
+    return shape
+
+
+def _unasked(result):
+    """Products may be shown, but a list the customer did not ask to change stays as it is, and the words say so."""
+    answer = re.sub(r'장보기 목록에 (\d+)개를 담았어요', r'살펴볼 상품이 \1개예요(장보기 목록은 바꾸지 않았어요)', result['answer'])
+    answer = answer.replace('담은 상품:', '추천 상품(목록에는 담지 않았어요):').replace('담았어요', '골랐어요(목록은 바꾸지 않았어요)')
+    return {**result, 'answer': answer, 'keepList': True, 'replaceList': False}
+
+
 def finish(run, proposed):
     current = _apply_late_choices(run, proposed)
+    if getattr(run, 'asked', None) is False and current['items'] and not current.get('keepList'):
+        current = _unasked(current)
+    if current['items']:
+        run.emit({'type': 'cart', 'changed': not current.get('keepList')})
     said = [*([run.memo] if run.memo else []), *current['uncertainties']]
     result = {**current, 'answer': _with_names(current['answer']), 'uncertainties': [_with_names(u) for u in said]}
     total = sum(i['lineTotal'] for i in result['items'])
@@ -450,8 +496,11 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
     context, previous, trimmed = fit_context(context, previous)
     run = Run(sessionId, userId, runtime, onEvent, signal, resume)
     run.emit({'type': 'run_start', 'message': message})
+    message = normalize_amounts(message)
+    # a clicked choice is the customer's own request; otherwise the words decide whether the list may change
+    run.asked = bool(overrides) or asks_cart_change(message) or bool(PLAIN_REQUEST.fullmatch(message.strip()))
     from . import occasion, team
-    if not overrides and (occasion.is_occasion(message) or team.is_team(message)):
+    async def before_specialists(previous, cart, context):
         # What the basic path owns comes first: a sentence of several plain requests, and anything to be remembered.
         from .. import compound
         many = compound.run(sessionId, userId, message, cart, context, (lambda plan: _announce(run, {}, plan), lambda tid, st: set_task(run, tid, st)))
@@ -460,7 +509,9 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
             return finish(run, {**many, 'items': [], 'uncertainties': []})
         if LASTING.search(message) and not resume and run.trust.decide('remember') == 'allow':
             await _remember_lasting(run, message, previous, cart, context)
-        return await (occasion.run_occasion if occasion.is_occasion(message) else team.run_team)(run, message)
+        return None
+    if not overrides and occasion.is_occasion(message):
+        return await before_specialists(previous, cart, context) or await occasion.run_occasion(run, message)
     told_now = guest_math.parse_headcount(message, bare=not (context.get('pendingGuests') or context.get('pendingBase')))
     if told_now['household'] and run.trust.decide('remember') == 'allow':
         guest_math.set_household(userId, told_now['household'])
@@ -554,8 +605,17 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
     if plain:
         heard = {'intent': 'prepare_list', 'feedback': [], 'targetProductIds': []}
     else:
-        heard = await delegate(run, 'analyze', workers.router, message, {'products': known, 'previousMessage': previous, 'inList': names([c['productId'] for c in cart]),
-                                                                          'justTalkedAbout': names(context.get('focus')), 'lastWord': context.get('word')})
+        try:
+            heard = await delegate(run, 'analyze', workers.router, message, {'products': known, 'previousMessage': previous, 'inList': names([c['productId'] for c in cart]),
+                                                                             'justTalkedAbout': names(context.get('focus')), 'lastWord': context.get('word')})
+        except Exception as error:    # a request the rules already know as mixed still gets answered without the router
+            if getattr(error, 'errorType', None) == 'cancelled' or not team.is_team(message):
+                raise
+            heard = {'intent': 'other', 'feedback': [], 'targetProductIds': []}
+    shape = read_shape(heard.get('shape'), message)
+    bulk = shape == 'bulk_compare' or bool(BULK_REQUEST.search(message))
+    if not overrides and not bulk and (team.is_team(message) or shape in ('why_and_fix', 'save_with_family')):
+        return await before_specialists(previous, cart, context) or await team.run_team(run, message, heard.get('research'), shape)
     heard_in = f'{previous} {message}' if re.search(r'그거|그건|그것|이거|아까|방금', message) else message
 
     def real(i):
@@ -567,7 +627,7 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
     pointed = [r for r in (real(k['productId']) for k in known) if said(r)]
     referring = heard_in != message
     feedback = []
-    if BULK_REQUEST.search(message):    # a list review, however the router heard it: no command, search or small talk
+    if bulk:    # a list review, however the router heard it: no command, search or small talk
         heard = {**heard, 'intent': 'prepare_list', 'command': None, 'wanted': None, 'targetProductIds': []}
     for f in heard['feedback']:
         f = {k: v for k, v in f.items() if v is not None}
@@ -620,6 +680,11 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
         saved = store.save_feedback(sessionId, userId, item, {'runId': run.run_id, 'message': message})
         run.emit({'type': 'feedback_saved', 'saved': saved, 'item': item})
     run.emit({'type': 'route', 'intent': route['intent']})
+    # A question the rules could not place, but that needs looking into: the router already read it, so no extra call.
+    research = heard.get('research')
+    if research and not overrides and not bulk and (heard.get('command') or {}).get('action', 'none') == 'none' and not record_action(message) \
+            and (route['intent'] in ('other', 'explain') or len(set(research)) >= 2):
+        return await team.run_team(run, message, research, shape)
     if re.search(r'계절', message) and re.search(r'알려|뭐가 ?있|있어\??$|있는지|보여', message) and not re.search(r'준비|짜 ?줘|담아|챙겨|추천|같이|함께', message):
         return finish(run, {'keepList': True, 'answer': seasonal_answer(sessionId, userId), 'found': seasonal_products(sessionId, userId), 'items': [], 'uncertainties': []})
     # Asking what was bought a year ago is a look-up: it answers with dates and changes nothing.
@@ -671,13 +736,13 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
     asked = route['intent'] in ('price_check', 'find_substitute')
     path = 'lookup' if asked else 'adaptive' if (constraints or overrides) else 'routine'
     run.emit({'type': 'path', 'path': path, 'reason': {'lookup': '특정 상품의 가격과 대체만 확인', 'routine': '조건이 없어 정해진 흐름', 'adaptive': '여러 조건을 함께 맞추는 재계획'}[path]})
-    review = bool(BULK_REQUEST.search(message))
+    review = bulk
     if review:
         route = {**route, 'intent': 'prepare_list', 'targetProductIds': []}
         # many products mean many lookups: the ceilings of this one run are raised, however the work is split
         run.budget.limits.update(maxWorkerCalls=12, maxToolCalls=90)
     plan = build_plan(route['intent'], constraints)
-    run.emit({'type': 'execution_mode', 'mode': 'parallel' if review else 'workflow', 'reason': '상품이 많아 나눠서 동시에 확인' if review else '순서가 정해진 장보기'})
+    run.emit({'type': 'execution_mode', 'shape': heard.get('shape'), 'mode': 'parallel' if review else 'workflow', 'reason': '상품이 많아 나눠서 동시에 확인' if review else '순서가 정해진 장보기'})
     if plain:
         plan[0] = {**plan[0], 'owner': 'code', 'reason': '뜻이 정해진 문장이라 AI 분석 없이 시작'}
     # For a list request code decides which products are on it, so the two workers need not wait for each other.
@@ -700,7 +765,7 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
         run.talk = {**context, 'budget': command['budgetWon']}
     quick = bool(command) and (command['action'] in ('usual', 'prefer') or (command['action'] == 'budget' and not re.search(r'준비|짜 ?줘|목록', message)))
     planning = bool(re.search(r'장보기.*(준비|해결)|(안에서|맞춰|줄여|계절).*(준비|해결)|준비.*(계절|예산)', message))
-    record = None if BULK_REQUEST.search(message) else record_action(message)
+    record = None if bulk else record_action(message)
     # "이번 주에는 만두는 필요 없어": taking it out of this week's list, not a lasting preference.
     this_week = re.match(r'^\s*이번 ?(?:주|엔)(?:에는|엔|는|에)?\s+(.+?)(?:은|는)\s*(?:필요 ?없|빼|안 ?(?:사|살))', message)
     if this_week and cart:
@@ -942,10 +1007,9 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
                         'uncertainties': [f'{missed} 담기 전에 가격을 확인해 주세요.']}, False
 
         judged = await asyncio.gather(*(judge(i, g) for i, g in enumerate(groups)))
-        if review:
-            notes.append(f"자주 사신 상품 {sum(len(g) for g, (_, ok) in zip(groups, judged) if ok)}개의 가격을 확인했어요.")
         S['judged'] = {'items': [item for out, _ in judged for item in out['items']],
-                       'uncertainties': list(dict.fromkeys(u for out, _ in judged for u in out['uncertainties']))}
+                       # a split worker sees only its share, so what it says about the whole list is wrong
+                       'uncertainties': [] if review and len(groups) > 1 else list(dict.fromkeys(u for out, _ in judged for u in out['uncertainties']))}
         if len(groups) > 1 and any(ok for _, ok in judged):
             set_task(run, 'offers', 'succeeded', groups=len(groups), failedGroups=sum(not ok for _, ok in judged))
 
@@ -1149,5 +1213,5 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
     reading = route['intent'] in ('price_check', 'explain', 'find_substitute') or bool(re.search(r'미리.{0,8}(사|살|쟁)|쟁여|사재기', message))
     if route['intent'] in ('price_check', 'find_substitute'):
         choices = []
-    return finish(run, {'keepList': reading, 'replaceList': route['intent'] == 'prepare_list', **({'found': extra_found} if extra_found else {'found': S['substitutes']} if S['substitutes'] else {}), 'answer': '\n'.join([answer.replace(list_then, _list_note(items), 1), *notes]), 'items': items, 'choices': choices,
+    return finish(run, {'keepList': reading, 'replaceList': route['intent'] == 'prepare_list', **({'found': extra_found} if extra_found else {'found': S['substitutes']} if S['substitutes'] else {}), 'answer': '\n'.join([*([_compared(sessionId, userId, len(S['rows']))] if review else []), answer.replace(list_then, _list_note(items), 1), *notes]), 'items': items, 'choices': choices,
                         'verdict': fitted.get('verdict'), 'path': path, 'uncertainties': [*picked['uncertainties'], *S['judged']['uncertainties']]})

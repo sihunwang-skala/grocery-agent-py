@@ -4,7 +4,7 @@ export const WORKERS = [
   ['purchase-intelligence', '구매 패턴 워커'],
   ['product-price-intelligence', '상품 가격 워커'],
   ['occasion-planner', '상황 계획 워커'], ['shopping-scout', '상품 찾기 워커'], ['team-coordinator', '조정 워커'],
-  ['market-researcher', '시장 조사 워커'], ['spending-analyst', '식비 분석 워커'], ['preference-analyst', '취향 분석 워커'], ['team-writer', '정리 워커'], ['family-coordinator', '가족 조율 워커'], ['meal-planner', '식단·재료 워커'], ['nutrition-analyst', '영양 비교 워커'],
+  ['market-researcher', '시장 조사 워커'], ['spending-analyst', '식비 분석 워커'], ['preference-analyst', '취향 분석 워커'], ['team-writer', '정리 워커'], ['family-coordinator', '가족 조율 워커'], ['meal-planner', '식단·재료 워커'], ['nutrition-analyst', '영양 비교 워커'], ['team-solo', '종합 담당 워커'],
 ];
 const label = Object.fromEntries(WORKERS);
 const ROUTE = {
@@ -39,6 +39,15 @@ export function eventProgress(e) {
   return null;
 }
 
+// What each lookup means to a customer. Agent names stay in the admin view.
+const LOOKUPS = {
+  get_monthly_spending: '식비 변화 확인', compare_spending: '식비 변화 확인', read_news: '저장된 기사 확인', get_price_changes: '가격 변화 확인',
+  get_survey_price: '매장 조사 가격 확인', get_habits: '구매 습관 확인', get_saved_preferences: '저장한 선호 확인',
+  get_probably_at_home: '집에 있을 상품 추정', get_nutrition: '영양 참고값 확인', search_products: '가게 상품 찾기',
+};
+const TEAM_MODES = ['solo', 'single', 'parallel', 'sequential', 'adaptive'];
+export const investigated = (events) => events.some((e) => e.type === 'execution_mode' && TEAM_MODES.includes(e.mode));
+
 // What a customer can be told about one run: what was checked and what came of it.
 // Timings are for the company and stay in the admin view.
 export function runSteps(events) {
@@ -57,6 +66,11 @@ export function runSteps(events) {
       seen.set(VALIDATION[e.stage], e.stage === 'decisions' && items.length ? `장보기 목록에 ${added}종` : '');
     }
   }
+  if (investigated(events)) {
+    for (const e of events) if (e.type === 'tool_call' && LOOKUPS[e.tool]) seen.set(LOOKUPS[e.tool], '');
+    if (seen.size) seen.set('답의 숫자와 상품을 조회 결과와 대조', '');
+  }
+  if (events.find((e) => e.type === 'done')?.result?.keepList && items.length) seen.set('장보기 목록은 바꾸지 않음', '');
   return [...seen].map(([label, result]) => ({ label, result }));
 }
 
@@ -108,7 +122,7 @@ export function toNodes(events) {
     else if (e.type === 'permission_denied') nodes.push({ kind: 'error', title: 'Permission denied', text: `${e.tool}, ${e.error}` });
     else if (e.type === 'invalid_handoff') nodes.push({ kind: 'error', title: 'Handoff contract violation', text: e.error });
     else if (e.type === 'constraints') nodes.push({ kind: 'route', title: 'Constraint Extraction & Validation', text: hasArray(e.accepted) && hasArray(e.quotes) && hasArray(e.rejected) ? [e.accepted.join(', ') || '조건 없음', e.quotes.length ? `근거 문장: ${e.quotes.map((q) => `“${q}”`).join(', ')}` : '', e.rejected.length ? `거절: ${e.rejected.map((r) => `${r.field}=${r.value} (${r.why})`).join(', ')}` : ''].filter(Boolean).join(' / ') : restricted });
-    else if (e.type === 'execution_mode') nodes.push({ kind: 'route', title: `실행 방식: ${{ code: 'Code', workflow: 'Workflow', single: 'Single Agent', parallel: 'Parallel Multi-Agent', adaptive: 'Adaptive Multi-Agent' }[e.mode] ?? e.mode}`, text: e.reason ?? restricted });
+    else if (e.type === 'execution_mode') nodes.push({ kind: 'route', title: `실행 방식: ${{ code: 'Code', workflow: 'Workflow', single: 'Single Agent', solo: 'Single Agent', parallel: 'Parallel Multi-Agent', sequential: 'Sequential Multi-Agent', adaptive: 'Adaptive Multi-Agent' }[e.mode] ?? e.mode}`, text: e.reason ?? restricted });
     else if (e.type === 'path') nodes.push({ kind: 'route', title: e.path ? `Execution Path: ${{ lookup: 'Direct Lookup', routine: 'Deterministic Workflow', adaptive: 'Adaptive Replanning' }[e.path] ?? e.path}` : 'Execution Path', text: e.reason ?? restricted });
     else if (e.type === 'checks') nodes.push({ kind: 'check', title: { satisfied: '목록 검증: 모두 충족', trade_off: '목록 검증: 일부 보류', needs_choice: '목록 검증: 선택 필요' }[e.status] ?? '목록 검증', text: hasArray(e.checks) ? e.checks.map((c) => `${c.ok ? '✓' : '✕'} ${c.name}`).join(', ') + (e.held ? `, 보류 ${e.held}개` : '') : restricted });
     else if (e.type === 'market') nodes.push({ kind: e.action === e.before ? 'step' : 'route', title: e.name ? `시장 정보: ${e.name}` : '시장 정보', text: hasArray(e.sources) ? `시장 정보 미반영 ${ACTIONS[e.before]} → 반영 ${ACTIONS[e.action]} (${e.sources.map((s) => `${s.source}: ${s.summary}`).join(' / ')})` : restricted });
@@ -127,7 +141,7 @@ export function toNodes(events) {
   return nodes;
 }
 
-const WORKER_TITLES = { router: 'Intent Worker', 'purchase-intelligence': 'Purchase Worker', 'product-price-intelligence': 'Product Worker', 'occasion-planner': 'Planner Worker', 'shopping-scout': 'Scout Worker', 'team-coordinator': 'Coordinator', 'market-researcher': 'Market Worker', 'spending-analyst': 'Spending Worker', 'preference-analyst': 'Preference Worker', 'team-writer': 'Writer Worker', 'family-coordinator': 'Family Worker', 'meal-planner': 'Meal Worker', 'nutrition-analyst': 'Nutrition Worker' };
+const WORKER_TITLES = { router: 'Intent Worker', 'purchase-intelligence': 'Purchase Worker', 'product-price-intelligence': 'Product Worker', 'occasion-planner': 'Planner Worker', 'shopping-scout': 'Scout Worker', 'team-coordinator': 'Coordinator', 'market-researcher': 'Market Worker', 'spending-analyst': 'Spending Worker', 'preference-analyst': 'Preference Worker', 'team-writer': 'Writer Worker', 'family-coordinator': 'Family Worker', 'meal-planner': 'Meal Worker', 'nutrition-analyst': 'Nutrition Worker', 'team-solo': 'Generalist Agent' };
 const TASK_TITLES = { recheck: 'Re-validation',  analyze: 'Intent Analysis', history: 'Candidate Selection', season: 'Seasonal Check', offers: 'Price & Substitute', check: 'Validation', replan: 'Conditional Replanning' };
 const STATUS_LABELS = { blocked: 'Blocked',  succeeded: 'Success', failed: 'Failed', skipped: 'Skipped', reused: 'Reused', running: 'Running', pending: 'Pending' };
 

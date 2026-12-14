@@ -1,0 +1,53 @@
+{
+ "note": "Written before the last fix (intent, amounts, cart); not used while fixing.",
+ "cases": {
+  "K1": {
+   "user": "sujin",
+   "message": "배추값 기사가 자꾸 나와서 우리 식비도 걱정이야. 어디를 손보면 될까?",
+   "shape": "other",
+   "changesCart": false
+  },
+  "K2": {
+   "user": "mikyung",
+   "message": "물가 뉴스 보니까 장 보기가 겁나. 우리 집에서 아낄 만한 데를 알려 줘.",
+   "shape": "other",
+   "changesCart": false
+  },
+  "K3": {
+   "user": "sujin",
+   "message": "자주 먹는 것 중에 값 더 오르기 전에 쟁여 둘 만한 게 있을까?",
+   "shape": "other",
+   "changesCart": false
+  },
+  "K4": {
+   "user": "mikyung",
+   "message": "평소 사는 것들 지금 사는 게 나아, 다음에 사는 게 나아?",
+   "shape": "other",
+   "changesCart": false
+  },
+  "K5": {
+   "user": "sujin",
+   "message": "저번 달보다 마트에서 돈을 더 쓴 것 같은데 왜 그런지 알려 줘.",
+   "shape": "why_and_fix",
+   "changesCart": false
+  },
+  "K6": {
+   "user": "mikyung",
+   "message": "내가 늘 사는 것들 하나씩 다 비교해서 바꿀 만한 걸 알려 줘.",
+   "shape": "bulk_compare",
+   "changesCart": false
+  },
+  "K7": {
+   "user": "sujin",
+   "message": "남편 좋아하는 건 그대로 두고 삼만 원만 덜 쓰고 싶어.",
+   "shape": "save_with_family",
+   "changesCart": false
+  },
+  "K8": {
+   "user": "sujin",
+   "message": "이번 주 장보기 준비해 줘.",
+   "shape": null,
+   "changesCart": true
+  }
+ }
+}

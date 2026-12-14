@@ -1,0 +1,65 @@
+{
+ "note": "Written before the routing fix; not used while fixing.",
+ "cases": {
+  "G1": {
+   "user": "sujin",
+   "message": "이번 분기에 먹는 데 돈이 더 들었어? 들었다면 범인이 뭔지랑 손쓸 방법 좀.",
+   "expect": "why_and_fix"
+  },
+  "G2": {
+   "user": "sujin",
+   "message": "마트 영수증이 자꾸 두꺼워지는 느낌이야. 뭐가 불어난 건지 짚어 주고 어떻게 잡을지도 말해 줘.",
+   "expect": "why_and_fix"
+  },
+  "G3": {
+   "user": "mikyung",
+   "message": "우리 집 장보기 돈이 예전만 한지 보고, 달라진 데가 있으면 거기부터 어떻게 할지 정해 줘.",
+   "expect": "why_and_fix"
+  },
+  "G4": {
+   "user": "mikyung",
+   "message": "늘 담는 물건들 싹 훑어서 갈아타면 이득인 것만 뽑아 줘.",
+   "expect": "bulk_compare"
+  },
+  "G5": {
+   "user": "sujin",
+   "message": "내가 주로 사 먹는 것들 하나하나 값이 올랐는지랑 더 저렴한 대신이 있는지 정리해 줘.",
+   "expect": "bulk_compare"
+  },
+  "G6": {
+   "user": "mikyung",
+   "message": "우리 애가 찾는 건 손대지 말고 이번 달 먹는 돈 만오천 원만 덜어 낼 수 있을까?",
+   "expect": "save_with_family"
+  },
+  "G7": {
+   "user": "sujin",
+   "message": "남편 입맛은 지키면서 장 보는 값 좀 줄여 줘. 얼마나 주는지도.",
+   "expect": "save_with_family"
+  },
+  "G8": {
+   "user": "sujin",
+   "message": "물가 얘기 때문에 심란한데, 우리가 자주 먹는 것 중 지금 사 둘 게 있긴 해?",
+   "expect": "other"
+  },
+  "G9": {
+   "user": "mikyung",
+   "message": "아이가 채소를 통 안 먹어. 사던 것들로 영양 좀 챙길 수 있게 해 줘.",
+   "expect": "other"
+  },
+  "G10": {
+   "user": "sujin",
+   "message": "왜 이렇게 춥지. 집에 있는 걸로 저녁 국물 뭐 해 먹을까?",
+   "expect": "other"
+  },
+  "G11": {
+   "user": "sujin",
+   "message": "김치 지난번보다 올랐어?",
+   "expect": "plain"
+  },
+  "G12": {
+   "user": "mikyung",
+   "message": "만두 하나 더 담아줘",
+   "expect": "plain"
+  }
+ }
+}

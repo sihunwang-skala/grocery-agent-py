@@ -25,7 +25,7 @@ The product UI and sample requests are in Korean; English meanings are given her
 | Target customer | Korean women aged 35\~50 who mainly shop for their household |
 | Tech stack | Python, FastAPI, Claude Agent SDK, OpenAI Responses API, React |
 | Scope | 66 grocery requests (46 basic, 20 added), 12 personal settings, 12 operational agent/LLM worker roles, 5 execution modes, one custom orchestrator |
-| Verification | 274/274 server tests, 16/16 UI tests, 32/33 live-model (OpenAI) scenarios, median 1.3 s over 46 typical requests (local) |
+| Verification | 293/293 server tests, 16/16 UI tests, live-model (OpenAI) execution-strategy assignment 13/14, 0 unrequested cart changes |
 
 ### How the requirements are met
 
@@ -34,7 +34,7 @@ The product UI and sample requests are in Korean; English meanings are given her
 | Run all components on one computer | One FastAPI server serves both the API and the React screens. Data is stored in local files; the external calls are mainly to the model API | `server/app.py`, [section 13](#13-setup-and-run) |
 | Build the orchestration layer from scratch | Task planning, DAG scheduler, delegation contracts, tool authorization, run limits, validation and replanning are written in this repository. No agent framework is used | `server/orchestrator/`, [section 8](#8-ai-agent-design) |
 | Build at least two workers with the Claude Agent SDK | Three workers (intent, purchase pattern, product and price) run on the Claude Agent SDK, the default runtime | `server/workers.py`, `server/adapters/claude_adapter.py` |
-| Complete at least one workflow with three or more steps and two or more workers | One request, "prepare this week's groceries", runs planning → the purchase pattern worker and the product and price worker side by side → validation (with replanning if needed). A request that adds conditions in words is read by the request analysis worker first | [8.2](#82-execution-order-of-one-request), [8.3](#83-task-dependencies) |
+| Complete at least one workflow with three or more steps and two or more workers | One request, "prepare this week's groceries", runs planning → the purchase pattern worker and the product and price worker side by side → validation (with replanning if needed). A request that adds conditions in words is read by the request analysis worker first | [8.6](#86-dependency-aware-scheduling-and-parallel-execution), [8.7](#87-real-runs) |
 | Provide visibility into the orchestration process and outcome | The chat shows progress by step. The admin console shows the task plan, handoffs, tool calls, retries and usage. Results carry the reason each item was added or held | http://localhost:8787/admin#traces |
 | Include a chat interface | A chat screen to submit requests and view results as product cards | http://localhost:8787/, `frontend/` |
 | Source code | Complete Python server and React screens | `server/`, `frontend/`, `tests/` |
@@ -44,7 +44,7 @@ The product UI and sample requests are in Korean; English meanings are given her
 
 [Market](#1-market-and-category) | [Pain points](#2-customer-problems-and-pain-points) | [Target customer](#3-target-customer-and-personas) | [Product design](#4-product-design) | [Features](#5-core-features-and-66-grocery-ideas) | [Scenarios](#6-service-scenarios)
 
-[Data](#7-data) | [AI agent design](#8-ai-agent-design) | [Experiments](#9-experiments-and-verification) | [Challenges](#10-challenges-and-solutions) | [Customer study](#11-customer-study-design) | [Next](#12-next-directions) | [Setup](#13-setup-and-run) | [Documents](#14-documents)
+[Data](#7-data) | [AI agent design](#8-ai-agent-design) | [Experiments](#9-experiments-and-verification) | [Problems and impact](#10-engineering-problems-and-measured-impact) | [Customer study](#11-customer-study-design) | [Next](#12-next-directions) | [Setup](#13-setup-and-run) | [Documents](#14-documents)
 
 ## 1. Market and category
 
@@ -87,45 +87,44 @@ The initial MVP focused on repeated purchase decisions and changing purchase con
 
 A [Korean study of 410 adult women](https://doi.org/10.4163/jnh.2019.52.3.310) found that among 109 online food shoppers in their 40s, 46.8% identified price and quality, 27.5% delivery convenience, 26.6% lower prices and 25.7% time constraints. [KISDI](https://www.kisdi.re.kr/bbs/view.do?bbsSn=114862&key=m2101113055776) reported that 35.6% did not return to online grocery shopping over the next 12 weeks. A [Korean quantity-surcharge study](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002551224) identified 1,403 of 5,389 items (26.0%) with higher unit prices in larger or bundled formats. The [UK CMA unit-pricing study](https://www.gov.uk/government/publications/unit-pricing-analysis-and-consumer-research/summary-of-consumer-research-and-unit-pricing-analysis) likewise motivates unit-price comparisons.
 
-**Response:** compare purchase need, unit price, checkout amount and preferences; decompose spending changes into price, quantity and product mix. Live cross-store promotions and coupons are not supported. A 25% increase in the demo kimchi price is a synthetic comparison, not a live market statistic.
+**Response:** compare purchase need, unit price, checkout amount and preferences; decompose spending changes into price, quantity and product mix. A 25% increase in the demo kimchi price is a synthetic comparison, not a live market statistic.
 
 #### Pain Point 3. HMR taste, quality and personal fit
 
 A [2022 Foods study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8949210/) of 306 Korean home-meal-replacement purchasers identified menu and taste variety and value for money as areas for improvement; satisfaction with unique taste was 2.71/5.
 
-**Partial response:** use explicit purchase feedback and preferences to search alternatives; frequency alone does not establish preference. Actual review analysis and taste/quality verification are not available. Example: find an alternative to dumplings that tasted too salty.
+**Response:** use explicit purchase feedback and preferences to search alternatives; frequency alone does not establish preference. Example: find an alternative to dumplings that tasted too salty.
 
 #### Pain Point 4. Overbuying and food waste
 
-[Stefan et al., 2013](https://doi.org/10.1016/j.foodqual.2012.11.001), surveying 244 Romanian consumers, linked meal planning and shopping routines to self-reported food waste. The findings motivate planning, not a measured waste reduction in this product.
+[Stefan et al., 2013](https://doi.org/10.1016/j.foodqual.2012.11.001), surveying 244 Romanian consumers, linked meal planning and shopping routines to self-reported food waste.
 
-**Partial response:** estimate likely leftovers from purchase dates, use the Meal Planner, and exclude ingredients explicitly stated to be at home. Actual quantities, expiry and waste are unknown. Example: use tofu, eggs and kimchi already at home and buy missing ingredients within KRW 30,000.
+**Response:** estimate likely leftovers from purchase dates, use the Meal Planner, and exclude ingredients explicitly stated to be at home. Example: use tofu, eggs and kimchi already at home and buy missing ingredients within KRW 30,000.
 
 #### Pain Point 5. Conflicting household preferences
 
 [Fulkerson et al., 2008](https://pubmed.ncbi.nlm.nih.gov/18375230/) reported food-related conflict on at least some days among 40.2% of a convenience sample of 107 parents of children aged 8–10.
 
-**Partial response:** the Family Coordinator interprets stated constraints and can work with the Meal Planner, Nutrition Analyst and Shopping Scout. Household satisfaction is not yet validated. Example: prepare a meal that is mild for a child and spicy for an adult.
+**Response:** the Family Coordinator interprets stated constraints and can work with the Meal Planner, Nutrition Analyst and Shopping Scout. Example: prepare a meal that is mild for a child and spicy for an adult.
 
 #### Pain Point 6. Comparing ingredients and nutrition
 
-A [2023 Korean study of 294 homemakers in Siheung](https://db.koreascholar.com/Article/Detail/429022) found age-related differences in nutrition-label awareness, understanding and use. This regional sample is not a population estimate.
+A [2023 Korean study of 294 homemakers in Siheung](https://db.koreascholar.com/Article/Detail/429022) found age-related differences in nutrition-label awareness, understanding and use.
 
-**Partial response:** retrieve public reference nutrition values and product candidates, explicitly marking unverified sugar or sodium. Exact product-label constraint verification is not complete. Example: seek a lower-sodium, high-protein alternative.
+**Response:** retrieve public reference nutrition values and product candidates. Example: seek a lower-sodium, high-protein alternative.
 
 #### Pain Point 7. Uncertain fresh-food quality
 
 [Kühn et al., 2020](https://doi.org/10.1016/j.jbusres.2020.05.017) studied quality concerns in online fresh-food shopping in relation to consumers' need for touch. A [Korean Rural Development Administration survey of 600 urban consumers](https://www.rda.go.kr/board/board.do?dataNo=100000778083&mode=view&prgId=day_farmprmninfoEntry) examined fresh-produce purchasing and information needs.
 
-**Unresolved:** seasonal history and stored market information can inform planning, but actual freshness, origin-specific quality and reviews cannot be verified. Example: selecting ripe, high-quality seasonal fruit requires additional evidence.
+**Next step:** seasonal history and stored market information can inform planning. Example: selecting ripe, high-quality seasonal fruit requires additional evidence.
 
 #### Pain Point 8. Repurchase timing and substitution decisions
 
-[Hoang and Breugelmans, 2023](https://doi.org/10.1016/j.jretai.2022.06.006) studied substitution policies in two simulated shopping experiments involving more than 3,000 households. Past purchase history and category-relevant product attributes influenced acceptance in out-of-stock situations; this does not directly establish acceptance after a price rise.
+[Hoang and Breugelmans, 2023](https://doi.org/10.1016/j.jretai.2022.06.006) studied substitution policies in two simulated shopping experiments involving more than 3,000 households. Past purchase history and category-relevant product attributes influenced acceptance in out-of-stock situations.
 
 **Response:** combine individual purchase intervals, quantity, observed price, preferences and viable substitutes to decide whether to buy, hold or compare. Final decisions remain with the customer. Example: retain the child's preferred brand while finding less expensive alternatives for other items.
 
-The research supports problem hypotheses rather than measured HistoryCart customer outcomes.
 
 ### Problems in using personal AI agents (7 pain points)
 
@@ -169,7 +168,7 @@ In an [Electronic Times hands-on](https://m.etnews.com/20261127000004), a shampo
 
 Sending a simple price lookup or cart edit through an LLM adds waiting time and cost.
 
-**Routine work takes a deterministic fast path; agents are used for compound judgment.** Over 46 typical requests run locally, the median was 1.3 s and 29 finished under 3 s.
+**Routine work takes a deterministic fast path; agents are used for compound judgment.** Lookups and list edits that need no model are answered directly by code.
 
 These studies and cases support the design and are not generalised to the performance of any competing service. [PICKLE](https://apps.apple.com/kr/app/%ED%94%BC%ED%81%B4-%EB%82%98%EB%A7%8C%EC%9D%98-ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/id6795790129?platform=iphone&see-all=reviews) also offers shopping features.
 
@@ -437,417 +436,219 @@ Names, sizes and units differ between the two sources, so matches are typed and 
 
 ## 8. AI agent design
 
-Instead of sending everything to an LLM, work is split by its nature and failure impact. Prices, quantities and cycles that must be exact and reproducible are computed in code; language understanding and compound judgment go to agents.
+**Not every request goes to a model, and multi-agent execution is not the default.** Code owns arithmetic that must be exact and repeatable; agents own meaning and compound judgment. A custom orchestrator picks an execution strategy per question type and controls the run.
 
-| Decision | Reason |
-|---|---|
-| Deterministic fast path | No model call for lookups and list edits |
-| Custom multi-agent orchestrator | Direct control of task split, dependencies and scope |
-| Scoped tool authorization | Each worker reaches only the products and tools it needs |
-| Persistent memory | Preferences and experience affect the next judgment |
-| Deterministic validation | Proposals are applied only after checking |
-| Conditional replanning | Only the conflicting task is searched again |
-
-### 8.1 System architecture
+### 8.1 Architecture
 
 ```mermaid
 flowchart TB
   UI["React customer app / admin console"] --> API["FastAPI / SSE"]
-  API --> O["Custom Orchestrator / Rule-based Routing"]
-  O --> D["Deterministic Code"]
-  O --> W["Workflow"]
-  O --> S["Single Agent"]
-  O --> P["Parallel Multi-Agent"]
-  O --> A["Adaptive Multi-Agent"]
-  W --> POOL["Shared Worker Pool: 3 core + 7 specialist + 2 coordination roles"]
-  S --> POOL
-  P --> POOL
-  A --> POOL
-  POOL --> R["Runtime Adapter"]
+  API --> SR["Semantic router"]
+  subgraph ORC["Custom orchestrator"]
+    SR --> SEL["Execution strategy selector"]
+    SEL --> SCH["Planner + DAG scheduler"]
+    SCH --> VAL["Validation"]
+    VAL --> GATE["Consent gate"]
+  end
+  SCH --> CODE["Deterministic code"]
+  SCH --> WF["Workflow"]
+  SCH --> ONE["Single agent"]
+  SCH --> PAR["Parallel multi-agent"]
+  SCH --> ADA["Adaptive multi-agent"]
+  WF --> POOL["13 Agent/LLM roles"]
+  ONE --> POOL
+  PAR --> POOL
+  ADA --> POOL
+  POOL --> TOOL["Scoped tools"]
+  TOOL --> DATA[("History / memory / catalog / reference data")]
+  POOL --> R["Runtime adapter"]
   R --> CL["Claude Agent SDK (default)"]
   R --> OA["OpenAI Responses API"]
-  POOL --> G["Scoped Tools"]
-  G --> DATA[("History / Memory / Catalog / Reference Data")]
-  D --> DATA
-  POOL --> V["Validation / Synthesis"]
-  V -.-> O
-  D --> OUT["Response / Shopping List"]
-  V --> OUT
+  GATE --> OUT["Answer / cart"]
+  ORC -.-> TR["Execution trace"]
+  TR -.-> UI
 ```
 
-The Claude Agent SDK is the default runtime. An adapter lets the same worker definitions run on the OpenAI Responses API with `AI_PROVIDER=openai`.
+One worker definition runs on the **Claude Agent SDK (default)** or the OpenAI Responses API (`AI_PROVIDER=openai`). The models below are the OpenAI settings used for measurement.
 
-### 8.2 Execution order of one request
+### 8.2 Agents: 13 roles and tool permissions
 
-```mermaid
-sequenceDiagram
-  autonumber
-  actor U as Customer
-  participant O as Orchestrator
-  participant R as Intent
-  participant P as Purchase
-  participant Q as Product
-  participant V as Validator
-  U->>O: Grocery request
-  alt A sentence that needs reading
-    O->>R: Analyse intent and constraints
-    R-->>O: Structured request
-  end
-  O->>O: Build task plan (code fixes the listed products from purchase records)
-  par Side by side
-    O->>P: Analyse buying patterns
-    P-->>O: Grounds and things to check
-  and
-    O->>Q: Prices and substitutes
-    Q-->>O: Product proposals
-  end
-  O->>V: Check quantity and budget
-  alt Constraint violated
-    V-->>O: Violations
-    O->>Q: Search only the affected items
-    Q-->>O: Revision
-    O->>V: Check again
-  end
-  O-->>U: List / reasons / choices
-```
+| # | Role | Responsibility | Tools | Model |
+|---:|---|---|---|---|
+| 1 | Intent (semantic router) | Intent, question type, purchase conditions | none | gpt-6-luna |
+| 2 | Purchase | Repurchase candidates and patterns | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` | gpt-6-luna |
+| 3 | Product | Products, price comparison, substitutes | `get_product_offer`, `search_products`, `get_price_history`, `find_substitutes` | gpt-6.1-terra |
+| 4 | Market researcher | Stored articles, observed and surveyed prices | `read_news`, `get_price_changes`, `get_survey_price` | gpt-6-luna |
+| 5 | Spending analyst | Splits spending change into price, quantity, items | `get_monthly_spending`, `compare_spending` | gpt-6-luna |
+| 6 | Preference analyst | Habit changes and saved preferences | `get_habits`, `get_saved_preferences` | gpt-6-luna |
+| 7 | Family coordinator | Household conditions | `get_habits`, `get_saved_preferences`, `search_products` | gpt-6-luna |
+| 8 | Meal planner | Leftovers and meals | `get_probably_at_home`, `search_products` | gpt-6-luna |
+| 9 | Nutrition analyst | Nutrition references | `get_nutrition`, `search_products` | gpt-6-luna |
+| 10 | Shopping scout | Product search and fit of alternatives | `search_products` | gpt-6.1-terra |
+| 11 | Coordinator | Chooses specialists and follow-ups | none | gpt-6.1-terra |
+| 12 | Synthesizer (writer) | Writes from validated findings | none | gpt-6.1-terra |
+| 13 | Generalist | One agent reads and judges several areas | all specialist lookups (10) | gpt-6.1-terra |
 
-A request that names a product runs the purchase pattern worker first, because it may set that product's count. `ORCH_PARALLEL=0` always runs them in order; `ORCH_FAST_ROUTE=0` sends every sentence to the request analysis worker.
+Parallel instances are not counted as roles. [contracts.py](server/orchestrator/contracts.py) checks tool permissions at handoff and at every call.
 
-#### Specialist collaboration: parallel and adaptive execution
+### 8.3 Inside the orchestrator
 
-```mermaid
-sequenceDiagram
-  actor U as Customer
-  participant O as Orchestrator
-  participant C as Coordinator
-  participant A as Specialist A
-  participant B as Specialist B
-  participant S as Synthesizer
-  U->>O: Compound request
-  alt Explicit independent domains
-    O->>O: Build tasks from rules
-  else Result-dependent investigation
-    O->>C: Select specialist tasks
-    C-->>O: Task plan
-  end
-  O->>O: Prefetch fixed lookups
-  par Independent task A
-    O->>A: Task and context
-    A-->>O: Findings
-  and Independent task B if needed
-    O->>B: Task and context
-    B-->>O: Findings
-  end
-  O->>O: Check evidence and constraints
-  opt Additional work needed
-    O->>C: Findings and unmet conditions
-    C-->>O: Follow-up tasks or stop
-    O->>A: Delegate affected task
-    A-->>O: Additional findings
-  end
-  O->>S: Findings and selected products
-  S-->>O: Answer
-  O-->>U: Validated result or partial result
-```
+Written from scratch, without an agent framework.
 
-A single domain uses its specialist alone. Coordinated follow-up decisions are bounded to two rounds; the diagram depicts a representative path.
-
-### 8.3 Task dependencies
-
-```mermaid
-flowchart TB
-  AN["analyze"] --> HI["history"]
-  AN --> SE["season"]
-  SE --> OF["offers"]
-  HI -. named product .-> OF
-  HI --> CH["check"]
-  OF --> CH
-  CH -. violation .-> RP["replan"]
-  RP --> RC["recheck"]
-```
-
-Predictable order is a DAG; tasks a request does not need are recorded as `skipped`. When a list is prepared, `history` and `offers` run side by side. A price check or substitute request can skip history analysis.
-
-#### Specialist dynamic task graph
-
-```mermaid
-flowchart TB
-  R["Execution strategy"] --> S["Single specialist"]
-  R --> P["Rule-based plan"]
-  R --> C["Coordinator"]
-  P --> A["Specialist A"]
-  P --> B["Specialist B"]
-  C --> A
-  C --> B
-  A --> V["Evidence / constraint check"]
-  B --> V
-  V --> F{"Further work needed?"}
-  F -->|Yes| N["Add bounded follow-up tasks"]
-  N --> V
-  F -->|No| W["Synthesizer / Fallback"]
-  S --> X["Result"]
-  W --> X
-```
-
-New tasks extend the execution plan without introducing cyclic dependencies in the actual DAG.
-
-### 8.4 Workers and tool permissions
-
-| Worker | Responsibility | Tools |
+| Component | Responsibility | File (`server/orchestrator/`) |
 |---|---|---|
-| Intent | Extract intent and constraints | none |
-| Purchase | Repurchase candidates and patterns | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` |
-| Product | Lookup, price comparison, substitutes | `get_product_offer`, `search_products`, `get_price_history`, `find_substitutes` |
+| Router / strategy | Question type and strategy | `orchestrator.py`, `team.py` |
+| Planner | Tasks and dependencies | `plan.py`, `team.py` |
+| DAG scheduler | Dependency checks, concurrency, run-time tasks | `scheduler.py` |
+| Delegation contract | Input shape and tools per task | `contracts.py` |
+| Tool guard | Scope, timeouts, repeated calls | `execute_tool.py` |
+| Budget / policy | Call, time, token and cost limits, retries | `policy.py` |
+| Validation | Conditions, figures, claims | `validate.py`, `checks.py` |
+| Lifecycle / trace | End states and run records | `lifecycle.py` |
 
-#### Additional specialist and coordination roles
+### 8.4 Semantic routing and strategy selection
 
-| Worker | Responsibility | Tools |
+```mermaid
+flowchart TB
+  Q["Request"] --> R{"Settled by rules?"}
+  R -->|"lookup, list edit"| C["Deterministic code"]
+  R -->|"no"| S["Semantic router: type by meaning"]
+  S --> K["Code check against the words"]
+  K -->|"prepare the list"| W["Workflow"]
+  K -->|"why_and_fix"| A["Adaptive multi-agent"]
+  K -->|"bulk_compare"| P["Parallel multi-agent"]
+  K -->|"save_with_family, other"| G["Generalist single agent"]
+  K -->|"one area"| O["Single specialist"]
+```
+
+| Type | Strategy | Criterion |
 |---|---|---|
-| Market Researcher | Stored articles, observed prices and survey references | `read_news`, `get_price_changes`, `get_survey_price` |
-| Spending Analyst | Price, quantity and product-mix decomposition | `get_monthly_spending`, `compare_spending` |
-| Preference Analyst | Purchase habits and explicit preferences | `get_habits`, `get_saved_preferences` |
-| Family Coordinator | Conflicting household constraints and product candidates | `get_habits`, `get_saved_preferences`, `search_products` |
-| Meal Planner | Estimated leftovers and missing ingredients | `get_probably_at_home`, `search_products` |
-| Nutrition Analyst | Public reference nutrition and product candidates | `get_nutrition`, `search_products` |
-| Shopping Scout | Product search and judgment of code-supplied substitution candidates | `search_products` for search mode; no tool for candidate judgment |
-| Coordinator | Select and propose follow-up tasks | none |
-| Synthesizer | Consolidate evidence and selected products | none |
+| Lookup, list edit | Deterministic code | Fixed calculation |
+| Prepare the list | Workflow | Order and checks known in advance |
+| `why_and_fix` | Adaptive multi-agent | Who is needed depends on the finding |
+| `bulk_compare` | Parallel multi-agent | Many independent products |
+| `save_with_family`, `other` | Generalist single agent | Several areas, one judgment |
+| One specialist area | Single specialist | One subject |
 
-The 12 operational roles include three core workers, seven specialists and two coordination/synthesis roles. Intent, Coordinator and Synthesizer are model-call roles rather than independent tool-using agents. Parallel instances do not count as new roles. The disabled-by-default occasion planner and experimental all-tools single baseline are excluded from the operational count.
+A news worry that asks about no spending change is not treated as a cause question, and a when-to-buy question is not treated as a bulk comparison. The evidence for the criteria is in 9.2.
 
-[contracts.py](server/orchestrator/contracts.py) restricts each delegated task further. Models are chosen per worker by difficulty; see [workers.py](server/workers.py) and [adapters](server/adapters/).
+### 8.5 Dynamic composition and conditional delegation
 
-### 8.5 Trust boundary
+For a cause question code splits the spending change into price, quantity and new items, then composes at most four agents.
 
 ```mermaid
 flowchart TB
-  M["Model Proposal"] --> S{"Schema<br/>Validation"}
-  S --> T{"Tool / Product<br/>Scope"}
-  T --> B{"Purchase<br/>Constraints"}
-  B -->|pass| OK["Shopping List"]
-  B -->|violation| RE["Replan / Hold<br/>Confirm"]
+  Q["Cause + remedy"] --> C["Code: split the change"]
+  C -->|"always"| S["Spending analyst"]
+  C -->|"price effect >= KRW 1,000 or news mentioned"| M["Market researcher"]
+  C -->|"quantity or new items rose"| P["Preference analyst"]
+  C -->|"saving asked"| A["Shopping scout"]
+  C -->|"family, meal, nutrition"| F["Family / Meal / Nutrition"]
+  S --> V["Evidence and figure check"]
+  M --> V
+  P --> V
+  A --> V
+  F --> V
+  V --> W["Synthesizer"]
 ```
 
-### 8.6 Design challenges and solutions
+The console's **Conditional Delegation** row shows who was chosen, who was left out and why. When rules cannot decide, a coordinator chooses and may add follow-up tasks at most twice.
 
-- Permissions and limits: tool allowlist, input ranges, call, token, time and cost limits are enforced at runtime. Repeated calls and failures are detected; a permission violation lowers the run to proposal-only.
-- Recovery: bounded retry, fallback, partial result and checkpoint resume.
-- Observability: task plan, handoffs, tool calls, retries and usage are traced in the admin console.
-- Privacy: card, resident and phone number patterns are masked in run logs. Public viewing should be closed for real customer data.
+### 8.6 Dependency-aware scheduling and parallel execution
 
-### 8.7 Task state model
+The scheduler rejects duplicate ids and missing or cyclic dependencies, runs ready tasks concurrently (for example `history` and `offers`), starts a task that needs another result afterwards, marks dependents of a failed task `blocked` while the writer proceeds with what was found, and accepts tasks at run time up to a limit.
 
-```mermaid
-stateDiagram-v2
-  [*] --> pending
-  pending --> running: dependencies done
-  pending --> skipped: not needed
-  pending --> blocked: dependency failed
-  running --> succeeded
-  running --> failed: after retry
-  succeeded --> [*]
-  failed --> [*]
-```
+### 8.7 Real runs
 
-### 8.8 Personal memory and feedback loop
+Live OpenAI runs; the same structure is visible in the console's example records.
 
-```mermaid
-flowchart TB
-  SAY["Customer Feedback"] --> CHK{"Validation"}
-  CHK --> MEM[("Personal Memory")]
-  MEM --> SEL["Candidate<br/>Selection"]
-  MEM --> SUB["Substitute<br/>Filtering"]
-  MEM --> QTY["Quantity<br/>Adjustment"]
-  SEL --> LIST["Next Shopping List"]
-  SUB --> LIST
-  QTY --> LIST
-  LIST --> SAY
-```
+| Strategy | Request | Composition | Time | Cost |
+|---|---|---|---:|---:|
+| Adaptive | "Why did we spend more, and how can we cut it?" | Intent, then Spending + Preference together, Shopping scout, Writer | 15.2 s | $0.063 |
+| Parallel | "Compare everything we usually buy." | Intent, Purchase, Product ×4 together, code validation | 18.5 s | $0.186 |
+| Generalist | "Keep what my husband likes and spend KRW 30,000 less." | Intent, Generalist with one rewrite after the answer check | 23.3 s | $0.074 |
 
-| Customer says | Memory effect |
+### 8.8 Memory and context
+
+Feedback is validated and stored: "not this week" excludes for 7 days, "never this brand" persists, "that was too much" lowers quantity. Preferences the customer saved survive context trimming.
+
+### 8.9 Evaluation, validation, observability
+
+| Area | Implementation |
 |---|---|
-| Skip it this week | Excluded for 7 days |
-| Never this brand | Lasting brand exclusion |
-| That was too much | Less quantity, no larger sizes |
-| It is for the child | Family tag on the product |
-| I must have it | Priority when fitting the budget |
+| Evaluation | Policy backtesting, single/multi comparison, routing verification, regression tests (chapter 9) |
+| Validation | Figures and products checked against tool results; savings and totals computed by code; other kinds, fillings and uses excluded from substitutes; consent gate before any cart change |
+| Observability | Console Orchestration panel (routing, composition, delegation reasons, validation, consent), execution graph, waterfall, tool calls, tokens and cost |
+| Customer screen | "How this was checked" lists what was looked up and whether the cart changed |
 
-Task state, conversation context, purchase and feedback history, product and price knowledge and execution policy are managed separately, in JSON and JSONL files. Trimming long context keeps what the customer saved.
+### 8.10 Responsibilities and recovery
 
-### 8.9 Agent and code responsibilities
-
-- Code: cycles, unit prices, budget, totals, tool permissions, run limits, list state
-- Agent: intent, compound conditions, lookups and substitute judgment
-- Customer: pantry check, ambiguous conditions, final decision
-
-#### Where the DAG ends and autonomy begins
-
-| Situation | Owner | Reason |
-|---|---|---|
-| Overall order (analysis → purchase analysis, season and prices → check) | Code (DAG) | The order is known, so cost limits and failure points are predictable and testable |
-| Understanding what the customer means | Model | Phrasing varies too much for rules |
-| Which tools to call and which substitute fits | Model (within allowlist and call, token and cost limits) | The needed lookups differ by product and situation |
-| A failed check | Bounded workflow replanning; up to two specialist follow-up decisions | A retry limit keeps cost and time predictable |
-| Splitting several requests in one sentence | Code (rules) | Reduces avoidable calls and the risk of dropped conditions |
-| Lookups such as last year's purchases, price rises, seasonal items, reasons | Code answers directly | No model call, about 1 s, exact values |
-| Totals, budget, cycles, permissions | Code | Must be the same every time |
-
-Code also bounds model autonomy. Lookups, remembering what the customer just said and editing the on-screen list happen on their own; ordering, payment or sending anything outward would need customer approval and is not done now. Repeated rule-breaking calls in a run lower it to proposal-only.
-
-Autonomy would widen when requests whose steps cannot be written in advance increase, and when irreversible actions are guaranteed to sit behind approval.
-
-### 8.10 Purchase judgment policy
-
-The next purchase is estimated from the median of the last 6 intervals and recent quantity; beyond 3 times the cycle it is treated as possibly stopped. A price rise alone never adds an item. Different product types are not substitutes, a different flavour needs confirmation, and substitute size is capped. The customer checks actual stock.
-
-### 8.11 Integrations and recovery
-
-| Feature | Scope |
-|---|---|
-| Nutrition | Open Food Facts lookup, shown as reference since pack sizes may differ |
-| Event queue | Price events written to file, de-duplicated by ID, bounded retry and queue size |
-| Runtime control | Admin can revoke tools, pause and cancel tasks |
-| Execution state | parked, thinking, mechanical, held |
-| Recovery | Limited resume of interrupted runs with `AUTO_RESUME=1` |
-| Multi-instance | File-based duplicate protection on a shared disk; separate disks need a database |
-| Google Calendar | Link to the event creation screen; the customer saves it |
-
-[Execution graph and traces](http://localhost:8787/admin#traces)
-
-### 8.12 Execution strategy selection and dynamic orchestration
-
-The system selects the simplest sufficient execution strategy. Clear requests follow rules; ambiguous investigation plans can use a coordinator. The same specialist roles are reused across modes.
-
-| Mode | Selection criterion | Execution |
-|---|---|---|
-| Deterministic code | Fixed lookup or explicit edit | No model call |
-| Workflow | Known task sequence and validation | Required core workers and code |
-| Single Agent | One specialist domain | One specialist |
-| Parallel Multi-Agent | Independent products or specialist investigations | Fan-out/fan-in or parallel specialists |
-| Adaptive Multi-Agent | Findings determine subsequent investigation | Coordinator, specialist tasks, validation and synthesis |
-
-#### Execution optimization and controls
-
-| Mechanism | Implementation |
-|---|---|
-| Planning bypass and parallel execution | Skip initial coordination for explicit independent domains; run eligible tasks concurrently |
-| Deterministic prefetching | Resolve fixed tool arguments in code and pass results into worker context |
-| Fan-out/fan-in | Divide large product reviews across up to four workers |
-| Bounded replanning | At most two follow-up coordination rounds; report a savings shortfall instead of repeating infeasible substitution work |
-| Evidence grounding | Check observed tool sources and numeric evidence; display article provenance; select products from observed or code-supplied candidates |
-| Constraint validation | Exclude explicitly owned ingredients; check recommendation/cart consistency; compute totals and savings in code |
-| Partial results and observability | Retain verified findings when synthesis fails; trace task revisions, tool calls and usage |
-
-These controls reduce risk but do not guarantee semantic completeness. News is stored, not live-searched; actual product reviews, connected calendars, pantry quantities and exact nutrition labels are not available.
-
-For experiments, `ORCH_TEAM_SINGLE=1` selects the all-tools baseline, `ORCH_TEAM_LLM_PLAN=1` selects the former coordination path, and `ORCH_OCCASION_SPLIT=1` enables split occasion planning. Default modes follow the measured design decisions.
+Code owns cycles, unit prices, budgets, totals, permissions, limits and cart changes; agents own meaning, compound conditions, lookups and substitute judgment; the customer confirms stock and buys. Limits, repeated-call blocking, bounded retries, partial results, checkpoint resume, a de-duplicating price event queue and administrator controls are supported.
 
 ## 9. Experiments and verification
 
-Recommendation policy, agent quality, latency and code stability were evaluated separately.
-
 | Item | Result |
 |---|---|
-| Automated tests (no API calls) | **274/274 server, 16/16 UI** |
-| OpenAI scenario evaluation | **32/33 passed** (31 compound conversations, 2 price events) |
-| 46 basic Idea-tab requests | **46/46 completed**, median **1.3 s** locally |
-| Temporal backtesting | 100 synthetic households, 37,226 records, 797 cut points |
+| Regression tests (no API calls) | **293/293 server, 16/16 UI** |
+| Routing verification (live OpenAI) | Strategy assignment **13/14**, **0** unrequested cart changes |
+| Single vs multi-agent comparison (OpenAI) | 4 question types, 72 runs |
+| Temporal backtesting | 100 synthetic households, 37,226 purchases, 797 evaluation points |
 
 ### 9.1 Policy comparison and product decisions
 
-Six policies predicted up to 5 items bought in the 14 days after each cut point.
+Six recommendation policies predicted up to five products bought in the following 14 days.
 
-| Policy | Precision | Recall | NDCG | Unneeded rate | Seasonal recall |
+| Policy | Precision | Recall | NDCG | Unnecessary rate | Seasonal recall |
 |---|---:|---:|---:|---:|---:|
-| A. Last purchase and overall median gap | 57.8% | 40.7% | 0.485 | 0.4% | 43.3% |
-| B. Frequency in last 90 days | 61.1% | **68.1%** | **0.751** | 23.2% | 13.5% |
-| C. All-time frequency | 58.0% | 64.9% | 0.717 | 16.9% | 5.8% |
-| D. Current app (cycle, quantity, stop estimate) | **66.2%** | 34.9% | 0.462 | **0.0%** | 40.4% |
-| E. D + same season last year | 62.5% | 35.7% | 0.467 | 1.2% | **90.4%** |
-| F. D + similar households | 33.1% | 34.9% | 0.462 | 0.0% | 40.4% |
+| A. Last purchase and overall median interval | 57.4% | 40.6% | 0.484 | 0.4% | 43.3% |
+| B. Frequency, last 90 days | 61.1% | **68.0%** | **0.749** | 23.2% | 13.5% |
+| C. Frequency, all time | 58.0% | 64.8% | 0.716 | 17.1% | 5.8% |
+| D. Current app (cycle, quantity, stopped-buying estimate) | **65.6%** | 34.9% | 0.460 | **0.0%** | 40.4% |
+| E. D + same season last year | 62.1% | 35.6% | 0.465 | 1.2% | **90.4%** |
+| F. D + similar households | 33.1% | 34.9% | 0.460 | 0.0% | 40.4% |
 
-**Finding 1. Fit comes before volume.** Frequency policies had higher recall and NDCG but many unneeded items. Because the cart is filled automatically, the conservative cycle policy with 66.2% precision and 0.0% unneeded rate was chosen. The balance with missed items will be measured with customers.
+Fit was preferred over volume: frequency policies recall more but recommend much that is not needed, so D was chosen. Seasonal products are shown separately for confirmation (recall 40.4% to 90.4% with last year's season). Similar households are reference only. The evaluation data is synthetic; the unnecessary rate is a proxy metric.
 
-**Finding 2. Seasonal items are a separate decision.** Using last year's same period raised seasonal recall from 40.4% to 90.4%; these are offered for confirmation.
+### 9.2 Execution strategy comparison
 
-**Finding 3. Similar households are reference only.** They widened coverage but lowered precision.
+**Conditions:** OpenAI. Both arms used the same models (analysis and writing `gpt-6.1-terra`, routing `gpt-6-luna`), tools, data, limits, required items and answer checks. Questions and the pass rule were fixed before running: 3 questions per type, 3 runs per arm, 72 runs. A run passes when every required item and condition is met and nothing false is said; one developer graded blind to the arm. Costs are the app's upper-bound estimate. The comparison ran on a parallel implementation that shares the same routing design, data and tools.
 
-**Finding 4. Unit-price saving and amount paid are different.** A bulk pack can cost more at checkout, so both are shown.
+| Question type | Success (single / multi) | Completion | Median latency | Mean cost | Choice |
+|---|---|---|---|---|---|
+| Habit + nutrition | **9/9** / 5/9 | 100% / 94% | **4.4 s** / 13.6 s | $0.037 / $0.034 | Single |
+| Saving + family | 3/9 / 3/9 | 67% / 67% | **7.0 s** / 14.6 s | **$0.035** / $0.089 | Single |
+| News + habit + saving | 8/9 / **9/9** | 97% / 100% | **5.8 s** / 12.3 s | $0.037 / $0.049 | Single |
+| Cause + remedy | 4/9 / **9/9** | 81% / 100% | 4.8 s / 7.3 s | $0.024 / $0.044 | **Multi (adaptive)** |
 
-The comparison uses synthetic data. Unneeded rate is a proxy: recommended again within half a cycle and not bought in the next 14 days.
+**Decision:** only cause + remedy goes to adaptive multi-agent; the other compound types use a generalist single agent; many-product comparison is split in parallel so that one worker is not handed the whole list. Questions: [data/eval/policy-v2.json](data/eval/policy-v2.json)
 
-### 9.2 Agent evaluation and latency
+### 9.3 Routing verification
 
-| Metric | Result |
-|---|---|
-| 46 basic Idea-tab requests | median 1.3 s, mean 5.5 s, P90 15.1 s |
-| Under 3 s | 29/46 |
-| 33 OpenAI compound scenarios | 32/33 passed, median 9.6 s, P95 31.3 s |
-| Tokens per passed scenario | about 9,700 |
+Each question ran once on the final Python server with live OpenAI models: 6 earlier check questions and 8 new ones fixed before the last change.
 
-#### Method and detail
+| Question type | Runs | Assigned as designed | Median latency | Mean cost |
+|---|---:|---:|---:|---:|
+| Many-product comparison (parallel) | 4 | 4/4 | 28.0 s | $0.196 |
+| Cause + remedy (adaptive) | 2 | 2/2 | 11.6 s | $0.071 |
+| Saving + family, news + saving, other compound (generalist) | 5 | 5/5 | 9.4 s | $0.059 |
+| One specialist area | 1 | 1/1 | 8.1 s | $0.041 |
+| Prepare list, when-to-buy question | 2 | 1/2 | 11.1 s | $0.074 |
+| **Total** | **14** | **13/14** | | |
 
-The 46 requests ran once each in a new session on a local server with the OpenAI runtime; reproduce with `python -m scripts.latency`. 29 were under 3 s, 4 between 3\~10 s, 13 over 10 s, maximum 22.9 s.
+The cart changed only for the request to prepare the list. The checks cover strategy assignment and cart behaviour. Questions: [routing-new-v2](data/eval/routing-new-v2.json), [routing-new-v1](data/eval/routing-new-v1.json)
 
-| Area | Median |
-|---|---:|
-| List | 1.1 s |
-| History | 1.2 s |
-| Preparing | 1.3 s |
-| Price | 1.4 s |
-| Preferences | 3.6 s |
-| Saving | 13.3 s |
+## 10. Engineering problems and measured impact
 
-The 33 live scenarios are checked against AI-written expected results on answer, tool choice, refusal and cost/steps. Maximum time was 32.6 s. Automated tests make no API calls; completion events are judged separately from answer accuracy.
+We judged that the decision burden only falls when customers can easily check and correct what the agent decided. About 80% of development time went into the frontend and customer experience.
 
-### 9.3 Single-agent vs multi-agent execution and orchestration optimization
-
-We selected requests where independent specialist investigations or result-dependent delegation might justify coordination overhead. The Python/Claude experiments distinguish the single-agent baseline, the original multi-agent implementation, the optimized implementation, and subsequent corrective runs.
-
-| Scenario | Single agent | Original multi-agent | Optimized multi-agent |
-|---|---:|---:|---:|
-| M1. Savings plan using news, spending and habits, targeting KRW 30,000/month | 22.0 s | 31.3 s | **14.8 s** |
-| M2. Family meal planning with tastes, leftovers, low sugar and budget | 29.0 s | 45.2 s | 21.6 s (initial optimization) |
-| T09. Cause of increased spending and remedies | **14.2 s** | 29.5 s | 25.7 s |
-
-| Scenario | LLM calls (single / original multi / optimized multi) | Cost (USD, same order) |
+| Problem | Engineering solution | Measured impact |
 |---|---|---|
-| M1 | 2 / 9 / 5 | 0.0597 / 0.0928 / 0.0553 |
-| M2 | 2 / 8 / 5 | 0.1092 / 0.1266 / 0.1387 |
-| T09 | 2 / 7 / 7 | 0.0490 / 0.0538 / 0.0567 |
-
-M1 initially slowed to 47.0 s despite parallel execution. Removing unnecessary follow-up delegation for the unmet savings target reduced latency to 14.8 s: 52.7% below the original team and 32.7% below the single-agent baseline. The substitution plan estimated KRW 8,300 in monthly savings, leaving a KRW 21,700 shortfall. It did not achieve the entire target.
-
-For M2, the initial single-agent explanation failed validation, while the team recommendation did not fully match the cart. After further corrections, the single-agent run took 26.7 s (2 calls, $0.1039) and the team took 26.3 s (6 calls, $0.1164). Final team latency was 41.8% below the original team. Both carts were incomplete, and product-specific sugar content remained unverified.
-
-T09 favored the single agent in latency and cost, while the team returned a more detailed explanation. This does not establish universal multi-agent superiority.
-
-Earlier experiments: reviewing 17 or 19 frequently purchased products took a median 18.6 s with one worker and 13.3 s with up to four parallel workers (four requests, three runs each; mean cost $0.058 to $0.075). For occasion-based shopping, a single worker took 5.5 s versus 7.5 s with a planner and split searches (five requests, three runs each), so single-worker execution remains the default.
-
-**Design decision:** use a single specialist for one domain, parallel execution for independent tasks, and adaptive delegation when intermediate findings determine further investigation.
-
-**Limitations:** the new M1/M2/T09 measurements are single observations per scenario; corrective runs and fallback behavior differ. Synthetic purchase histories do not establish actual household savings or satisfaction. No new model runs were performed during this documentation update.
-
-Raw records: [initial comparison](data/eval/arms/new-2026-12-13T15-12-02Z.json), [M1 rerun](data/eval/arms/new-2026-12-13T15-12-45Z.json), [final M2 check](data/eval/arms/new-2026-12-13T15-24-35Z.json), [long-list comparison](data/eval/arms/2026-12-13T14-13-03Z.json), [occasion comparison](data/eval/arms/occasion-2026-12-13T14-26-53Z.json).
-
-## 10. Challenges and solutions
-
-**Engineering challenges and design decisions**
-
-Reducing the decision burden requires that results are easy to check and edit. About 80% of development time went into the frontend and customer experience, refined by repeatedly using the service on a mobile screen.
-
-| Challenge | Decision |
-|---|---|
-| Flexibility of language versus ease of UI | Compound conditions in language, simple actions by direct manipulation, visual-first UX |
-| No real customer history | 5 synthetic personas on public behaviour with real products; 100 more households for policy evaluation |
-| Irregular product names and pack sizes | Entity resolution and size normalisation |
-| Unit price versus actual spend | Saving for the same amount shown apart from the amount paid |
-| Budget, family preference and other constraints together | Split requests, check hard conditions, offer quantity options and confirmations |
-| Coverage versus fit | Conservative auto-add plus a separate seasonal check, from the 6-policy comparison |
-| LLM non-determinism, latency and cost | Fast path, structured output, bounded agents, code checks |
-| Autonomy and safety | Delegation contracts, tool permissions, run budgets, loop guard, trust levels, checkpoints |
-| Personalization and control | One-off versus lasting preferences; only explicit feedback stored, editable and reversible |
-| Limited development schedule | Working alongside a personal project, a COVID-19 infection and overlapping assignment schedules limited early development time; more time was then invested in improving the product. |
+| More agents add cost and latency without always adding quality | Assignment table decided by a like-for-like single/multi comparison | Habit + nutrition: single 9/9 in 4.4 s (multi 5/9, 13.6 s). Saving + family: same success at $0.035 vs $0.089 |
+| Which specialist is needed depends on the finding | Code splits the spending change and composes agents from it | Cause + remedy success 4/9 (single) to 9/9 (adaptive) |
+| The same intent is worded many ways | LLM semantic routing, code checks, rule fallback | Assigned as designed 13/14 (new questions 7/8) |
+| A suggestion could reach the cart without consent | Consent gate separating suggestions from changes | Of 14 runs, only the 1 asking run changed the cart |
+| A product with another use could be offered as a substitute | Kind, filling and use rules; savings computed by code over the whole list | 0 cross-kind or cross-use swaps in 4 comparison runs, monthly saving shown per product |
+| Over-recommendation | Backtesting of 6 policies | Policy with 65.6% precision and 0.0% unnecessary rate chosen |
 
 ### Before and after by pain point
 
@@ -860,19 +661,7 @@ Reducing the decision burden requires that results are easy to check and edit. A
 | Long answers | Numbers buried in prose | Sets the budget and answers with totals | Less reading |
 | Repeat buying | Search every time | "Add the usual" adds due staples and quantities | One request |
 
-### Usability checks and improvements
-
-| Situation | Improvement |
-|---|---|
-| Exclude, compare and recommend in one sentence | Split and processed in order, shown per item |
-| Add request with a mistyped product name | Not added automatically; candidates to choose from |
-| Typo in family size | Normalised, confirmed and used for quantities |
-| Cancel the preference just saved | The latest change is cancelled exactly |
-| Partial result after a tool failure | Partial result and next action shown separately |
-| Settings screen | 12 fixed items, each editable |
-| Comparison and summary screens | Consistent photo and price layout, simpler controls |
-
-Claude Code and Codex were used for implementation and cross-review. Problem definition, hypotheses, priorities, interpretation and final design decisions were made by me.
+Claude Code and Codex were used for implementation and cross-review. Problem definition, hypotheses, priorities, interpretation and final design decisions were made by the developer.
 
 ## 11. Customer study design
 

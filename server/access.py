@@ -12,7 +12,7 @@ def is_admin(request, token=None):
     return host in LOOPBACK and not request.headers.get('x-forwarded-for')
 
 
-PUBLIC_KEYS = ['type', 'runId', 'step', 'at', 'workerId', 'label', 'attempt', 'latencyMs', 'intent', 'tool', 'taskId', 'status', 'stage', 'accepted', 'dropped', 'model', 'provider']
+PUBLIC_KEYS = ['type', 'runId', 'step', 'at', 'workerId', 'label', 'attempt', 'latencyMs', 'intent', 'tool', 'taskId', 'status', 'stage', 'accepted', 'dropped', 'model', 'provider', 'mode', 'shape', 'changed']
 
 
 def public_event(event):

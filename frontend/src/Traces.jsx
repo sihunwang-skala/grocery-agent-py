@@ -34,7 +34,7 @@ function useRuns(live) {
 }
 
 const TASK_STATE = { pending: '대기', running: '실행 중', succeeded: '완료', failed: '실패', skipped: '건너뜀', reused: '재사용' };
-const OWNER = { router: 'Intent Worker', 'purchase-intelligence': 'Purchase Worker', 'product-price-intelligence': 'Product Worker', 'occasion-planner': 'Planner Worker', 'shopping-scout': 'Scout Worker', 'team-coordinator': 'Coordinator', 'market-researcher': 'Market Worker', 'spending-analyst': 'Spending Worker', 'preference-analyst': 'Preference Worker', 'team-writer': 'Writer Worker', 'family-coordinator': 'Family Worker', 'meal-planner': 'Meal Worker', 'nutrition-analyst': 'Nutrition Worker', code: 'Orchestrator' };
+const OWNER = { router: 'Intent Worker', 'purchase-intelligence': 'Purchase Worker', 'product-price-intelligence': 'Product Worker', 'occasion-planner': 'Planner Worker', 'shopping-scout': 'Scout Worker', 'team-coordinator': 'Coordinator', 'market-researcher': 'Market Worker', 'spending-analyst': 'Spending Worker', 'preference-analyst': 'Preference Worker', 'team-writer': 'Writer Worker', 'family-coordinator': 'Family Worker', 'meal-planner': 'Meal Worker', 'nutrition-analyst': 'Nutrition Worker', 'team-solo': 'Generalist Agent', 'team-coordinator': 'Coordinator', 'team-writer': 'Writer Worker', 'shopping-scout': 'Scout Worker', 'market-researcher': 'Market Worker', 'spending-analyst': 'Spending Worker', 'preference-analyst': 'Preference Worker', 'family-coordinator': 'Family Worker', 'meal-planner': 'Meal Worker', 'nutrition-analyst': 'Nutrition Worker', code: 'Orchestrator' };
 
 function Node({ node, full, total }) {
   if (node.kind === 'plan') {
@@ -124,7 +124,7 @@ export function Overview({ onShow }) {
     ['Total Runs', runs.length], ['Completed', done], ['Partial', partial], ['Failed', runs.filter((r) => r.status === 'failed').length],
     ['Avg. Latency', finished.length ? secs(finished.reduce((s, r) => s + r.latencyMs, 0) / finished.length) : '—'],
     ['Avg. Est. Cost', costs.length ? `$${(costs.reduce((s, c) => s + c, 0) / costs.length).toFixed(4)}` : '—'],
-    ['Task Success', (evaluation?.scenarios ?? []).map((s) => `${s.provider} ${s.passed}/${s.total}`).join(', ') || '—'],
+    ['Task Success', (evaluation?.scenarios ?? []).filter((s) => s.provider === 'openai').map((s) => `${s.provider} ${s.passed}/${s.total}`).join(', ') || '—'],
   ];
   return (
     <>
@@ -146,6 +146,35 @@ export function Overview({ onShow }) {
         </li>
       ))}</ul>
     </>
+  );
+}
+
+// How the orchestrator handled one run: routing, who was composed, how they ran, and what was checked.
+const SHAPES = { why_and_fix: '원인 분석 + 해결책', bulk_compare: '대량 상품 비교', save_with_family: '절약 + 가족', other: '그 밖의 요청' };
+const MODES = { code: 'Deterministic Code', workflow: 'Workflow', single: 'Single Specialist', solo: 'Generalist Single Agent', parallel: 'Parallel Multi-Agent', sequential: 'Sequential Multi-Agent', adaptive: 'Adaptive Multi-Agent' };
+function Orchestration({ events, graph }) {
+  const chosen = events.filter((e) => e.type === 'execution_mode').at(-1);
+  if (!chosen) return null;
+  const delegation = events.find((e) => e.type === 'delegation');
+  const workers = graph.levels.map((level) => level.filter((n) => n.type === 'worker' && n.status !== 'skipped')).filter((level) => level.length);
+  const together = workers.filter((level) => level.length > 1).length;
+  const dropped = events.filter((e) => e.type === 'validation').reduce((sum, e) => sum + (e.dropped ?? 0), 0);
+  const rewrites = events.filter((e) => e.type === 'plan_revision' && !e.tasks?.length).length;
+  const cart = events.filter((e) => e.type === 'cart').at(-1);
+  // One task may be split over several instances of the same worker.
+  const withCount = (n) => { const k = events.filter((e) => e.type === 'worker_start' && e.taskId === n.id && (e.attempt ?? 1) === 1).length; return k > 1 ? `${n.title} ×${k}` : n.title; };
+  return (
+    <section className="panel orchestration">
+      <h3>Orchestration</h3>
+      <table className="evidence"><tbody>
+        <tr><th>Semantic Routing</th><td>{chosen.shape ? SHAPES[chosen.shape] : '규칙 기반 판단'}</td></tr>
+        <tr><th>Execution Strategy</th><td><b>{MODES[chosen.mode] ?? chosen.mode}</b>{chosen.reason && <span className="muted"> {chosen.reason}</span>}</td></tr>
+        <tr><th>Agent Composition</th><td>{workers.length ? workers.map((level) => level.map(withCount).join(' + ')).join(' → ') : '모델 호출 없음'}{together > 0 && <span className="muted"> (+ 는 동시 실행)</span>}</td></tr>
+        {delegation && <tr><th>Conditional Delegation</th><td>{delegation.agents.map((a) => <div key={a.name}>{a.chosen ? '✓' : '✕'} {a.name} <span className="muted">{a.why}</span></div>)}</td></tr>}
+        <tr><th>Validation</th><td>{dropped ? `근거 없는 내용 ${dropped}건 제외` : '제외한 내용 없음'}{rewrites > 0 && `, 다시 작성 ${rewrites}회`}</td></tr>
+        {cart && <tr><th>Consent Gate</th><td>{cart.changed ? '고객이 요청해 장바구니 반영' : '요청이 없어 장바구니는 그대로'}</td></tr>}
+      </tbody></table>
+    </section>
   );
 }
 
@@ -295,6 +324,7 @@ export function Traces({ live, onRun, selected, onSelect }) {
                 <button onClick={() => download(run)}>Export JSON</button>
               </div>}
             </div>
+            <Orchestration events={events} graph={graph} />
             <div className="panel"><h3>Execution Graph</h3><Graph graph={graph} selected={nodeId} onSelect={setNodeId} />
               <p className="legend"><span className="worker">Worker</span><span className="orchestrator">Orchestrator</span><span className="validation">Validation</span><span className="retry">Retry, Fallback</span><span className="failed">Failed</span><span className="skipped">Skipped</span></p>
             </div>

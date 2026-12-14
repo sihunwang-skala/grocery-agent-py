@@ -11,7 +11,7 @@ from contextvars import ContextVar
 from . import env
 from .analytics import estimated_saving, price_change, purchase_pattern, unit_price
 from .jsutil import DAY, now_iso, js_round, parse_ms
-from .kind import different_kind, kind_of, same_kind
+from .kind import different_kind, kind_of, other_filling, other_use, same_kind
 from .package_size import normalize_packages
 
 DATA = env.ROOT / 'data'
@@ -378,7 +378,7 @@ def substitutes(session_id, user_id, product_id):
             continue
         if _rated(fb, p['id'], 'quality') or (_rated(fb, original['id'], 'too_much') and not p['packageSize'] <= original['packageSize']):
             continue
-        if not (p['packageSize'] <= limit and not different_kind(original['name'], p['name']) and is_allowed(p, fb)):
+        if not (p['packageSize'] <= limit and not different_kind(original['name'], p['name']) and not other_filling(original['name'], p['name']) and not other_use(original['name'], p['name']) and is_allowed(p, fb)):
             continue
         if not unit_price(p['price'], p['packageSize']) < unit_price(original['price'], original['packageSize']):
             continue
