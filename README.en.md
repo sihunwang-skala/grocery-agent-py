@@ -644,6 +644,15 @@ flowchart TB
 
 ### 8.10 Responsibilities and recovery
 
+Runtime controls are enforced by code rather than relying on model instructions.
+
+| Control | Implementation |
+|---|---|
+| Execution budget | Default: 6 worker calls, 30 tool calls, 90 s per worker, 240 s per run, 600,000 tokens and $0.50 estimated cost; separate limits for bulk and specialist runs |
+| Trust boundary | Repeated permission violations downgrade the run to suggestion-only; the tool boundary checks trust on every call |
+| Context and recovery | Context Budget preserves essential preferences and constraints; successful worker checkpoints support bounded recovery |
+| Observability and privacy | JSONL execution history, explicit terminal states (completed, partial, failed, needs_input), end reason and next action; number-pattern masking for sensitive customer input |
+
 Code owns cycles, unit prices, budgets, totals, permissions, limits and cart changes; agents own meaning, compound conditions, lookups and substitute judgment; the customer confirms stock and buys. Limits, repeated-call blocking, bounded retries, partial results, checkpoint resume, a de-duplicating price event queue and administrator controls are supported.
 
 ## 9. Experiments and verification
@@ -672,7 +681,7 @@ To balance recommendation coverage against unnecessary purchases, six policies u
 
 ### 9.2 Execution strategy comparison
 
-**Research question:** Does specialist collaboration improve quality enough to justify its additional latency and cost? The experiment informs execution strategy selection. The controlled comparison was conducted on a separate JavaScript implementation sharing the same routing design, tools and data; Python routing verification is reported separately.
+**Research question:** Does specialist collaboration improve quality enough to justify its additional latency and cost? The experiment informs the OpenAI execution policy; the Claude SDK remains the default runtime, but this comparison does not establish the same performance for Claude. The controlled comparison was conducted on a separate JavaScript implementation sharing the same routing design, tools and data; Python routing verification is reported separately.
 
 | Design element | Condition |
 |---|---|

@@ -690,6 +690,15 @@ flowchart TB
 
 ### 8.10 책임 분담, 판단 정책, 실행 복구
 
+모델 지시문에 의존하지 않고 코드에서 실행 범위를 통제합니다.
+
+| 실행 제어 | 구현 |
+|---|---|
+| Execution Budget | 기본 Worker 6회, Tool 30회, Worker당 90초, 실행당 240초, Token 600,000개, 추정 비용 $0.50 상한. 대량 비교와 전문 팀은 별도 상한 적용 |
+| Trust Boundary | 권한 위반이 반복되면 제안 전용으로 신뢰 수준을 낮추고 Tool 호출 시마다 권한 확인 |
+| Context 및 복구 | Context Budget으로 필수 선호와 제약을 보존하고, 성공한 Worker의 Checkpoint를 활용하여 제한적으로 재개 |
+| Observability 및 Privacy | JSONL 실행 기록, 종료 상태(completed, partial, failed, needs_input), 종료 사유와 후속 행동 구분, 고객 입력의 민감 번호 형태 마스킹 |
+
 - **코드:** 구매 간격, 단위 가격, 예산, 합계, Tool 권한, 실행 상한, 장바구니 변경
 - **Agent:** 뜻 해석, 복합 조건, 필요한 정보 조회, 대체 상품 판단
 - **고객:** 실제 재고 확인, 모호한 조건 확정, 최종 구매 결정
@@ -724,7 +733,7 @@ flowchart TB
 
 ### 9.2 Execution Strategy 비교 실험
 
-**Research Question:** 복합 구매 판단에 전문 Agent의 협업이 실제로 필요한가, 아니면 하나의 Agent가 동일한 도구를 사용하는 편이 더 효율적인가? Agent 수 자체가 아니라 Task 특성에 따른 품질, 비용, 응답 시간의 Trade-off를 확인하여 Orchestrator의 배정 정책을 결정하는 것이 목적입니다. 비교 실험은 동일 설계, 데이터 및 도구를 공유하는 별도의 JavaScript 구현에서 수행했으며 Python의 Routing 검증과 구분합니다.
+**Research Question:** 복합 구매 판단에 전문 Agent의 협업이 실제로 필요한가, 아니면 하나의 Agent가 동일한 도구를 사용하는 편이 더 효율적인가? Agent 수 자체가 아니라 Task 특성에 따른 품질, 비용, 응답 시간의 Trade-off를 확인하여 Orchestrator의 배정 정책을 결정하는 것이 목적입니다. 비교 실험은 동일 설계, 데이터 및 도구를 공유하는 별도의 JavaScript 구현에서 수행했으며 Python의 Routing 검증과 구분합니다. 실행 정책의 실험 근거는 OpenAI에 한정되며 Claude SDK는 기본 Runtime으로 지원합니다.
 
 | 설계 요소 | 실험 조건 |
 |---|---|
