@@ -388,10 +388,8 @@ def run_talk(sessionId, userId, message, command, cart=None, context=None):
             return done(f'앞으로 {days}일 안에 살 때가 되는 상품은 없어요.{tail}')
         hint = ' 지금 살 때인 것은 "평소 먹던 거 담아줘"로 담을 수 있어요.' if any(p['due'] and p['productId'] not in listed for p in coming) else ''
         lead = f'앞으로 {days}일 안에 살 때가 되는 상품이에요.'
-        if asked:    # a yes-or-no question gets the yes or no first
-            first_left = coming[0]['left']
-            lead = (f'네, {asked}은 살 때가 됐어요.' if coming[0]['due'] or first_left <= 0
-                    else f'네, {first_left}일쯤 뒤면 살 때예요.' if first_left <= days else f'아직은 아니에요. {first_left}일쯤 남았어요.')
+        if asked:
+            lead = f'{asked} 구매 주기로 보면 이래요.'
         state['showing'] = [{**_showing(p['productId']), 'note': f"{p['expectedIntervalDays']}일마다, {p['daysSinceLast']}일 전 구매", 'adjustable': True} for p in coming]
         return done(f"{lead}\n구매 기록으로 추정한 거예요.{hint}")
 

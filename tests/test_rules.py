@@ -49,3 +49,8 @@ def test_a_clearance_listing_is_not_offered_as_a_substitute():
     for p in store.patterns(USER):
         for s in store.substitutes('rules-clearance', USER, p['productId']):
             assert '소비기한' not in s['name']
+
+
+async def test_when_a_product_runs_out_is_answered_in_the_same_words_as_the_list():
+    result = await run_request('rules-soon', USER, '비비고 왕만두 곧 떨어질까?', cart=CART, runtime=silent)
+    assert result['answer'].startswith('만두 구매 주기로 보면 이래요.')
