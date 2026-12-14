@@ -412,7 +412,11 @@ Names, sizes and units differ between the two sources, so matches are typed and 
 
 ## 8. AI agent design
 
-**Not every request goes to a model, and multi-agent execution is not the default.** Code owns arithmetic that must be exact and repeatable; agents own meaning and compound judgment. A custom orchestrator picks an execution strategy per question type and controls the run.
+**Task-aware, Model-aware Hybrid Orchestration**
+
+The custom orchestrator is designed to achieve reliable task completion while avoiding unnecessary model calls, latency and cost. Deterministic code handles reproducible calculations and controls; agents handle semantic interpretation and complex judgment. Controlled experiments inform the execution policy rather than assuming that more agents are always better.
+
+A semantic router selects among five execution modes (six paths including specialist and generalist single-agent execution). For collaborative tasks, the orchestrator composes only the needed roles from a pool of 13 agent/LLM roles, including seven specialists. Adaptive execution uses intermediate findings to conditionally delegate follow-up work; parallel execution partitions independent work. A dependency-aware scheduler, scoped tools, execution budgets, validation and consent gates control the run, and execution traces make its decisions observable.
 
 ### 8.1 Architecture
 

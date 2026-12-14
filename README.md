@@ -452,7 +452,11 @@ CJ더마켓과 참가격은 상품명, 용량 및 규격 표기 방식이 다릅
 
 ## 8. AI Agent 설계
 
-**모든 요청을 LLM에 넘기지 않고, Multi-Agent를 무조건 쓰지 않습니다.** 정확성과 재현성이 중요한 계산은 코드가, 뜻 해석과 복합 구매 판단은 Agent가 맡습니다. Custom Orchestrator가 질문 유형별로 실행 방식을 고르고 실행 전체를 통제합니다.
+**Task-aware, Model-aware Hybrid Orchestration**
+
+목표는 고객 요청의 처리 품질을 확보하면서 불필요한 모델 호출, 응답 지연과 비용을 줄이는 것입니다. 재현성이 필요한 계산과 실행 통제는 코드가, 의미 해석과 복합 판단은 Agent가 담당합니다. Multi-Agent를 기본값으로 두지 않고 비교 실험을 통해 실행 정책을 결정했습니다.
+
+Semantic Router가 질문의 특성과 모델별 정책에 따라 5가지 상위 실행 방식(Single의 두 경로를 구분하면 6가지)을 선택합니다. 협업이 필요한 경우 7개 전문 Agent를 포함한 13개 Agent/LLM 역할 중 필요한 역할만 구성합니다. Adaptive 방식은 중간 결과에 따라 후속 작업을 조건부 위임하고, Parallel 방식은 독립 작업을 분할합니다. Dependency-aware Scheduler, Tool 권한, 실행 예산, Validation 및 Consent Gate로 실행을 통제하며, Execution Trace를 통해 배정 근거와 실행 과정을 확인할 수 있습니다.
 
 ### 8.1 전체 아키텍처
 
