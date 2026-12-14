@@ -160,7 +160,9 @@ export function toGraph(events) {
     const own = events.filter((e) => e.taskId === taskId);
     const worker = own.find((e) => e.type === 'worker_start');
     const status = own.filter((e) => e.type === 'task').at(-1)?.status ?? (own.some((e) => e.type === 'worker_result') ? 'succeeded' : own.some((e) => e.type === 'worker_error') ? 'failed' : worker ? 'running' : 'pending');
-    return { taskId, owner: worker?.workerId ?? ({ analyze: 'router', history: 'purchase-intelligence', offers: 'product-price-intelligence', replan: 'product-price-intelligence' }[taskId] ?? 'code'), dependsOn: [], status };
+    // A step done by code instead of its usual worker is not drawn as that worker.
+    const usual = { analyze: 'router', history: 'purchase-intelligence', offers: 'product-price-intelligence', replan: 'product-price-intelligence' }[taskId] ?? 'code';
+    return { taskId, owner: worker?.workerId ?? (skippedAgents(events).includes(usual) ? 'code' : usual), dependsOn: [], status };
   });
   // Tasks added while running appear in the graph too.
   const revised = [...tasks, ...events.filter((e) => e.type === 'plan_revision').flatMap((e) => e.tasks ?? [])];
