@@ -210,13 +210,13 @@ The same table as the admin console: the 5 most bought items over 24 months. "Ch
 <details>
 <summary>Jeong Mi-kyung</summary>
 
-| Product | Purchases | Median gap | Last bought | Next due | Judgment | Change |
-|---|---:|---:|---|---|---|---:|
-| 행복한콩 국산콩100% 두부 부침용 180g | 73 | 10 d | 4 d ago | in 6 d | Hold | +0.1% |
-| 비비고 포기배추김치 900g | 52 | 14 d | 15 d ago | 1 d overdue | Buy | +25.0% |
-| 고메 크리스피너겟 450g | 52 | 14 d | 11 d ago | in 3 d | Cycle close | +13.6% |
-| CJ 꼬마 돈까스 400g | 52 | 14 d | 9 d ago | in 5 d | Cycle close | +11.2% |
-| 비비고 두부듬뿍 된장찌개 460g | 52 | 14 d | 6 d ago | in 8 d | Hold | -0.1% |
+| Product | Purchases | Median gap (days) | Days since purchase | Days until due | Judgment | Change (%) |
+| --- | ---: | ---: | --- | --- | --- | ---: |
+| 행복한콩 국산콩100% 두부 부침용 180g | 73 | 10 | 4 | 6 | Hold | +0.1 |
+| 비비고 포기배추김치 900g | 52 | 14 | 15 | -1 | Buy | +25.0 |
+| 고메 크리스피너겟 450g | 52 | 14 | 11 | 3 | Cycle close | +13.6 |
+| CJ 꼬마 돈까스 400g | 52 | 14 | 9 | 5 | Cycle close | +11.2 |
+| 비비고 두부듬뿍 된장찌개 460g | 52 | 14 | 6 | 8 | Hold | -0.1 |
 
 Seasonal items: 농심 신라면 120g 20봉, 백설 찹쌀 호떡믹스 400g
 
@@ -225,13 +225,13 @@ Seasonal items: 농심 신라면 120g 20봉, 백설 찹쌀 호떡믹스 400g
 <details>
 <summary>Han Su-jin</summary>
 
-| Product | Purchases | Median gap | Last bought | Next due | Judgment | Change |
-|---|---:|---:|---|---|---|---:|
-| 비비고 수제 진한 고기만두 327g | 104 | 7 d | 7 d ago | today | Buy | +16.4% |
-| 해찬들 물로만 끓여도 깊고진한 차돌 된장찌개 양념 450g | 52 | 14 d | 13 d ago | in 1 d | Buy | +0.0% |
-| 미정당 어묵떡볶이 346g(용기형) | 52 | 14 d | 6 d ago | in 8 d | Hold | +0.1% |
-| CJ 경양식 돈까스 340g | 35 | 21 d | 8 d ago | in 13 d | Hold | +11.1% |
-| 비비고 썰은배추김치 1.8kg | 26 | 28 d | 27 d ago | in 1 d | Buy | +21.9% |
+| Product | Purchases | Median gap (days) | Days since purchase | Days until due | Judgment | Change (%) |
+| --- | ---: | ---: | --- | --- | --- | ---: |
+| 비비고 수제 진한 고기만두 327g | 104 | 7 | 7 | 0 | Buy | +16.4 |
+| 해찬들 물로만 끓여도 깊고진한 차돌 된장찌개 양념 450g | 52 | 14 | 13 | 1 | Buy | +0.0 |
+| 미정당 어묵떡볶이 346g(용기형) | 52 | 14 | 6 | 8 | Hold | +0.1 |
+| CJ 경양식 돈까스 340g | 35 | 21 | 8 | 13 | Hold | +11.1 |
+| 비비고 썰은배추김치 1.8kg | 26 | 28 | 27 | 1 | Buy | +21.9 |
 
 Seasonal items: 미정당 국산쌀 떡국떡 1kg
 
@@ -240,13 +240,13 @@ Seasonal items: 미정당 국산쌀 떡국떡 1kg
 <details>
 <summary>Choi Hye-won</summary>
 
-| Product | Purchases | Median gap | Last bought | Next due | Judgment | Change |
-|---|---:|---:|---|---|---|---:|
-| 햇반컵반 불닭마요덮밥 219g | 73 | 10 d | 5 d ago | in 5 d | Cycle close | +0.1% |
-| 비비고 윤주모 셰프 황태국 200g | 72 | 10 d | 11 d ago | 1 d overdue | Buy | +0.1% |
-| 햇반 스팸김치 볶음밥 220g(용기형) | 61 | 12 d | 7 d ago | in 5 d | Cycle close | +0.1% |
-| CJ 가쓰오우동 933.2g(4인분) | 52 | 14 d | 13 d ago | in 1 d | Buy | +15.0% |
-| 햇반컵반 스팸마요덮밥 219g | 52 | 14 d | 12 d ago | in 2 d | Buy | +0.1% |
+| Product | Purchases | Median gap (days) | Days since purchase | Days until due | Judgment | Change (%) |
+| --- | ---: | ---: | --- | --- | --- | ---: |
+| 햇반컵반 불닭마요덮밥 219g | 73 | 10 | 5 | 5 | Cycle close | +0.1 |
+| 비비고 윤주모 셰프 황태국 200g | 72 | 10 | 11 | -1 | Buy | +0.1 |
+| 햇반 스팸김치 볶음밥 220g(용기형) | 61 | 12 | 7 | 5 | Cycle close | +0.1 |
+| CJ 가쓰오우동 933.2g(4인분) | 52 | 14 | 13 | 1 | Buy | +15.0 |
+| 햇반컵반 스팸마요덮밥 219g | 52 | 14 | 12 | 2 | Buy | +0.1 |
 
 Seasonal items: 햇반 동지팥죽 420g
 
@@ -255,13 +255,13 @@ Seasonal items: 햇반 동지팥죽 420g
 <details>
 <summary>Park Eun-young</summary>
 
-| Product | Purchases | Median gap | Last bought | Next due | Judgment | Change |
-|---|---:|---:|---|---|---|---:|
-| 더건강한 저당 닭가슴살 데리야끼맛 120g | 104 | 7 d | 8 d ago | 1 d overdue | Buy | +19.1% |
-| 매일우유 저지방 1% 200ml 24팩 | 35 | 21 d | 10 d ago | in 11 d | Hold | +0.0% |
-| 크레잇 실속 물만두 1kg | 34 | 21 d | 19 d ago | in 2 d | Buy | +0.0% |
-| 크레잇 생활반찬 넓적 너비아니 1.5kg | 26 | 28 d | 15 d ago | in 13 d | Cycle close | +11.1% |
-| 더건강한 닭가슴살 통살페퍼800g | 24 | 30 d | 28 d ago | in 2 d | Buy | +0.0% |
+| Product | Purchases | Median gap (days) | Days since purchase | Days until due | Judgment | Change (%) |
+| --- | ---: | ---: | --- | --- | --- | ---: |
+| 더건강한 저당 닭가슴살 데리야끼맛 120g | 104 | 7 | 8 | -1 | Buy | +19.1 |
+| 매일우유 저지방 1% 200ml 24팩 | 35 | 21 | 10 | 11 | Hold | +0.0 |
+| 크레잇 실속 물만두 1kg | 34 | 21 | 19 | 2 | Buy | +0.0 |
+| 크레잇 생활반찬 넓적 너비아니 1.5kg | 26 | 28 | 15 | 13 | Cycle close | +11.1 |
+| 더건강한 닭가슴살 통살페퍼800g | 24 | 30 | 28 | 2 | Buy | +0.0 |
 
 Seasonal items: 삼호 부산어묵 골드사각 200g
 
@@ -270,13 +270,13 @@ Seasonal items: 삼호 부산어묵 골드사각 200g
 <details>
 <summary>Yoon Seo-young</summary>
 
-| Product | Purchases | Median gap | Last bought | Next due | Judgment | Change |
-|---|---:|---:|---|---|---|---:|
-| 더건강한 닭가슴살 소시지 청양고추 80g | 104 | 7 d | 8 d ago | 1 d overdue | Buy | +17.6% |
-| 행복한콩 국산콩 순두부 330g | 104 | 7 d | 4 d ago | in 3 d | Cycle close | -0.1% |
-| 행복한콩 국산콩100% 두부 찌개용 180g | 73 | 10 d | 8 d ago | in 2 d | Buy | +0.1% |
-| 행복한콩 국산콩100% 두부 부침용 180g | 73 | 10 d | 6 d ago | in 4 d | Cycle close | +0.1% |
-| 맥스봉 빅소시지 150g | 73 | 10 d | 4 d ago | in 6 d | Hold | -0.2% |
+| Product | Purchases | Median gap (days) | Days since purchase | Days until due | Judgment | Change (%) |
+| --- | ---: | ---: | --- | --- | --- | ---: |
+| 더건강한 닭가슴살 소시지 청양고추 80g | 104 | 7 | 8 | -1 | Buy | +17.6 |
+| 행복한콩 국산콩 순두부 330g | 104 | 7 | 4 | 3 | Cycle close | -0.1 |
+| 행복한콩 국산콩100% 두부 찌개용 180g | 73 | 10 | 8 | 2 | Buy | +0.1 |
+| 행복한콩 국산콩100% 두부 부침용 180g | 73 | 10 | 6 | 4 | Cycle close | +0.1 |
+| 맥스봉 빅소시지 150g | 73 | 10 | 4 | 6 | Hold | -0.2 |
 
 Seasonal items: 칸쵸 단팥 호빵 372g, 4입 4개
 
@@ -391,13 +391,13 @@ Results reflect the demo customer's history and list state at the time.
 
 Names, sizes and units differ between the two sources, so matches are typed and each type has its own comparison scope.
 
-| Match type | Products | Share | Use |
-|---|---:|---:|---|
-| Identical product | 32 | 1.3% | Direct price comparison |
-| Same product, different size | 109 | 4.4% | Unit price comparison |
-| Similar product | 402 | 16.3% | Market price as reference |
-| Unmatched | 1,924 | 78.0% | Crawled price only |
-| **Total** | **2,467** | **100%** | |
+| Match type | Products | Share (%) | Use |
+| --- | ---: | ---: | --- |
+| Identical product | 32 | 1.3 | Direct price comparison |
+| Same product, different size | 109 | 4.4 | Unit price comparison |
+| Similar product | 402 | 16.3 | Market price as reference |
+| Unmatched | 1,924 | 78.0 | Crawled price only |
+| **Total** | **2,467** | **100** |  |
 
 **Reliability of comparison comes before match count.** The match rate is 22.0%; unmatched products are never given external prices. Match rate is different from matching accuracy, which needs a labelled set.
 
@@ -453,21 +453,21 @@ One worker definition runs on the **Claude Agent SDK (default)** or the OpenAI R
 
 ### 8.2 Agents: 13 roles and tool permissions
 
-| # | Role | Responsibility | Tools | Model |
-|---:|---|---|---|---|
-| 1 | Intent (semantic router) | Intent, question type, purchase conditions | none | gpt-6-luna |
-| 2 | Purchase | Repurchase candidates and patterns | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` | gpt-6-luna |
-| 3 | Product | Products, price comparison, substitutes | `get_product_offer`, `search_products`, `get_price_history`, `find_substitutes` | gpt-6.1-terra |
-| 4 | Market researcher | Stored articles, observed and surveyed prices | `read_news`, `get_price_changes`, `get_survey_price` | gpt-6-luna |
-| 5 | Spending analyst | Splits spending change into price, quantity, items | `get_monthly_spending`, `compare_spending` | gpt-6-luna |
-| 6 | Preference analyst | Habit changes and saved preferences | `get_habits`, `get_saved_preferences` | gpt-6-luna |
-| 7 | Family coordinator | Household conditions | `get_habits`, `get_saved_preferences`, `search_products` | gpt-6-luna |
-| 8 | Meal planner | Leftovers and meals | `get_probably_at_home`, `search_products` | gpt-6-luna |
-| 9 | Nutrition analyst | Nutrition references | `get_nutrition`, `search_products` | gpt-6-luna |
-| 10 | Shopping scout | Product search and fit of alternatives | `search_products` | gpt-6.1-terra |
-| 11 | Coordinator | Chooses specialists and follow-ups | none | gpt-6.1-terra |
-| 12 | Synthesizer (writer) | Writes from validated findings | none | gpt-6.1-terra |
-| 13 | Generalist | One agent reads and judges several areas | all specialist lookups (10) | gpt-6.1-terra |
+| # | Role | Responsibility | Tools | GPT model |
+| ---: | --- | --- | --- | --- |
+| 1 | Intent (semantic router) | Intent, question type, purchase conditions | none | 6-luna |
+| 2 | Purchase | Repurchase candidates and patterns | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` | 6-luna |
+| 3 | Product | Products, price comparison, substitutes | `get_product_offer`, `search_products`, `get_price_history`, `find_substitutes` | 6.1-terra |
+| 4 | Market researcher | Stored articles, observed and surveyed prices | `read_news`, `get_price_changes`, `get_survey_price` | 6-luna |
+| 5 | Spending analyst | Splits spending change into price, quantity, items | `get_monthly_spending`, `compare_spending` | 6-luna |
+| 6 | Preference analyst | Habit changes and saved preferences | `get_habits`, `get_saved_preferences` | 6-luna |
+| 7 | Family coordinator | Household conditions | `get_habits`, `get_saved_preferences`, `search_products` | 6-luna |
+| 8 | Meal planner | Leftovers and meals | `get_probably_at_home`, `search_products` | 6-luna |
+| 9 | Nutrition analyst | Nutrition references | `get_nutrition`, `search_products` | 6-luna |
+| 10 | Shopping scout | Product search and fit of alternatives | `search_products` | 6.1-terra |
+| 11 | Coordinator | Chooses specialists and follow-ups | none | 6.1-terra |
+| 12 | Synthesizer (writer) | Writes from validated findings | none | 6.1-terra |
+| 13 | Generalist | One agent reads and judges several areas | all specialist lookups (10) | 6.1-terra |
 
 Parallel instances are not counted as roles. [contracts.py](server/orchestrator/contracts.py) checks tool permissions at handoff and at every call.
 
@@ -599,11 +599,11 @@ sequenceDiagram
 
 Live OpenAI runs; the same structure is visible in the console's example records.
 
-| Strategy | Request | Composition | Time | Cost |
-|---|---|---|---:|---:|
-| Adaptive | "Why did we spend more, and how can we cut it?" | Intent, then Spending + Preference together, Shopping scout, Writer | 15.2 s | $0.063 |
-| Parallel | "Compare everything we usually buy." | Intent, Purchase, Product ×4 together, code validation | 18.5 s | $0.186 |
-| Generalist | "Keep what my husband likes and spend KRW 30,000 less." | Intent, Generalist with one rewrite after the answer check | 23.3 s | $0.074 |
+| Strategy | Request | Composition | Time (s) | Cost (USD) |
+| --- | --- | --- | ---: | ---: |
+| Adaptive | "Why did we spend more, and how can we cut it?" | Intent, then Spending + Preference together, Shopping scout, Writer | 15.2 | 0.063 |
+| Parallel | "Compare everything we usually buy." | Intent, Purchase, Product ×4 together, code validation | 18.5 | 0.186 |
+| Generalist | "Keep what my husband likes and spend KRW 30,000 less." | Intent, Generalist with one rewrite after the answer check | 23.3 | 0.074 |
 
 ### 8.8 Memory and context
 
@@ -668,14 +668,14 @@ Code owns cycles, unit prices, budgets, totals, permissions, limits and cart cha
 
 To balance recommendation coverage against unnecessary purchases, six policies used only the history available at each evaluation point to predict up to five products bought in the following 14 days.
 
-| Policy | Precision | Recall | NDCG | Unnecessary rate | Seasonal recall |
-|---|---:|---:|---:|---:|---:|
-| A. Last purchase and overall median interval | 57.4% | 40.6% | 0.484 | 0.4% | 43.3% |
-| B. Frequency, last 90 days | 61.1% | **68.0%** | **0.749** | 23.2% | 13.5% |
-| C. Frequency, all time | 58.0% | 64.8% | 0.716 | 17.1% | 5.8% |
-| D. Current app (cycle, quantity, stopped-buying estimate) | **65.6%** | 34.9% | 0.460 | **0.0%** | 40.4% |
-| E. D + same season last year | 62.1% | 35.6% | 0.465 | 1.2% | **90.4%** |
-| F. D + similar households | 33.1% | 34.9% | 0.460 | 0.0% | 40.4% |
+| Policy | Precision (%) | Recall (%) | NDCG | Unnecessary rate (%) | Seasonal recall (%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A. Last purchase and overall median interval | 57.4 | 40.6 | 0.484 | 0.4 | 43.3 |
+| B. Frequency, last 90 days | 61.1 | **68.0** | **0.749** | 23.2 | 13.5 |
+| C. Frequency, all time | 58.0 | 64.8 | 0.716 | 17.1 | 5.8 |
+| D. Current app (cycle, quantity, stopped-buying estimate) | **65.6** | 34.9 | 0.460 | **0.0** | 40.4 |
+| E. D + same season last year | 62.1 | 35.6 | 0.465 | 1.2 | **90.4** |
+| F. D + similar households | 33.1 | 34.9 | 0.460 | 0.0 | 40.4 |
 
 **Design decision:** use D as the default policy, present seasonal items separately for confirmation, and use similar-household information for exploration. The dataset is synthetic; the unnecessary rate is a proxy metric.
 
@@ -695,12 +695,12 @@ To balance recommendation coverage against unnecessary purchases, six policies u
 
 A run passes when all required items and constraints are satisfied without factual errors. Savings totals were made available to both arms and affected cases rerun.
 
-| Question type | Success (single / multi) | Completion | Median latency | Mean cost | Choice |
-|---|---|---|---|---|---|
-| Habit + nutrition | **9/9** / 5/9 | 100% / 94% | **4.4 s** / 13.6 s | $0.037 / $0.034 | Single |
-| Saving + family | 3/9 / 3/9 | 67% / 67% | **7.0 s** / 14.6 s | **$0.035** / $0.089 | Single |
-| News + habit + saving | 8/9 / **9/9** | 97% / 100% | **5.8 s** / 12.3 s | $0.037 / $0.049 | Single |
-| Cause + remedy | 4/9 / **9/9** | 81% / 100% | 4.8 s / 7.3 s | $0.024 / $0.044 | **Multi (adaptive)** |
+| Question type | Success (single / multi) | Completion (%) | Median latency (s) | Mean cost (USD) | Choice |
+| --- | --- | --- | --- | --- | --- |
+| Habit + nutrition | **9/9** / 5/9 | 100 / 94 | **4.4** / 13.6 | 0.037 / 0.034 | Single |
+| Saving + family | 3/9 / 3/9 | 67 / 67 | **7.0** / 14.6 | **0.035** / 0.089 | Single |
+| News + habit + saving | 8/9 / **9/9** | 97 / 100 | **5.8** / 12.3 | 0.037 / 0.049 | Single |
+| Cause + remedy | 4/9 / **9/9** | 81 / 100 | 4.8 / 7.3 | 0.024 / 0.044 | **Multi (adaptive)** |
 
 **Design decision:** Use adaptive multi-agent execution when the cause determines the next action, parallel execution for independent product comparisons, and a generalist single agent for other compound requests.
 
@@ -712,14 +712,14 @@ The separate 18-run bulk comparison showed reduced latency, but neither arm met 
 
 To verify that the policy is applied in actual execution, each question ran once on the Python server with OpenAI: 6 earlier check questions and 8 previously unused questions. These results precede a later UI-review fix and measure routing rather than overall answer success.
 
-| Question type | Runs | Assigned as designed | Median latency | Mean cost |
-|---|---:|---:|---:|---:|
-| Many-product comparison (parallel) | 4 | 4/4 | 28.0 s | $0.196 |
-| Cause + remedy (adaptive) | 2 | 2/2 | 11.6 s | $0.071 |
-| Saving + family, news + saving, other compound (generalist) | 5 | 5/5 | 9.4 s | $0.059 |
-| One specialist area | 1 | 1/1 | 8.1 s | $0.041 |
-| Prepare list, when-to-buy question | 2 | 1/2 | 11.1 s | $0.074 |
-| **Total** | **14** | **13/14** | | |
+| Question type | Runs | Assigned as designed | Median latency (s) | Mean cost (USD) |
+| --- | ---: | ---: | ---: | ---: |
+| Many-product comparison (parallel) | 4 | 4/4 | 28.0 | 0.196 |
+| Cause + remedy (adaptive) | 2 | 2/2 | 11.6 | 0.071 |
+| Saving + family, news + saving, other compound (generalist) | 5 | 5/5 | 9.4 | 0.059 |
+| One specialist area | 1 | 1/1 | 8.1 | 0.041 |
+| Prepare list, when-to-buy question | 2 | 1/2 | 11.1 | 0.074 |
+| **Total** | **14** | **13/14** |  |  |
 
 The cart changed only for the request to prepare the list. The checks cover strategy assignment and cart behaviour. Questions: [routing-new-v2](data/eval/routing-new-v2.json), [routing-new-v1](data/eval/routing-new-v1.json)
 
@@ -727,14 +727,14 @@ The cart changed only for the request to prepare the list. The checks cover stra
 
 Reference performance for 66 supported requests (not independently measured on this runtime).
 
-| Execution Strategy | Representative tasks | Requests | Median latency | P90 | Mean LLM calls | Mean estimated cost |
-|---|---|---:|---:|---:|---:|---:|
-| Deterministic Code | Price lookup, add/remove products, spending lookup | 32 | **Under 0.1 s** | 1.4 s | 0.1 | Under $0.0001 |
-| Workflow | Grocery planning, budget constraints | 12 | 12.7 s | 18.0 s | 4.9 | $0.0083 |
-| Single Specialist | Nutrition comparison, meals from available ingredients, occasion-based shopping | 8 | 5.6 s | 7.1 s | 2.6 | $0.0024 |
-| Generalist Single Agent | Family-aware meals, decisions combining news and spending | 8 | 8.1 s | 20.2 s | 2.4 | $0.0082 |
-| Parallel Multi-Agent | Bulk product comparison | 2 | 22.9 s | 23.8 s | 11.5 | $0.0312 |
-| Adaptive Multi-Agent | Spending cause analysis and remedies | 4 | 7.5 s | 13.0 s | 3.3 | $0.0025 |
+| Execution Strategy | Representative tasks | Requests | Median latency (s) | P90 (s) | Mean LLM calls | Mean cost (USD) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Deterministic Code | Price lookup, add/remove products, spending lookup | 32 | **&lt;0.1** | 1.4 | 0.1 | &lt;0.0001 |
+| Workflow | Grocery planning, budget constraints | 12 | 12.7 | 18.0 | 4.9 | 0.0083 |
+| Single Specialist | Nutrition comparison, meals from available ingredients, occasion-based shopping | 8 | 5.6 | 7.1 | 2.6 | 0.0024 |
+| Generalist Single Agent | Family-aware meals, decisions combining news and spending | 8 | 8.1 | 20.2 | 2.4 | 0.0082 |
+| Parallel Multi-Agent | Bulk product comparison | 2 | 22.9 | 23.8 | 11.5 | 0.0312 |
+| Adaptive Multi-Agent | Spending cause analysis and remedies | 4 | 7.5 | 13.0 | 3.3 | 0.0025 |
 
 **Design effect:** Deterministic tasks use code-first execution; agents are invoked only when judgment is required.
 
