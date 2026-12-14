@@ -34,9 +34,9 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 | 요구사항 | 구현 | 확인할&nbsp;곳 |
 |---|---|---|
 | Run all components on one computer | FastAPI 서버 하나가 API와 React 화면을 함께 제공합니다. 데이터는 로컬 파일이며 외부 호출은 모델 API가 중심입니다 | `server/app.py`, [13장](#13-설치-및-실행-방법) |
-| Build the orchestration layer from scratch | 작업 계획, DAG 스케줄러, 위임 계약, 도구 권한, 실행 상한, 검증, 재계획을 직접 구현했습니다. 에이전트 프레임워크를 쓰지 않았습니다 | `server/orchestrator/`, [8장](#8-ai-agent-설계) |
+| Build the orchestration layer from scratch | 작업 계획, DAG 스케줄러, 위임 계약, 도구 권한, 실행 상한, 검증, 재계획을 직접 구현했습니다. Orchestration Layer는 외부 오케스트레이션 프레임워크에 의존하지 않으며 Worker 실행에는 Claude Agent SDK를 사용합니다 | `server/orchestrator/`, [1장](#1-ai-agent-및-orchestration-설계) |
 | Build at least two workers with the Claude Agent SDK | 요청 분석, 구매 패턴, 상품 및 가격의 3개 워커를 Claude Agent SDK로 실행합니다. 기본 실행 방식입니다 | `server/workers.py`, `server/adapters/claude_adapter.py` |
-| Complete at least one workflow with three or more steps and two or more workers | "이번 주 장보기 준비해 줘" 한 번에 계획 → 구매 패턴 워커와 상품 및 가격 워커 동시 실행 → 검증(필요 시 재계획)이 이어집니다. 조건을 말로 덧붙인 요청은 요청 분석 워커가 먼저 읽습니다 | [8.6](#86-dependency-aware-scheduling과-parallel-execution), [8.7](#87-실제-실행-사례) |
+| Complete at least one workflow with three or more steps and two or more workers | "이번 주 장보기 준비해 줘" 한 번에 계획 → 구매 패턴 워커와 상품 및 가격 워커 동시 실행 → 검증(필요 시 재계획)이 이어집니다. 조건을 말로 덧붙인 요청은 요청 분석 워커가 먼저 읽습니다 | [1.6](#16-dependency-aware-scheduling과-parallel-execution), [1.7](#17-실제-실행-사례) |
 | Provide visibility into the orchestration process and outcome | 대화 화면은 진행 단계를 보여 주고, 관리자 콘솔은 작업 계획, 워커 간 전달, 도구 호출, 재시도, 사용량을 보여 줍니다. 결과에는 담은 이유와 보류 이유가 붙습니다 | http://localhost:8787/admin#traces |
 | Include a chat interface | 요청을 보내고 결과를 상품 카드로 확인하는 대화 화면입니다 | http://localhost:8787/, `frontend/` |
 | Source code | Python 서버와 React 화면 전체 | `server/`, `frontend/`, `tests/` |
@@ -44,11 +44,367 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 
 ### 목차
 
-[시장 분석](#1-시장-분석-및-카테고리-선정-근거) | [Pain Points](#2-고객-및-personal-ai-agent-문제-15-pain-points) | [타깃 고객](#3-타깃-고객-및-페르소나) | [제품 설계](#4-제품-설계-및-차별점) | [핵심 기능](#5-핵심-기능-및-66가지-장보기-아이디어) | [서비스 시나리오](#6-대표-서비스-시나리오)
+1. [AI Agent 및 Orchestration 설계](#1-ai-agent-및-orchestration-설계)
+2. [실험 및 검증 결과](#2-실험-및-검증-결과)
+3. [시장 분석 및 카테고리 선정 근거](#3-시장-분석-및-카테고리-선정-근거)
+4. [고객 및 Personal AI Agent 문제: 15 Pain Points](#4-고객-및-personal-ai-agent-문제-15-pain-points)
+5. [타깃 고객 및 페르소나](#5-타깃-고객-및-페르소나)
+6. [제품 설계 및 차별점](#6-제품-설계-및-차별점)
+7. [핵심 기능 및 66가지 장보기 아이디어](#7-핵심-기능-및-66가지-장보기-아이디어)
+8. [대표 서비스 시나리오](#8-대표-서비스-시나리오)
+9. [데이터 확보 및 활용 전략](#9-데이터-확보-및-활용-전략)
+10. [기술적 문제 해결과 성과](#10-기술적-문제-해결과-성과)
+11. [실제 고객 대상 실험 설계](#11-실제-고객-대상-실험-설계)
+12. [향후 발전 방향](#12-향후-발전-방향)
+13. [설치 및 실행 방법](#13-설치-및-실행-방법)
+14. [프로젝트 상세 문서](#14-프로젝트-상세-문서)
 
-[데이터](#7-데이터-확보-및-활용-전략) | [AI Agent 설계](#8-ai-agent-설계) | [실험 및 검증](#9-실험-및-검증-결과) | [문제 해결과 성과](#10-기술적-문제-해결과-성과) | [고객 검증](#11-실제-고객-대상-실험-설계) | [향후 방향](#12-향후-발전-방향) | [설치 및 실행](#13-설치-및-실행-방법) | [상세 문서](#14-프로젝트-상세-문서)
+## 1. AI Agent 및 Orchestration 설계
 
-## 1. 시장 분석 및 카테고리 선정 근거
+**Task-aware, Model-aware Hybrid Orchestration**
+
+목표는 고객 요청의 처리 품질을 확보하면서 불필요한 모델 호출, 응답 지연과 비용을 줄이는 것입니다. 재현성이 필요한 계산과 실행 통제는 코드가, 의미 해석과 복합 판단은 Agent가 담당합니다. Multi-Agent를 기본값으로 두지 않고 비교 실험을 통해 실행 정책을 결정했습니다.
+
+Semantic Router가 질문의 특성과 모델별 정책에 따라 5가지 상위 실행 방식(Single의 두 경로를 구분하면 6가지)을 선택합니다. 협업이 필요한 경우 7개 전문 Agent를 포함한 13개 Agent/LLM 역할 중 필요한 역할만 구성합니다. Adaptive 방식은 중간 결과에 따라 후속 작업을 조건부 위임하고, Parallel 방식은 독립 작업을 분할합니다. Dependency-aware Scheduler, Tool 권한, 실행 예산, Validation 및 Consent Gate로 실행을 통제하며, Execution Trace를 통해 배정 근거와 실행 과정을 확인할 수 있습니다.
+
+### 1.1 전체 아키텍처
+
+```mermaid
+flowchart TB
+  UI["React UI<br/>Admin Console"] --> API["FastAPI / SSE"]
+  API --> SR["Semantic Router"]
+  subgraph ORC["Custom Orchestrator"]
+    SR --> SEL["Strategy<br/>Selector"]
+    SEL --> SCH["Planner<br/>DAG Scheduler"]
+    SCH --> VAL["Validation"]
+    VAL --> GATE["Consent Gate"]
+  end
+  SCH --> CODE["Deterministic Code"]
+  SCH --> WF["Workflow"]
+  SCH --> ONE["Single Agent"]
+  SCH --> PAR["Parallel Multi-Agent"]
+  SCH --> ADA["Adaptive Multi-Agent"]
+  WF --> POOL["13개 Agent/LLM 역할"]
+  ONE --> POOL
+  PAR --> POOL
+  ADA --> POOL
+  POOL --> TOOL["Scoped Tools"]
+  TOOL --> DATA[("구매 이력 / Memory<br/>상품 / 참고 데이터")]
+  POOL --> R["Runtime<br/>Adapter"]
+  R --> CL["Claude Agent SDK (기본)"]
+  R --> OA["OpenAI Responses API"]
+  GATE --> OUT["답변 / 장바구니"]
+  ORC -.-> TR["Execution Trace"]
+  TR -.-> UI
+```
+
+Worker 정의는 하나이고 Runtime Adapter가 **Claude Agent SDK(기본)** 또는 OpenAI Responses API(`AI_PROVIDER=openai`)로 실행합니다. 아래 모델은 성능을 측정한 OpenAI 설정입니다.
+
+### 1.2 Agent 구성: 13개 역할과 Tool 권한
+
+| # | 역할 | 책임 | Tool&nbsp;권한 | 모델(GPT-6) |
+| ---: | --- | --- | --- | --- |
+| 1 | Intent (Semantic Router) | 의도, 질문 유형, 구매 조건 추출 | 없음 | luna |
+| 2 | Purchase | 재구매 후보와 개인 구매 패턴 | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` | luna |
+| 3 | Product | 상품, 가격 비교, 대체 상품 | `get_product_offer`, `search_products`, `get_price_history`, `find_substitutes` | terra |
+| 4 | Market Researcher | 저장 기사, 관측 가격 변화, 매장 조사 가격 | `read_news`, `get_price_changes`, `get_survey_price` | luna |
+| 5 | Spending Analyst | 지출 변화를 가격, 수량, 품목으로 분해 | `get_monthly_spending`, `compare_spending` | luna |
+| 6 | Preference Analyst | 구매 습관 변화와 저장한 선호 | `get_habits`, `get_saved_preferences` | luna |
+| 7 | Family Coordinator | 가족 조건 조율 | `get_habits`, `get_saved_preferences`, `search_products` | luna |
+| 8 | Meal Planner | 남은 재료 활용과 식단 | `get_probably_at_home`, `search_products` | luna |
+| 9 | Nutrition Analyst | 영양 참고값 비교 | `get_nutrition`, `search_products` | luna |
+| 10 | Shopping Scout | 상품 탐색과 대안 적합성 | `search_products` | terra |
+| 11 | Coordinator | 담당 선택과 후속 Task 제안 | 없음 | terra |
+| 12 | Synthesizer (Writer) | 검증된 조사 결과로 답 작성 | 없음 | terra |
+| 13 | Generalist | 여러 영역을 한 Agent가 조회하고 판단 | 전문 조회 Tool 전체 (10개) | terra |
+
+`luna`: `gpt-6-luna`, `terra`: `gpt-6.1-terra`.
+
+병렬 인스턴스는 별도 역할로 세지 않습니다. Tool 권한은 [contracts.py](server/orchestrator/contracts.py)가 위임 시점과 호출 시점에 각각 확인합니다. Worker 정의: `server/workers.py`, 모델 설정: [server/models.py](server/models.py)
+
+### 1.3 Custom Orchestrator 내부 구조
+
+LangGraph 같은 Agent Framework 없이 직접 구현했습니다.
+
+| 구성&nbsp;요소 | 역할 | 파일 |
+|---|---|---|
+| Router / Strategy | 질문 유형 판정과 실행 방식 선택 | `server/orchestrator/orchestrator.py`, `team.py` |
+| Planner | Task와 의존 관계 구성 | `server/orchestrator/plan.py`, `team.py` |
+| DAG Scheduler | 의존 검사, 동시 실행, 실행 중 Task 추가 | `server/orchestrator/scheduler.py` |
+| Delegation Contract | Task별 입력 형식과 Tool 권한 | `server/orchestrator/contracts.py` |
+| Tool Guard | 범위 확인, 시간 제한, 반복 호출 차단 | `server/orchestrator/execute_tool.py` |
+| Budget / Policy | Worker, Tool 횟수, 시간, 토큰, 비용 상한, 재시도 | `server/orchestrator/policy.py` |
+| Validation | 구매 조건, 숫자, 주장 검증 | `server/orchestrator/validate.py`, `checks.py` |
+| Lifecycle / Trace | 완료, 부분 결과, 승인 필요 상태와 실행 기록 | `server/orchestrator/lifecycle.py` |
+
+### 1.4 Semantic Routing과 Execution Strategy Selection
+
+```mermaid
+flowchart TB
+  Q["고객 요청"] --> R{"규칙으로 끝나는가"}
+  R -->|"조회, 목록 조작"| C["Deterministic Code"]
+  R -->|"아니오"| S["Semantic Router: 뜻으로 질문 유형 판정"]
+  S --> K["코드 확인: 문장과 대조"]
+  K -->|"장보기 준비"| W["Workflow"]
+  K -->|"why_and_fix"| A["Adaptive Multi-Agent"]
+  K -->|"bulk_compare"| P["Parallel Multi-Agent"]
+  K -->|"save_with_family, other"| G["Generalist Single Agent"]
+  K -->|"단일 전문 영역"| O["Single Specialist"]
+```
+
+| 질문&nbsp;유형 | 실행&nbsp;방식 | 배정&nbsp;기준 | 대표&nbsp;요청 |
+|---|---|---|---|
+| 단순 조회, 목록 조작 | Deterministic Code | 정해진 계산과 조작 | 장바구니 총액 알려 줘 |
+| 장보기 준비 | Workflow | 순서와 검증 절차를 미리 정할 수 있음 | 이번 주 장보기 준비해 줘 |
+| `why_and_fix` | Adaptive Multi-Agent | 결과에 따라 필요한 담당이 달라짐 | 왜 더 썼는지 알려 주고 줄일 방법도 찾아 줘 |
+| `bulk_compare` | Parallel Multi-Agent | 상품이 많고 서로 독립적 | 늘 사는 것들 다 비교해 줘 |
+| `save_with_family`, `other` | Generalist Single Agent | 여러 영역이지만 한 번의 판단으로 가능 | 남편 좋아하는 건 두고 3만 원 덜 쓰고 싶어 |
+| 단일 전문 영역 | Single Specialist | 볼 것이 하나 | 라면값 기사 있어? |
+
+질문 유형은 표현이 아니라 뜻으로 판정합니다. 코드는 그 판정을 문장과 대조합니다. 뉴스 관련 걱정과 지출 원인 분석을 구분하고 구매 시점 판단을 대량 비교로 분류하지 않습니다. 배정 기준의 근거는 [2.2](#22-execution-strategy-비교-실험)의 비교 실험입니다.
+
+### 1.5 Dynamic Agent Composition과 Conditional Delegation
+
+원인 분석에서는 담당을 고정하지 않습니다. 코드가 지출 변화를 가격, 수량, 새 품목으로 분해하고 그 결과와 요청 내용으로 최대 4개 Agent를 구성합니다.
+
+```mermaid
+flowchart TB
+  Q["식비 원인 + 해결책"] --> C["코드: 지출 변화 분해"]
+  C -->|"항상"| S["Spending Analyst"]
+  C -->|"가격 영향 1,000원 이상 또는 기사, 물가 언급"| M["Market Researcher"]
+  C -->|"구매량, 새 품목 증가"| P["Preference Analyst"]
+  C -->|"절약 요청"| A["Shopping Scout"]
+  C -->|"가족, 식단, 영양 조건"| F["Family / Meal / Nutrition"]
+  S --> V["근거, 숫자 검사"]
+  M --> V
+  P --> V
+  A --> V
+  F --> V
+  V --> W["Synthesizer"]
+```
+
+선택한 담당과 제외한 담당, 그 이유는 관리자 콘솔의 **Conditional Delegation**에 표시됩니다. 규칙으로 담당을 정할 수 없는 요청은 Coordinator가 고르고, 중간 결과를 본 뒤 후속 Task를 최대 2회까지 추가합니다.
+
+### 1.6 Dependency-aware Scheduling과 Parallel Execution
+
+```mermaid
+flowchart TB
+  subgraph WF["장보기 Workflow"]
+    AN["analyze"] --> HI["history"]
+    AN --> SE["season"]
+    SE --> OF["offers"]
+    HI --> CH["check"]
+    OF --> CH
+    CH -. "조건 위반" .-> RP["replan"] --> RC["recheck"]
+  end
+```
+
+- 실행 전에 중복 ID, 없는 선행 작업, 순환 의존을 검사합니다.
+- 준비된 Task는 동시에 실행합니다. 목록 준비의 `history`와 `offers`가 그 예입니다.
+- 선행 결과가 필요한 담당은 뒤에 시작합니다. 대안 탐색은 취향, 가족, 시장 조사 결과를 받은 뒤 실행합니다.
+- 선행 작업이 실패하면 의존 Task는 `blocked`가 되고, 결과 정리는 확보된 결과로 진행합니다.
+- 실행 중 Task를 추가할 수 있으며 Task 수에 상한이 있습니다.
+
+```mermaid
+stateDiagram-v2
+  [*] --> pending
+  pending --> running: 선행 작업 완료
+  pending --> skipped: 불필요한 작업
+  pending --> blocked: 선행 작업 실패
+  running --> succeeded
+  running --> failed: 재시도 후 실패
+  succeeded --> [*]
+  failed --> [*]
+```
+
+### 1.7 실제 실행 사례
+
+아래는 실제 OpenAI 모델 실행 기록이며 [관리자 콘솔](http://localhost:8787/admin#traces)의 예시 기록에서 같은 구조를 볼 수 있습니다.
+
+| 방식 | 고객&nbsp;요청 | 실행&nbsp;구성 | 시간(초) | 비용($) |
+| --- | --- | --- | ---: | ---: |
+| Adaptive | 저번 달보다 마트에서 돈을 더 쓴 것 같은데 왜 그런지 알려 주고 줄일 방법도 찾아 줘. | Intent → Spending + Preference (동시) → Shopping Scout → Writer | 15.2 | 0.063 |
+| Parallel | 내가 늘 사는 것들 하나씩 다 비교해서 바꿀 만한 걸 알려 줘. | Intent → Purchase → Product ×4 (동시) → 코드 검증 | 18.5 | 0.186 |
+| Generalist Single | 남편 좋아하는 건 그대로 두고 삼만 원만 덜 쓰고 싶어. | Intent → Generalist (답 검사 후 1회 재작성) | 23.3 | 0.074 |
+
+```mermaid
+sequenceDiagram
+  actor U as 고객
+  participant O as Orchestrator
+  participant SP as Spending
+  participant PR as Preference
+  participant SC as Scout
+  participant W as Writer
+  U->>O: 왜 더 썼는지와 줄일 방법
+  O->>O: 지출 변화 분해, 담당 선택 (시장 조사는 제외)
+  par Adaptive: 동시 조사
+    O->>SP: 지출 분석
+  and
+    O->>PR: 습관 분석
+  end
+  O->>SC: 앞 결과를 받아 대안 탐색
+  O->>W: 검증한 결과
+  W-->>U: 원인과 해결책
+```
+
+```mermaid
+sequenceDiagram
+  actor U as 고객
+  participant O as Orchestrator
+  participant PU as Purchase
+  participant P as Product ×4
+  U->>O: 늘 사는 것 전부 비교
+  O->>PU: 구매 패턴
+  par Parallel: 상품을 5개씩 분할
+    O->>P: 묶음 1–4
+  end
+  O->>O: 같은 양 기준 가격과 월 절감액 계산, 대체 후보 검증
+  O-->>U: 비교 결과 (요청 전에는 장바구니 유지)
+```
+
+### 1.8 Memory와 Context
+
+```mermaid
+flowchart TB
+  SAY["고객 피드백"] --> CHK{"검증"}
+  CHK --> MEM[("개인 기억")]
+  MEM --> SEL["후보 선정"]
+  MEM --> SUB["대체 상품 거르기"]
+  MEM --> QTY["수량 조정"]
+  SEL --> LIST["다음 장보기 목록"]
+  SUB --> LIST
+  QTY --> LIST
+  LIST --> SAY
+```
+
+"이번 주엔 빼 줘"는 7일 제외, "앞으로 이 브랜드는 빼 줘"는 지속 제외, "양이 너무 많았어"는 수량 감소로 저장합니다. 긴 대화를 줄일 때도 고객이 직접 저장한 기준은 유지합니다.
+
+### 1.9 Evaluation, Validation, Observability
+
+```mermaid
+flowchart TB
+  M["Agent 제안"] --> S{"Schema 검증"}
+  S --> T{"Tool / 상품 범위"}
+  T --> B{"구매 조건과 숫자, 주장 검사"}
+  B -->|"위반"| RE["제외, 재작성, 재계획"]
+  B -->|"통과"| G{"고객이 담기를 요청했나"}
+  G -->|"예"| OK["장바구니 반영"]
+  G -->|"아니오"| SH["제안으로 표시"]
+```
+
+| 영역 | 구현 |
+|---|---|
+| Evaluation | 정책 Backtesting, Single/Multi 비교 실험, Routing 검증, Regression Test ([2장](#2-실험-및-검증-결과)) |
+| Validation | 답의 숫자와 상품을 Tool 결과와 대조, 절약액, 합계는 코드 계산, 다른 종류, 속재료, 용도 상품은 대체에서 제외 |
+| Observability | 관리자 콘솔의 Orchestration(배정 판단, Agent 구성, 위임 이유, 검증, 장바구니 동의), Execution Graph, Waterfall, Tool Calls, Token, 비용 |
+| 고객 화면 | "어떻게 확인했는지"에 확인한 항목과 장바구니 변경 여부만 짧게 표시 |
+
+### 1.10 책임 분담, 판단 정책, 실행 복구
+
+모델 지시문에 의존하지 않고 코드에서 실행 범위를 통제합니다.
+
+| 실행&nbsp;제어 | 구현 |
+|---|---|
+| Execution Budget | 기본 Worker 6회, Tool 30회, Worker당 90초, 실행당 240초, Token 600,000개, 추정 비용 $0.50 상한. 대량 비교와 전문 팀은 별도 상한 적용 |
+| Trust Boundary | 권한 위반이 반복되면 제안 전용으로 신뢰 수준을 낮추고 Tool 호출 시마다 권한 확인 |
+| Context 및 복구 | Context Budget으로 필수 선호와 제약을 보존하고, 성공한 Worker의 Checkpoint를 활용하여 제한적으로 재개 |
+| Observability 및 Privacy | JSONL 실행 기록, 종료 상태(completed, partial, failed, needs_input), 종료 사유와 후속 행동 구분, 고객 입력의 민감 번호 형태 마스킹 |
+
+- **코드:** 구매 간격, 단위 가격, 예산, 합계, Tool 권한, 실행 상한, 장바구니 변경
+- **Agent:** 뜻 해석, 복합 조건, 필요한 정보 조회, 대체 상품 판단
+- **고객:** 실제 재고 확인, 모호한 조건 확정, 최종 구매 결정
+
+최근 6회 구매 간격의 중앙값과 구매량으로 재구매 시점을 추정합니다. 가격 상승만으로 담지 않고, 대체 용량에는 상한을 둡니다. 실행 상한과 반복 호출 차단, 제한된 Retry, 부분 결과, Checkpoint 재개, 가격 이벤트 큐(중복 방지), 관리자의 Tool 권한 회수와 작업 취소를 지원합니다.
+
+## 2. 실험 및 검증 결과
+
+| 평가&nbsp;항목 | 결과 |
+|---|---|
+| Regression Test (API 호출 없음) | **서버 293/293, 화면 16/16 통과** |
+| Routing 검증 (실제 OpenAI 모델) | 실행 방식 배정 **13/14**, 요청하지 않은 장바구니 변경 **0건** |
+| Single vs Multi-Agent 비교 (OpenAI) | 전문 작업 4유형 72회, 대량 비교 별도 18회 |
+| Temporal Backtesting | 가상 100가구, 37,226개 구매 기록, 797개 평가 시점 |
+
+### 2.1 추천 정책 비교와 제품 의사결정
+
+과잉 추천으로 고객의 판단 부담을 늘리지 않기 위해 각 평가 시점까지의 구매 이력으로 이후 14일간 구매할 상품을 최대 5개 예측하는 6개 정책을 비교했습니다.
+
+| 추천&nbsp;방식 | Precision(%) | Recall(%) | NDCG | 과잉추천(%) | 계절&nbsp;Recall(%) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A. 마지막 구매 및 전체 중앙 간격 | 57.4 | 40.6 | 0.484 | 0.4 | 43.3 |
+| B. 최근 90일 구매 빈도 | 61.1 | **68.0** | **0.749** | 23.2 | 13.5 |
+| C. 전체 기간 구매 빈도 | 58.0 | 64.8 | 0.716 | 17.1 | 5.8 |
+| D. 현재 앱 (구매 주기, 수량, 중단 추정) | **65.6** | 34.9 | 0.460 | **0.0** | 40.4 |
+| E. D + 전년도 동일 시기 | 62.1 | 35.6 | 0.465 | 1.2 | **90.4** |
+| F. D + 유사 가구 추천 | 33.1 | 34.9 | 0.460 | 0.0 | 40.4 |
+
+**설계 결정:** 불필요한 구매를 줄이기 위해 D를 기본 정책으로 채택하고 계절 상품은 별도 확인 대상으로, 유사 가구 정보는 탐색용으로 활용합니다.
+
+평가 데이터는 Synthetic Dataset이며, 불필요 추천률은 Proxy Metric입니다.
+
+### 2.2 Execution Strategy 비교 실험
+
+**Research Question:** 복합 구매 판단에 전문 Agent의 협업이 실제로 필요한가, 아니면 하나의 Agent가 동일한 도구를 사용하는 편이 더 효율적인가? Agent 수 자체가 아니라 Task 특성에 따른 품질, 비용, 응답 시간의 Trade-off를 확인하여 Orchestrator의 배정 정책을 결정하는 것이 목적입니다. 배정 정책 수립을 위한 별도 비교 실험이며, 본 앱의 직접 측정 결과는 2.3에 정리했습니다. 실행 정책의 실험 근거는 OpenAI에 한정되며 Claude SDK는 기본 Runtime으로 지원합니다.
+
+| 설계&nbsp;요소 | 실험&nbsp;조건 |
+|---|---|
+| Baseline / Treatment | Generalist Single vs Multi-Agent, 동일 질문을 양쪽에 실행 |
+| Controlled Variables | 동일 모델 설정, Tool 및 데이터, 실행 상한, 필수 답변 항목, 대체 및 답변 규칙, Validation, 최대 1회 재작성 |
+| Model Configuration | 분석/정리 Worker gpt-6.1-terra, Router gpt-6-luna로 설정 (모델 식별자는 실험 설정값) |
+| Task Stratification | 전문 작업 4유형, 유형별 서로 다른 질문 3개 |
+| Repeated Trials | 질문별 각 방식 3회: 4 × 3 × 2 × 3 = 72회 |
+| Evaluation Rubric | 실행 전 질문, 필수 항목, 조건, 성공 기준과 정책 선택 기준 정의 |
+| Blind Evaluation | 실행 방식 정보를 가린 상태에서 단일 평가자가 답변을 판정 |
+| Metrics | Task Success, Task Completeness, 사실 및 제약 오류, 응답 시간 중앙값, 평균 API 비용 상한 추정 |
+
+성공은 필수 항목과 제약을 모두 충족하고 사실 오류가 없는 경우입니다. 정책은 유형별 성공 횟수와 질문 간 일관성을 우선하고, 품질이 유사하면 시간과 비용의 Trade-off를 고려합니다. 절감 합계 전달 조건도 양쪽에서 동일하게 맞추고 영향을 받은 사례를 재실행했습니다. 표의 S/M은 Single/Multi 순서이며, 비용($)은 평균 USD 비용입니다.
+
+| 질문&nbsp;유형 | 성공(S/M) | 완수율(%) | 중앙값(초) | 평균비용($) | 선택 |
+| --- | --- | ---: | ---: | ---: | --- |
+| 습관 + 영양 | **9/9** / 5/9 | 100 / 94 | **4.4** / 13.6 | 0.037 / 0.034 | Single |
+| 절약 + 가족 | 3/9 / 3/9 | 67 / 67 | **7.0** / 14.6 | **0.035** / 0.089 | Single |
+| 기사 + 습관 + 절약 | 8/9 / **9/9** | 97 / 100 | **5.8** / 12.3 | 0.037 / 0.049 | Single |
+| 원인 분석 + 해결책 | 4/9 / **9/9** | 81 / 100 | 4.8 / 7.3 | 0.024 / 0.044 | **Multi (Adaptive)** |
+
+**설계 결정:** 전문 영역이 복합적이라는 이유만으로 Multi-Agent를 사용하지 않습니다. 원인에 따라 후속 판단이 달라지는 작업에는 Adaptive Multi-Agent, 독립적인 대량 상품 비교에는 Parallel Multi-Agent, 나머지 복합 요청에는 Generalist Single Agent를 선택했습니다.
+
+대량 비교 18회에서는 병렬화의 시간 단축을 관찰했으나 양쪽 모두 전체 성공 기준을 충족하지 못했습니다. 병렬 정책은 작업의 독립성을 고려한 설계 선택입니다.
+
+[실험 질문 및 사전 판정 규칙](data/eval/policy-v2.json) (소규모 반복 실험, 단일 평가자).
+
+### 2.3 Routing 검증
+
+실험에서 정한 배정 정책이 실제로 적용되는지 확인하기 위해 Python 서버에서 OpenAI로 각 질문을 1회 실행했습니다. 기존 확인 질문 6개와, 마지막 수정 전에 고정한 새 질문 8개입니다.
+
+| 질문&nbsp;유형 | N | 배정&nbsp;일치 | 중앙값(초) | 평균비용($) |
+| --- | ---: | ---: | ---: | ---: |
+| 대량 상품 비교 (Parallel) | 4 | 4/4 | 28.0 | 0.196 |
+| 식비 원인 + 해결책 (Adaptive) | 2 | 2/2 | 11.6 | 0.071 |
+| 절약+가족, 기사+절약, 그 밖의 복합 (Generalist Single) | 5 | 5/5 | 9.4 | 0.059 |
+| 단일 전문 영역 (Single Specialist) | 1 | 1/1 | 8.1 | 0.041 |
+| 장보기 준비, 구매 시점 질문 | 2 | 1/2 | 11.1 | 0.074 |
+| **합계** | **14** | **13/14** |  |  |
+
+동일 시스템의 JavaScript 구현에서는 Routing 14/14와 요청하지 않은 장바구니 변경 0건을 기록했습니다. Python 검증에서도 장바구니는 장보기 준비를 요청한 질문에서만 바뀌었습니다. 검증은 실행 방식 배정과 장바구니 동작을 대상으로 하며, 마지막 화면 검수 중 추가 수정 이전의 결과입니다.
+
+질문 목록: [data/eval/routing-new-v2.json](data/eval/routing-new-v2.json), [data/eval/routing-new-v1.json](data/eval/routing-new-v1.json)
+
+### 2.4 실행 방식별 응답 시간과 비용
+
+동일 시스템의 JavaScript 구현에서 66개 요청을 실행한 참고 성능값입니다. Python 구현의 별도 Latency 실측값은 아닙니다.
+
+| 실행&nbsp;방식 | 대표&nbsp;작업 | N | 중앙값(초) | P90(초) | 평균호출(회) | 평균비용($) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Deterministic Code | 가격/지출 조회, 목록 조작 | 32 | **&lt;0.1** | 1.4 | 0.1 | &lt;0.0001 |
+| Workflow | 장보기, 예산 반영 | 12 | 12.7 | 18.0 | 4.9 | 0.0083 |
+| Single Specialist | 영양, 남은 재료, 상황별 장보기 | 8 | 5.6 | 7.1 | 2.6 | 0.0024 |
+| Generalist Single Agent | 가족 식단, 기사 기반 지출 판단 | 8 | 8.1 | 20.2 | 2.4 | 0.0082 |
+| Parallel Multi-Agent | 대량 상품 비교 | 2 | 22.9 | 23.8 | 11.5 | 0.0312 |
+| Adaptive Multi-Agent | 식비 원인 분석, 해결책 | 4 | 7.5 | 13.0 | 3.3 | 0.0025 |
+
+**설계 효과:** 명확한 작업은 코드 중심으로 처리하고, 판단이 필요한 경우에만 Agent를 호출합니다.
+
+## 3. 시장 분석 및 카테고리 선정 근거
 
 ### Personal AI Agent의 성장과 개인 데이터의 가치
 
@@ -71,7 +427,7 @@ HistoryCart는 이러한 Data Flywheel의 가능성을 반복 구매가 빈번�
 | Measurability | 목록 확정 시간, 추천 수정률, 구매 누락 등을 측정할 수 있음 |
 | Retention | 반복 사용을 통해 개인 맥락과 피드백을 축적할 수 있음 |
 
-## 2. 고객 및 Personal AI Agent 문제: 15 Pain Points
+## 4. 고객 및 Personal AI Agent 문제: 15 Pain Points
 
 가정의 식료품 구매를 담당하는 35–50세 여성의 소비 행동을 분석하고, 기존 Personal AI Agent의 이용 사례와 UX 연구를 함께 검토했습니다. 쇼핑의 반복적인 판단 비용과 AI를 이용하는 과정에서 새로 발생하는 부담을 함께 줄이는 것을 목표로 했습니다.
 
@@ -226,7 +582,7 @@ HistoryCart는 이러한 Data Flywheel의 가능성을 반복 구매가 빈번�
 
 목록 확정 시간을 30% 줄이고 식료품 지출의 3–5%에 해당하는 과지불과 불필요한 구매를 줄인다는 가정에서는 연간 약 25.8만–41.7만 원의 잠재적 고객 가치를 기대할 수 있습니다. 이는 실제 측정 성과가 아니라 검증할 시나리오이며, 시간의 기회비용은 현금 절감액과 구분합니다.
 
-## 3. 타깃 고객 및 페르소나
+## 5. 타깃 고객 및 페르소나
 
 핵심 타깃은 가정의 식료품 구매를 주로 담당하는 한국의 35–50세 여성입니다. 반복 구매의 필요성과 가격 부담, 가족 구성원의 선호, 시간 제약이 서로 충돌하는 상황에 집중했습니다. 공개 소비자 인터뷰에서 확인한 행동을 기반으로 구매 성향이 다른 5명의 Synthetic Persona를 구성했습니다.
 
@@ -333,7 +689,7 @@ HistoryCart는 이러한 Data Flywheel의 가능성을 반복 구매가 빈번�
 
 [페르소나별 구매 패턴 및 개인화 기준 보기](http://localhost:8787/admin#users)
 
-## 4. 제품 설계 및 차별점
+## 6. 제품 설계 및 차별점
 
 ### 장보기의 출발점 자체를 바꾸는 Proactive Decision Support
 
@@ -353,6 +709,26 @@ HistoryCart는 이러한 Data Flywheel의 가능성을 반복 구매가 빈번�
 
 **고객의 자연어 입력 부담을 최소화하고, 긴 답변 대신 상품 중심의 시각화와 직접 조작 UI를 제공합니다. 자연어 대화는 복합적인 조건을 전달할 때 사용하되, 단순한 조작까지 고객이 문장으로 설명할 필요는 없도록 했습니다.** Conversational UI와 Direct Manipulation UI를 결합해 결과 확인부터 수정까지 이어지도록 설계했습니다.
 
+### MVP 정의
+
+**핵심 가설:** 구매 이력과 개인 선호를 활용해 필요한 상품, 구매 시점, 수량 및 대안을 미리 준비하면 고객의 반복적인 구매 의사결정 부담을 줄일 수 있습니다.
+
+MVP는 이 가설을 검증하기 위해 구매 판단과 장보기 목록 준비에 집중하며, 실제 구매 실행은 범위에서 제외했습니다.
+
+| MVP&nbsp;포함&nbsp;범위 | MVP&nbsp;제외&nbsp;범위 |
+|---|---|
+| 구매 주기 및 수량 분석, 장보기 목록 사전 준비 | 실제 주문 및 결제 |
+| 상품 검색, 단위 가격 및 대체 상품 비교 | 여러 쇼핑몰의 실시간 가격 비교 및 가격 감시 알림 |
+| 자연어 기반 예산, 가족 구성 및 구매 조건 반영 | 실제 가정 내 재고 확인 |
+| 구매 경험과 개인 선호 저장 및 수정 | 외부 구매 이력 자동 연동 |
+| 계절별 구매 패턴과 수집된 시장 정보 활용 | 상품 리뷰 및 성분 분석 |
+
+영양 정보는 외부 데이터의 참고값을 제공하며, Google Calendar는 일정 작성 화면을 여는 링크로 지원합니다.
+
+#### MVP 이후 식료품 문제 해결 범위 확장
+
+초기 MVP의 반복 구매 판단과 가격/대체 비교 기능은 유지하면서, 식비 원인 분석, 구매 습관 변화, 상황별 상품 탐색, 가족별 선호 조율, 남은 재료 활용 및 영양 참고정보 조회를 지원하도록 확장했습니다. 실행 방식은 질문 유형별 비교 실험에 따라 선택합니다. 상세 구현은 [1장](#1-ai-agent-및-orchestration-설계), 평가와 한계는 [2장](#2-실험-및-검증-결과)을 참조합니다.
+
 ### 고객 가치
 
 | 가치 | 설계&nbsp;방향 |
@@ -365,7 +741,7 @@ HistoryCart는 이러한 Data Flywheel의 가능성을 반복 구매가 빈번�
 
 **HistoryCart의 핵심은 고객에게 더 많은 선택지를 보여주는 것이 아니라, 기존 구매 맥락을 활용해 반복적인 의사결정을 사전에 처리하고 이번에 필요한 결정만 남기는 것입니다.**
 
-## 5. 핵심 기능 및 66가지 장보기 아이디어
+## 7. 핵심 기능 및 66가지 장보기 아이디어
 
 | 핵심&nbsp;기능 | 구현&nbsp;내용 |
 |---|---|
@@ -396,7 +772,7 @@ HistoryCart는 이러한 Data Flywheel의 가능성을 반복 구매가 빈번�
 
 MVP는 구매 판단과 목록 준비에 집중합니다. 실제 주문 및 결제, 외부 구매 이력 자동 연동, 실시간 가격 감시 및 가정 내 재고 확인은 후속 확장 범위입니다. 영양 정보는 외부 데이터의 참고값이며 Google Calendar는 일정 작성 링크를 제공합니다.
 
-## 6. 대표 서비스 시나리오
+## 8. 대표 서비스 시나리오
 
 기본 데모 고객인 정미경으로 접속하면 개인 구매 패턴을 바탕으로 상품별 구매 시점과 가격을 확인할 수 있습니다.
 
@@ -422,7 +798,7 @@ MVP는 구매 판단과 목록 준비에 집중합니다. 실제 주문 및 결�
 
 [서비스 체험](http://localhost:8787/) | [Execution Traces](http://localhost:8787/admin#traces)
 
-## 7. 데이터 확보 및 활용 전략
+## 9. 데이터 확보 및 활용 전략
 
 상품 검색과 가격 비교의 현실성을 확보하기 위해 **실제 상품 및 공공 가격 자료와 가상 구매 이력을 분리하여 결합**했습니다.
 
@@ -462,363 +838,18 @@ CJ더마켓과 참가격은 상품명, 용량 및 규격 표기 방식이 다릅
 <a name="7-ai-agent-설계"></a>
 <a name="4-ai-agent-설계"></a>
 
-## 8. AI Agent 설계
-
-**Task-aware, Model-aware Hybrid Orchestration**
-
-목표는 고객 요청의 처리 품질을 확보하면서 불필요한 모델 호출, 응답 지연과 비용을 줄이는 것입니다. 재현성이 필요한 계산과 실행 통제는 코드가, 의미 해석과 복합 판단은 Agent가 담당합니다. Multi-Agent를 기본값으로 두지 않고 비교 실험을 통해 실행 정책을 결정했습니다.
-
-Semantic Router가 질문의 특성과 모델별 정책에 따라 5가지 상위 실행 방식(Single의 두 경로를 구분하면 6가지)을 선택합니다. 협업이 필요한 경우 7개 전문 Agent를 포함한 13개 Agent/LLM 역할 중 필요한 역할만 구성합니다. Adaptive 방식은 중간 결과에 따라 후속 작업을 조건부 위임하고, Parallel 방식은 독립 작업을 분할합니다. Dependency-aware Scheduler, Tool 권한, 실행 예산, Validation 및 Consent Gate로 실행을 통제하며, Execution Trace를 통해 배정 근거와 실행 과정을 확인할 수 있습니다.
-
-### 8.1 전체 아키텍처
-
-```mermaid
-flowchart TB
-  UI["React UI<br/>Admin Console"] --> API["FastAPI / SSE"]
-  API --> SR["Semantic Router"]
-  subgraph ORC["Custom Orchestrator"]
-    SR --> SEL["Strategy<br/>Selector"]
-    SEL --> SCH["Planner<br/>DAG Scheduler"]
-    SCH --> VAL["Validation"]
-    VAL --> GATE["Consent Gate"]
-  end
-  SCH --> CODE["Deterministic Code"]
-  SCH --> WF["Workflow"]
-  SCH --> ONE["Single Agent"]
-  SCH --> PAR["Parallel Multi-Agent"]
-  SCH --> ADA["Adaptive Multi-Agent"]
-  WF --> POOL["13개 Agent/LLM 역할"]
-  ONE --> POOL
-  PAR --> POOL
-  ADA --> POOL
-  POOL --> TOOL["Scoped Tools"]
-  TOOL --> DATA[("구매 이력 / Memory<br/>상품 / 참고 데이터")]
-  POOL --> R["Runtime<br/>Adapter"]
-  R --> CL["Claude Agent SDK (기본)"]
-  R --> OA["OpenAI Responses API"]
-  GATE --> OUT["답변 / 장바구니"]
-  ORC -.-> TR["Execution Trace"]
-  TR -.-> UI
-```
-
-Worker 정의는 하나이고 Runtime Adapter가 **Claude Agent SDK(기본)** 또는 OpenAI Responses API(`AI_PROVIDER=openai`)로 실행합니다. 아래 모델은 성능을 측정한 OpenAI 설정입니다.
-
-### 8.2 Agent 구성: 13개 역할과 Tool 권한
-
-| # | 역할 | 책임 | Tool&nbsp;권한 | 모델(GPT-6) |
-| ---: | --- | --- | --- | --- |
-| 1 | Intent (Semantic Router) | 의도, 질문 유형, 구매 조건 추출 | 없음 | luna |
-| 2 | Purchase | 재구매 후보와 개인 구매 패턴 | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` | luna |
-| 3 | Product | 상품, 가격 비교, 대체 상품 | `get_product_offer`, `search_products`, `get_price_history`, `find_substitutes` | terra |
-| 4 | Market Researcher | 저장 기사, 관측 가격 변화, 매장 조사 가격 | `read_news`, `get_price_changes`, `get_survey_price` | luna |
-| 5 | Spending Analyst | 지출 변화를 가격, 수량, 품목으로 분해 | `get_monthly_spending`, `compare_spending` | luna |
-| 6 | Preference Analyst | 구매 습관 변화와 저장한 선호 | `get_habits`, `get_saved_preferences` | luna |
-| 7 | Family Coordinator | 가족 조건 조율 | `get_habits`, `get_saved_preferences`, `search_products` | luna |
-| 8 | Meal Planner | 남은 재료 활용과 식단 | `get_probably_at_home`, `search_products` | luna |
-| 9 | Nutrition Analyst | 영양 참고값 비교 | `get_nutrition`, `search_products` | luna |
-| 10 | Shopping Scout | 상품 탐색과 대안 적합성 | `search_products` | terra |
-| 11 | Coordinator | 담당 선택과 후속 Task 제안 | 없음 | terra |
-| 12 | Synthesizer (Writer) | 검증된 조사 결과로 답 작성 | 없음 | terra |
-| 13 | Generalist | 여러 영역을 한 Agent가 조회하고 판단 | 전문 조회 Tool 전체 (10개) | terra |
-
-`luna`: `gpt-6-luna`, `terra`: `gpt-6.1-terra`.
-
-병렬 인스턴스는 별도 역할로 세지 않습니다. Tool 권한은 [contracts.py](server/orchestrator/contracts.py)가 위임 시점과 호출 시점에 각각 확인합니다. Worker 정의: `server/workers.py`, 모델 설정: [server/models.py](server/models.py)
-
-### 8.3 Custom Orchestrator 내부 구조
-
-LangGraph 같은 Agent Framework 없이 직접 구현했습니다.
-
-| 구성&nbsp;요소 | 역할 | 파일 |
-|---|---|---|
-| Router / Strategy | 질문 유형 판정과 실행 방식 선택 | `server/orchestrator/orchestrator.py`, `team.py` |
-| Planner | Task와 의존 관계 구성 | `server/orchestrator/plan.py`, `team.py` |
-| DAG Scheduler | 의존 검사, 동시 실행, 실행 중 Task 추가 | `server/orchestrator/scheduler.py` |
-| Delegation Contract | Task별 입력 형식과 Tool 권한 | `server/orchestrator/contracts.py` |
-| Tool Guard | 범위 확인, 시간 제한, 반복 호출 차단 | `server/orchestrator/execute_tool.py` |
-| Budget / Policy | Worker, Tool 횟수, 시간, 토큰, 비용 상한, 재시도 | `server/orchestrator/policy.py` |
-| Validation | 구매 조건, 숫자, 주장 검증 | `server/orchestrator/validate.py`, `checks.py` |
-| Lifecycle / Trace | 완료, 부분 결과, 승인 필요 상태와 실행 기록 | `server/orchestrator/lifecycle.py` |
-
-### 8.4 Semantic Routing과 Execution Strategy Selection
-
-```mermaid
-flowchart TB
-  Q["고객 요청"] --> R{"규칙으로 끝나는가"}
-  R -->|"조회, 목록 조작"| C["Deterministic Code"]
-  R -->|"아니오"| S["Semantic Router: 뜻으로 질문 유형 판정"]
-  S --> K["코드 확인: 문장과 대조"]
-  K -->|"장보기 준비"| W["Workflow"]
-  K -->|"why_and_fix"| A["Adaptive Multi-Agent"]
-  K -->|"bulk_compare"| P["Parallel Multi-Agent"]
-  K -->|"save_with_family, other"| G["Generalist Single Agent"]
-  K -->|"단일 전문 영역"| O["Single Specialist"]
-```
-
-| 질문&nbsp;유형 | 실행&nbsp;방식 | 배정&nbsp;기준 | 대표&nbsp;요청 |
-|---|---|---|---|
-| 단순 조회, 목록 조작 | Deterministic Code | 정해진 계산과 조작 | 장바구니 총액 알려 줘 |
-| 장보기 준비 | Workflow | 순서와 검증 절차를 미리 정할 수 있음 | 이번 주 장보기 준비해 줘 |
-| `why_and_fix` | Adaptive Multi-Agent | 결과에 따라 필요한 담당이 달라짐 | 왜 더 썼는지 알려 주고 줄일 방법도 찾아 줘 |
-| `bulk_compare` | Parallel Multi-Agent | 상품이 많고 서로 독립적 | 늘 사는 것들 다 비교해 줘 |
-| `save_with_family`, `other` | Generalist Single Agent | 여러 영역이지만 한 번의 판단으로 가능 | 남편 좋아하는 건 두고 3만 원 덜 쓰고 싶어 |
-| 단일 전문 영역 | Single Specialist | 볼 것이 하나 | 라면값 기사 있어? |
-
-질문 유형은 표현이 아니라 뜻으로 판정합니다. 코드는 그 판정을 문장과 대조합니다. 뉴스 관련 걱정과 지출 원인 분석을 구분하고 구매 시점 판단을 대량 비교로 분류하지 않습니다. 배정 기준의 근거는 [9.2](#92-execution-strategy-비교-실험)의 비교 실험입니다.
-
-### 8.5 Dynamic Agent Composition과 Conditional Delegation
-
-원인 분석에서는 담당을 고정하지 않습니다. 코드가 지출 변화를 가격, 수량, 새 품목으로 분해하고 그 결과와 요청 내용으로 최대 4개 Agent를 구성합니다.
-
-```mermaid
-flowchart TB
-  Q["식비 원인 + 해결책"] --> C["코드: 지출 변화 분해"]
-  C -->|"항상"| S["Spending Analyst"]
-  C -->|"가격 영향 1,000원 이상 또는 기사, 물가 언급"| M["Market Researcher"]
-  C -->|"구매량, 새 품목 증가"| P["Preference Analyst"]
-  C -->|"절약 요청"| A["Shopping Scout"]
-  C -->|"가족, 식단, 영양 조건"| F["Family / Meal / Nutrition"]
-  S --> V["근거, 숫자 검사"]
-  M --> V
-  P --> V
-  A --> V
-  F --> V
-  V --> W["Synthesizer"]
-```
-
-선택한 담당과 제외한 담당, 그 이유는 관리자 콘솔의 **Conditional Delegation**에 표시됩니다. 규칙으로 담당을 정할 수 없는 요청은 Coordinator가 고르고, 중간 결과를 본 뒤 후속 Task를 최대 2회까지 추가합니다.
-
-### 8.6 Dependency-aware Scheduling과 Parallel Execution
-
-```mermaid
-flowchart TB
-  subgraph WF["장보기 Workflow"]
-    AN["analyze"] --> HI["history"]
-    AN --> SE["season"]
-    SE --> OF["offers"]
-    HI --> CH["check"]
-    OF --> CH
-    CH -. "조건 위반" .-> RP["replan"] --> RC["recheck"]
-  end
-```
-
-- 실행 전에 중복 ID, 없는 선행 작업, 순환 의존을 검사합니다.
-- 준비된 Task는 동시에 실행합니다. 목록 준비의 `history`와 `offers`가 그 예입니다.
-- 선행 결과가 필요한 담당은 뒤에 시작합니다. 대안 탐색은 취향, 가족, 시장 조사 결과를 받은 뒤 실행합니다.
-- 선행 작업이 실패하면 의존 Task는 `blocked`가 되고, 결과 정리는 확보된 결과로 진행합니다.
-- 실행 중 Task를 추가할 수 있으며 Task 수에 상한이 있습니다.
-
-```mermaid
-stateDiagram-v2
-  [*] --> pending
-  pending --> running: 선행 작업 완료
-  pending --> skipped: 불필요한 작업
-  pending --> blocked: 선행 작업 실패
-  running --> succeeded
-  running --> failed: 재시도 후 실패
-  succeeded --> [*]
-  failed --> [*]
-```
-
-### 8.7 실제 실행 사례
-
-아래는 실제 OpenAI 모델 실행 기록이며 [관리자 콘솔](http://localhost:8787/admin#traces)의 예시 기록에서 같은 구조를 볼 수 있습니다.
-
-| 방식 | 고객&nbsp;요청 | 실행&nbsp;구성 | 시간(초) | 비용($) |
-| --- | --- | --- | ---: | ---: |
-| Adaptive | 저번 달보다 마트에서 돈을 더 쓴 것 같은데 왜 그런지 알려 주고 줄일 방법도 찾아 줘. | Intent → Spending + Preference (동시) → Shopping Scout → Writer | 15.2 | 0.063 |
-| Parallel | 내가 늘 사는 것들 하나씩 다 비교해서 바꿀 만한 걸 알려 줘. | Intent → Purchase → Product ×4 (동시) → 코드 검증 | 18.5 | 0.186 |
-| Generalist Single | 남편 좋아하는 건 그대로 두고 삼만 원만 덜 쓰고 싶어. | Intent → Generalist (답 검사 후 1회 재작성) | 23.3 | 0.074 |
-
-```mermaid
-sequenceDiagram
-  actor U as 고객
-  participant O as Orchestrator
-  participant SP as Spending
-  participant PR as Preference
-  participant SC as Scout
-  participant W as Writer
-  U->>O: 왜 더 썼는지와 줄일 방법
-  O->>O: 지출 변화 분해, 담당 선택 (시장 조사는 제외)
-  par Adaptive: 동시 조사
-    O->>SP: 지출 분석
-  and
-    O->>PR: 습관 분석
-  end
-  O->>SC: 앞 결과를 받아 대안 탐색
-  O->>W: 검증한 결과
-  W-->>U: 원인과 해결책
-```
-
-```mermaid
-sequenceDiagram
-  actor U as 고객
-  participant O as Orchestrator
-  participant PU as Purchase
-  participant P as Product ×4
-  U->>O: 늘 사는 것 전부 비교
-  O->>PU: 구매 패턴
-  par Parallel: 상품을 5개씩 분할
-    O->>P: 묶음 1–4
-  end
-  O->>O: 같은 양 기준 가격과 월 절감액 계산, 대체 후보 검증
-  O-->>U: 비교 결과 (요청 전에는 장바구니 유지)
-```
-
-### 8.8 Memory와 Context
-
-```mermaid
-flowchart TB
-  SAY["고객 피드백"] --> CHK{"검증"}
-  CHK --> MEM[("개인 기억")]
-  MEM --> SEL["후보 선정"]
-  MEM --> SUB["대체 상품 거르기"]
-  MEM --> QTY["수량 조정"]
-  SEL --> LIST["다음 장보기 목록"]
-  SUB --> LIST
-  QTY --> LIST
-  LIST --> SAY
-```
-
-"이번 주엔 빼 줘"는 7일 제외, "앞으로 이 브랜드는 빼 줘"는 지속 제외, "양이 너무 많았어"는 수량 감소로 저장합니다. 긴 대화를 줄일 때도 고객이 직접 저장한 기준은 유지합니다.
-
-### 8.9 Evaluation, Validation, Observability
-
-```mermaid
-flowchart TB
-  M["Agent 제안"] --> S{"Schema 검증"}
-  S --> T{"Tool / 상품 범위"}
-  T --> B{"구매 조건과 숫자, 주장 검사"}
-  B -->|"위반"| RE["제외, 재작성, 재계획"]
-  B -->|"통과"| G{"고객이 담기를 요청했나"}
-  G -->|"예"| OK["장바구니 반영"]
-  G -->|"아니오"| SH["제안으로 표시"]
-```
-
-| 영역 | 구현 |
-|---|---|
-| Evaluation | 정책 Backtesting, Single/Multi 비교 실험, Routing 검증, Regression Test ([9장](#9-실험-및-검증-결과)) |
-| Validation | 답의 숫자와 상품을 Tool 결과와 대조, 절약액, 합계는 코드 계산, 다른 종류, 속재료, 용도 상품은 대체에서 제외 |
-| Observability | 관리자 콘솔의 Orchestration(배정 판단, Agent 구성, 위임 이유, 검증, 장바구니 동의), Execution Graph, Waterfall, Tool Calls, Token, 비용 |
-| 고객 화면 | "어떻게 확인했는지"에 확인한 항목과 장바구니 변경 여부만 짧게 표시 |
-
-### 8.10 책임 분담, 판단 정책, 실행 복구
-
-모델 지시문에 의존하지 않고 코드에서 실행 범위를 통제합니다.
-
-| 실행&nbsp;제어 | 구현 |
-|---|---|
-| Execution Budget | 기본 Worker 6회, Tool 30회, Worker당 90초, 실행당 240초, Token 600,000개, 추정 비용 $0.50 상한. 대량 비교와 전문 팀은 별도 상한 적용 |
-| Trust Boundary | 권한 위반이 반복되면 제안 전용으로 신뢰 수준을 낮추고 Tool 호출 시마다 권한 확인 |
-| Context 및 복구 | Context Budget으로 필수 선호와 제약을 보존하고, 성공한 Worker의 Checkpoint를 활용하여 제한적으로 재개 |
-| Observability 및 Privacy | JSONL 실행 기록, 종료 상태(completed, partial, failed, needs_input), 종료 사유와 후속 행동 구분, 고객 입력의 민감 번호 형태 마스킹 |
-
-- **코드:** 구매 간격, 단위 가격, 예산, 합계, Tool 권한, 실행 상한, 장바구니 변경
-- **Agent:** 뜻 해석, 복합 조건, 필요한 정보 조회, 대체 상품 판단
-- **고객:** 실제 재고 확인, 모호한 조건 확정, 최종 구매 결정
-
-최근 6회 구매 간격의 중앙값과 구매량으로 재구매 시점을 추정합니다. 가격 상승만으로 담지 않고, 대체 용량에는 상한을 둡니다. 실행 상한과 반복 호출 차단, 제한된 Retry, 부분 결과, Checkpoint 재개, 가격 이벤트 큐(중복 방지), 관리자의 Tool 권한 회수와 작업 취소를 지원합니다.
-
-## 9. 실험 및 검증 결과
-
-| 평가&nbsp;항목 | 결과 |
-|---|---|
-| Regression Test (API 호출 없음) | **서버 293/293, 화면 16/16 통과** |
-| Routing 검증 (실제 OpenAI 모델) | 실행 방식 배정 **13/14**, 요청하지 않은 장바구니 변경 **0건** |
-| Single vs Multi-Agent 비교 (OpenAI) | 전문 작업 4유형 72회, 대량 비교 별도 18회 |
-| Temporal Backtesting | 가상 100가구, 37,226개 구매 기록, 797개 평가 시점 |
-
-### 9.1 추천 정책 비교와 제품 의사결정
-
-과잉 추천으로 고객의 판단 부담을 늘리지 않기 위해 각 평가 시점까지의 구매 이력으로 이후 14일간 구매할 상품을 최대 5개 예측하는 6개 정책을 비교했습니다.
-
-| 추천&nbsp;방식 | Precision(%) | Recall(%) | NDCG | 과잉추천(%) | 계절&nbsp;Recall(%) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| A. 마지막 구매 및 전체 중앙 간격 | 57.4 | 40.6 | 0.484 | 0.4 | 43.3 |
-| B. 최근 90일 구매 빈도 | 61.1 | **68.0** | **0.749** | 23.2 | 13.5 |
-| C. 전체 기간 구매 빈도 | 58.0 | 64.8 | 0.716 | 17.1 | 5.8 |
-| D. 현재 앱 (구매 주기, 수량, 중단 추정) | **65.6** | 34.9 | 0.460 | **0.0** | 40.4 |
-| E. D + 전년도 동일 시기 | 62.1 | 35.6 | 0.465 | 1.2 | **90.4** |
-| F. D + 유사 가구 추천 | 33.1 | 34.9 | 0.460 | 0.0 | 40.4 |
-
-**설계 결정:** 불필요한 구매를 줄이기 위해 D를 기본 정책으로 채택하고 계절 상품은 별도 확인 대상으로, 유사 가구 정보는 탐색용으로 활용합니다.
-
-평가 데이터는 Synthetic Dataset이며, 불필요 추천률은 Proxy Metric입니다.
-
-### 9.2 Execution Strategy 비교 실험
-
-**Research Question:** 복합 구매 판단에 전문 Agent의 협업이 실제로 필요한가, 아니면 하나의 Agent가 동일한 도구를 사용하는 편이 더 효율적인가? Agent 수 자체가 아니라 Task 특성에 따른 품질, 비용, 응답 시간의 Trade-off를 확인하여 Orchestrator의 배정 정책을 결정하는 것이 목적입니다. 배정 정책 수립을 위한 별도 비교 실험이며, 본 앱의 직접 측정 결과는 9.3에 정리했습니다. 실행 정책의 실험 근거는 OpenAI에 한정되며 Claude SDK는 기본 Runtime으로 지원합니다.
-
-| 설계&nbsp;요소 | 실험&nbsp;조건 |
-|---|---|
-| Baseline / Treatment | Generalist Single vs Multi-Agent, 동일 질문을 양쪽에 실행 |
-| Controlled Variables | 동일 모델 설정, Tool 및 데이터, 실행 상한, 필수 답변 항목, 대체 및 답변 규칙, Validation, 최대 1회 재작성 |
-| Model Configuration | 분석/정리 Worker gpt-6.1-terra, Router gpt-6-luna로 설정 (모델 식별자는 실험 설정값) |
-| Task Stratification | 전문 작업 4유형, 유형별 서로 다른 질문 3개 |
-| Repeated Trials | 질문별 각 방식 3회: 4 × 3 × 2 × 3 = 72회 |
-| Evaluation Rubric | 실행 전 질문, 필수 항목, 조건, 성공 기준과 정책 선택 기준 정의 |
-| Blind Evaluation | 실행 방식 정보를 가린 상태에서 단일 평가자가 답변을 판정 |
-| Metrics | Task Success, Task Completeness, 사실 및 제약 오류, 응답 시간 중앙값, 평균 API 비용 상한 추정 |
-
-성공은 필수 항목과 제약을 모두 충족하고 사실 오류가 없는 경우입니다. 정책은 유형별 성공 횟수와 질문 간 일관성을 우선하고, 품질이 유사하면 시간과 비용의 Trade-off를 고려합니다. 절감 합계 전달 조건도 양쪽에서 동일하게 맞추고 영향을 받은 사례를 재실행했습니다. 표의 S/M은 Single/Multi 순서이며, 비용($)은 평균 USD 비용입니다.
-
-| 질문&nbsp;유형 | 성공(S/M) | 완수율(%) | 중앙값(초) | 평균비용($) | 선택 |
-| --- | --- | ---: | ---: | ---: | --- |
-| 습관 + 영양 | **9/9** / 5/9 | 100 / 94 | **4.4** / 13.6 | 0.037 / 0.034 | Single |
-| 절약 + 가족 | 3/9 / 3/9 | 67 / 67 | **7.0** / 14.6 | **0.035** / 0.089 | Single |
-| 기사 + 습관 + 절약 | 8/9 / **9/9** | 97 / 100 | **5.8** / 12.3 | 0.037 / 0.049 | Single |
-| 원인 분석 + 해결책 | 4/9 / **9/9** | 81 / 100 | 4.8 / 7.3 | 0.024 / 0.044 | **Multi (Adaptive)** |
-
-**설계 결정:** 전문 영역이 복합적이라는 이유만으로 Multi-Agent를 사용하지 않습니다. 원인에 따라 후속 판단이 달라지는 작업에는 Adaptive Multi-Agent, 독립적인 대량 상품 비교에는 Parallel Multi-Agent, 나머지 복합 요청에는 Generalist Single Agent를 선택했습니다.
-
-대량 비교 18회에서는 병렬화의 시간 단축을 관찰했으나 양쪽 모두 전체 성공 기준을 충족하지 못했습니다. 병렬 정책은 작업의 독립성을 고려한 설계 선택입니다.
-
-[실험 질문 및 사전 판정 규칙](data/eval/policy-v2.json) (소규모 반복 실험, 단일 평가자).
-
-### 9.3 Routing 검증
-
-실험에서 정한 배정 정책이 실제로 적용되는지 확인하기 위해 Python 서버에서 OpenAI로 각 질문을 1회 실행했습니다. 기존 확인 질문 6개와, 마지막 수정 전에 고정한 새 질문 8개입니다.
-
-| 질문&nbsp;유형 | N | 배정&nbsp;일치 | 중앙값(초) | 평균비용($) |
-| --- | ---: | ---: | ---: | ---: |
-| 대량 상품 비교 (Parallel) | 4 | 4/4 | 28.0 | 0.196 |
-| 식비 원인 + 해결책 (Adaptive) | 2 | 2/2 | 11.6 | 0.071 |
-| 절약+가족, 기사+절약, 그 밖의 복합 (Generalist Single) | 5 | 5/5 | 9.4 | 0.059 |
-| 단일 전문 영역 (Single Specialist) | 1 | 1/1 | 8.1 | 0.041 |
-| 장보기 준비, 구매 시점 질문 | 2 | 1/2 | 11.1 | 0.074 |
-| **합계** | **14** | **13/14** |  |  |
-
-장바구니는 장보기 준비를 요청한 질문에서만 바뀌었습니다. 검증은 실행 방식 배정과 장바구니 동작을 대상으로 하며, 마지막 화면 검수 중 추가 수정 이전의 결과입니다.
-
-질문 목록: [data/eval/routing-new-v2.json](data/eval/routing-new-v2.json), [data/eval/routing-new-v1.json](data/eval/routing-new-v1.json)
-
-### 9.4 실행 방식별 응답 시간과 비용
-
-지원 요청 66개 기준 참고 성능값입니다(본 Runtime에서 별도 실측하지 않음).
-
-| 실행&nbsp;방식 | 대표&nbsp;작업 | N | 중앙값(초) | P90(초) | 평균호출(회) | 평균비용($) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Deterministic Code | 가격/지출 조회, 목록 조작 | 32 | **&lt;0.1** | 1.4 | 0.1 | &lt;0.0001 |
-| Workflow | 장보기, 예산 반영 | 12 | 12.7 | 18.0 | 4.9 | 0.0083 |
-| Single Specialist | 영양, 남은 재료, 상황별 장보기 | 8 | 5.6 | 7.1 | 2.6 | 0.0024 |
-| Generalist Single Agent | 가족 식단, 기사 기반 지출 판단 | 8 | 8.1 | 20.2 | 2.4 | 0.0082 |
-| Parallel Multi-Agent | 대량 상품 비교 | 2 | 22.9 | 23.8 | 11.5 | 0.0312 |
-| Adaptive Multi-Agent | 식비 원인 분석, 해결책 | 4 | 7.5 | 13.0 | 3.3 | 0.0025 |
-
-**설계 효과:** 명확한 작업은 코드 중심으로 처리하고, 판단이 필요한 경우에만 Agent를 호출합니다.
-
 ## 10. 기술적 문제 해결과 성과
 
 고객이 Agent의 판단을 쉽게 확인하고 고칠 수 있어야 의사결정 부담이 줄어든다고 보았습니다. 전체 개발 시간의 약 80%를 Frontend와 고객 경험에 투자했습니다.
 
 | Problem | Engineering Solution | Measured&nbsp;Impact |
 |---|---|---|
-| Agent를 늘리면 비용과 지연이 커지는데 품질이 항상 오르지는 않음 | 같은 조건의 Single/Multi 비교로 질문 유형별 배정표를 결정 | [9장](#9-실험-및-검증-결과) |
-| 식비 원인은 결과에 따라 필요한 전문가가 다름 | 코드가 지출 변화를 분해하고 그 결과로 Agent를 구성 | [9장](#9-실험-및-검증-결과) |
-| 표현이 다르면 같은 의도를 놓침 | LLM Semantic Routing + 코드 확인 + 규칙 Fallback | [9장](#9-실험-및-검증-결과) |
-| Agent의 제안이 고객 동의 없이 장바구니에 반영될 위험 | 제안과 변경을 분리하는 Consent Gate | [9장](#9-실험-및-검증-결과) |
+| Agent를 늘리면 비용과 지연이 커지는데 품질이 항상 오르지는 않음 | 같은 조건의 Single/Multi 비교로 질문 유형별 배정표를 결정 | [2장](#2-실험-및-검증-결과) |
+| 식비 원인은 결과에 따라 필요한 전문가가 다름 | 코드가 지출 변화를 분해하고 그 결과로 Agent를 구성 | [2장](#2-실험-및-검증-결과) |
+| 표현이 다르면 같은 의도를 놓침 | LLM Semantic Routing + 코드 확인 + 규칙 Fallback | [2장](#2-실험-및-검증-결과) |
+| Agent의 제안이 고객 동의 없이 장바구니에 반영될 위험 | 제안과 변경을 분리하는 Consent Gate | [2장](#2-실험-및-검증-결과) |
 | 대량 비교에서 용도가 다른 상품이 대체품이 될 위험 | 종류, 속재료, 용도 규칙으로 후보를 거르고, 절감액은 코드가 전체 목록으로 계산 | 대량 비교 검증 4회에서 다른 종류, 용도 교체 0건, 상품별 월 절감액 표시 |
-| 과잉 추천 | 6개 추천 정책 Backtesting | [9장](#9-실험-및-검증-결과) |
+| 과잉 추천 | 6개 추천 정책 Backtesting | [2장](#2-실험-및-검증-결과) |
 
 | 설계&nbsp;과제 | 설계&nbsp;결정 |
 |---|---|
@@ -839,6 +870,21 @@ flowchart TB
 | 긴 설명 | 가족 수를 매번 다시 설명 | "갖ㄱ은 5명이야"처럼 오타가 있어도 5명으로 기억하고 기준을 한 번만 되물음 | 한 번 말하면 계속 기억 |
 | 긴 답변 | 줄글 속에 숫자가 묻힘 | "이번 주 5만원만 쓸 거야"에 예산 50,000원을 맞추고 총액과 남은 예산을 숫자로 답함 | 읽는 부담 감소 |
 | 반복 구매 | 매번 검색해서 담음 | "평소 먹던 것 담기" 한 번으로 살 때가 된 단골 상품과 수량을 담음 | 반복 작업이 한 번의 요청으로 끝남 |
+
+#### 식료품 Pain Point별 해결 방식 및 검증 범위
+
+| 식료품&nbsp;문제 | HistoryCart의&nbsp;대응 | 검증&nbsp;범위 |
+| --- | --- | --- |
+| 1. 반복 구매 의사결정 | 구매 주기 기반 목록 사전 준비, 상황별 상품 탐색 | 구현, 정책 Backtesting |
+| 2. 가격, 용량 및 할인 비교 | 단위 가격, 실제 결제액, 식비 원인 및 대체 후보 비교 | 구현, 단위 가격과 실제 결제액 분리 |
+| 3. HMR의 맛과 적합성 | 명시적 구매 경험과 선호 저장, 대체 후보 탐색 | 구매 경험 저장, 대체 후보 탐색 |
+| 4. 과다 구매와 식품 폐기 | 최근 구매 이력 기반 보류, 남은 재료 활용 및 명시된 보유 재료 제외 | 보유 재료 제외, 남은 재료 활용 |
+| 5. 가족별 선호 충돌 | 가족 조건 해석 및 필요한 전문 조회 | 복합 요청 처리, 가족 및 예산 복합 판단의 성공률은 제한적 |
+| 6. 영양정보 비교 | 공개 영양 참고값 조회, 상품 후보 탐색 및 미확인 수치 안내 | 영양 참고값 조회와 비교 |
+| 7. 신선식품 품질 | 계절 및 저장 시장 정보 활용 가능 | 간접 정보 활용, 실제 신선도 측정은 제외 |
+| 8. 재구매 및 대체 판단 | 개인별 구매 간격과 수량, 가격, 선호 기반 구매/보류 및 대체 비교 | 구현, 정책 Backtesting |
+
+위 표는 구현 및 기술 검증 범위이며 실제 고객 효과를 입증한 결과는 아닙니다.
 
 Claude Code와 Codex를 구현 및 교차 검토에 활용했습니다. 문제 정의, 제품 가설, 개발 우선순위, 실험 결과의 해석과 최종 설계 결정은 직접 수행했습니다.
 
@@ -879,6 +925,8 @@ Personal AI Agent가 축적하는 고객 맥락을 활용해 반복 사용의 �
 | 통계 및 ML 기반 예측 | Survival Analysis, Time Series Forecasting 및 Learning-to-Rank로 구매 시점과 수량 및 대안을 예측 |
 | Data-driven Orchestration | 실행 Trace와 평가 데이터로 Cost-sensitive Classification 및 Contextual Bandit 기반 정책을 비교 |
 | Agent Integration | 도메인별 Agent 및 외부 Personal AI의 A2A 협업, 고객 승인 범위의 Context 공유 |
+| 유사 고객 기반 구매 전략 | Collaborative Filtering과 Customer Embedding을 활용해 고객이 승인한 익명화된 구매 패턴에서 새로운 장보기 전략 생성 |
+| 불확실성 기반 개인화 | Hierarchical Bayesian Modeling으로 Cold Start 완화, Temporal Holdout 및 A/B Test로 예측 성능과 고객 가치 검증 |
 
 후속 계획이며 현재 구현과 구분합니다.
 
