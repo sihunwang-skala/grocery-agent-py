@@ -765,7 +765,7 @@ main { padding-top: 20px; }
 .chat .msg .reply-list li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
 .chat .msg .reply-list em { font-style: normal; color: var(--sub); }
 .chat .msg .reply-list b, .chat .msg .reply-total b { white-space: nowrap; }
-.chat .msg .reply-total { display: flex; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 6px; font-size: 16px; }
+.chat .msg .reply-total { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 6px; font-size: 16px; }
 .chat .msg mark { background: linear-gradient(transparent 58%, #f6d3e6 58%); color: inherit; font-weight: 700; }
 .chat .msg .unsure summary { color: var(--sub); font-size: 13px; margin-top: 6px; }
 .chat .msg .unsure p { color: var(--sub); font-size: 13px; }
@@ -780,7 +780,7 @@ main { padding-top: 20px; }
 .transcript .reply-list { list-style: none; margin: 0; padding: 0; white-space: normal; }
 .transcript .reply-list li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
 .transcript .reply-list b, .transcript .reply-total b { white-space: nowrap; }
-.transcript .reply-total { display: flex; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 6px; }
+.transcript .reply-total { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 6px; }
 .transcript mark { background: linear-gradient(transparent 58%, #f6d3e6 58%); color: inherit; font-weight: 700; }
 .turn .transcript { margin: 0 0 8px; }
 .turn .transcript time { align-self: flex-end; margin: 0; }

@@ -3,7 +3,7 @@ import { sessionId, won, getJson, postJson, streamRun } from './api.js';
 import { totals, defaultPick, swapAsAnswered } from './totals.js';
 import History, { Detail } from './History.jsx';
 import { whyLine, storeLine, surveyLine, changeLine, betterLine } from './ask-lines.js';
-import { eventProgress, investigated, runSteps } from './flow.js';
+import { eventProgress, investigated, runSteps, skippedAgents } from './flow.js';
 import { applyList, applyOps, cartOf } from './cart.js';
 import { Pic, Answer, ShotRow, NamedRow, Fold, CartContext, rich } from './pictures.jsx';
 import { IDEAS } from './ideas.js';
@@ -900,7 +900,7 @@ function ChatInner({ onResult, onAdd, onOps, cart, cartCount, cartTotal, phone, 
         // A quick step ("담아줘") changes the list itself and has no workflow to show.
         if (ops) {
           if (ops.length) onOps(ops);
-          say('agent', answer, undefined, { found, showing, groups: last.result.groups, choices: (choices ?? []).map((x) => ({ label: x.label, overrides: x.overrides })) });
+          say('agent', answer, skippedAgents(events).length ? runSteps(events) : undefined, { found, showing, groups: last.result.groups, choices: (choices ?? []).map((x) => ({ label: x.label, overrides: x.overrides })) });
           // After the list changes it is shown as it now stands.
           setStatus([]);
           return;
@@ -924,7 +924,7 @@ function ChatInner({ onResult, onAdd, onOps, cart, cartCount, cartTotal, phone, 
         // A greeting has no grounds to show.
         const chatted = events.some((e) => e.type === 'route' && e.intent === 'other');
         // An investigated answer shows what was looked up even when no product comes with it.
-        say('agent', text, !investigated(events) && (chatted || found || items.length === 0) ? undefined : withRows(runSteps(events), items), { found, showing, picked, choices: kept, checks: verdict?.checks, list, unsure: uncertainties.slice(0, 2) });
+        say('agent', text, !investigated(events) && !skippedAgents(events).length && (chatted || found || items.length === 0) ? undefined : withRows(runSteps(events), items), { found, showing, picked, choices: kept, checks: verdict?.checks, list, unsure: uncertainties.slice(0, 2) });
         // A result that is only partly checked says so on screen, so it is never read as complete.
         if (endingNote(last.result)) say('note', endingNote(last.result));
         if (items.length && !last.result.keepList) onResult(items, last.result.replaceList !== false);

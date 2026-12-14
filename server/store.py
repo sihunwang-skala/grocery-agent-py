@@ -373,6 +373,9 @@ def substitutes(session_id, user_id, product_id):
     for p in products:
         if p['id'] == original['id'] or p.get('unit') != original.get('unit') or not p.get('packageSize'):
             continue
+        # A clearance listing sold for its expiry date is not offered as a substitute, as in the shop search.
+        if '소비기한' in p['name']:
+            continue
         if not ((original.get('keyword') and p.get('keyword') == original['keyword'])
                 or (kind and kind_of(p['name']) == kind and (p.get('category') or [None])[0] == (original.get('category') or [None])[0])):
             continue

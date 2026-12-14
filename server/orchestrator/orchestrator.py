@@ -28,6 +28,7 @@ from .execute_tool import guard_tool
 from .fingerprint import fingerprint
 from .lifecycle import observe
 from .plan import build_plan, describe
+from .rules import read_by_rules
 from . import autonomy
 from .loopguard import LoopGuard
 from .context_budget import fit as fit_context
@@ -261,6 +262,17 @@ class Run:
         observe(f'{self.session_id}:{self.user_id}', stamped)
         if self._on_event:
             self._on_event(stamped)
+
+
+# The same proposal the product agent gives, from the figures alone; code still checks it afterwards.
+def _cheaper_by_code(session_id, user_id, product_id):
+    original = store.get_product(product_id)
+    found = store.substitutes(session_id, user_id, product_id)
+    best = next((s for s in found if s['price'] <= original['price'] and same_kind(original['name'], s['name'])), None)
+    if best:
+        return {'originalId': product_id, 'recommendedId': best['productId'], 'decision': 'SUBSTITUTE', 'reason': '같은 종류 중 단가가 낮고 결제 금액이 늘지 않는 상품이에요.'}
+    return {'originalId': product_id, 'recommendedId': product_id, 'decision': 'KEEP',
+            'reason': '더 싼 후보는 결제 금액이 늘거나 종류가 달라 그대로 뒀어요.' if found else '더 싼 같은 종류가 없어요.'}
 
 
 def _announce(run, constraints, tasks):
@@ -605,8 +617,18 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
     def names(ids):
         return [n for n in ((store.get_product(i) or {}).get('name') for i in (ids or [])) if n]
     plain = os.environ.get('ORCH_FAST_ROUTE') != '0' and PLAIN_REQUEST.fullmatch(message.strip()) and not (overrides or waiting or asked_base)
+    # Rule-first: a fixed command is read by code. A pending question, a button press or a mixed request is not.
+    ruled = None
+    if (os.environ.get('ORCH_FAST_ROUTE') != '0' and not (plain or resume or overrides or waiting or asked_base)
+            and not team.is_team(message) and not LASTING.search(message) and context.get('asked') != 'recommend'):
+        ruled = read_by_rules(message, [{'productId': k['productId'], 'name': k['name']} for k in known])
+    skipped = ['router'] if plain or ruled else []
+    if ruled:
+        run.emit({'type': 'execution_mode', 'mode': 'code', 'reason': '뜻이 정해진 요청이라 분류 AI를 부르지 않고 규칙으로 읽음', 'skipped': list(skipped)})
     if plain:
         heard = {'intent': 'prepare_list', 'feedback': [], 'targetProductIds': []}
+    elif ruled:
+        heard = ruled
     else:
         try:
             heard = await delegate(run, 'analyze', workers.router, message, {'products': known, 'previousMessage': previous, 'inList': names([c['productId'] for c in cart]),
@@ -745,9 +767,19 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
         # many products mean many lookups: the ceilings of this one run are raised, however the work is split
         run.budget.limits.update(maxWorkerCalls=12, maxToolCalls=90)
     plan = build_plan(route['intent'], constraints)
-    run.emit({'type': 'execution_mode', 'shape': heard.get('shape'), 'mode': 'parallel' if review else 'workflow', 'reason': '상품이 많아 나눠서 동시에 확인' if review else '순서가 정해진 장보기'})
-    if plain:
+    # A price or substitute question is answered from stored prices by code. A condition to weigh, or a why, still needs the agent.
+    by_code = (asked and not review and not overrides and not named_lock and not re.search(r'왜|원인|이유', message)
+               and all(k in ('relievePrice', 'wantsSaving') for k in constraints))
+    if by_code:
+        skipped.append('product-price-intelligence')
+    who = '분류 AI와 상품 가격 Agent' if 'router' in skipped else '상품 가격 Agent'
+    run.emit({'type': 'execution_mode', 'shape': heard.get('shape'), 'mode': 'code' if by_code else 'parallel' if review else 'workflow',
+              'reason': f'가격과 대체 후보를 저장된 자료로 계산해 {who}를 부르지 않음' if by_code else '상품이 많아 나눠서 동시에 확인' if review else '순서가 정해진 장보기',
+              **({'skipped': list(skipped)} if skipped else {})})
+    if 'router' in skipped:
         plan[0] = {**plan[0], 'owner': 'code', 'reason': '뜻이 정해진 문장이라 AI 분석 없이 시작'}
+    if by_code:
+        plan = [({**t, 'owner': 'code', 'reason': '저장된 가격과 대체 후보를 코드로 비교 (상품 가격 Agent 생략)'} if t['taskId'] == 'offers' else t) for t in plan]
     # For a list request code decides which products are on it, so the two workers need not wait for each other.
     # The exception is a named product with a count: the purchase worker sets that count, so that run stays in order.
     together = (os.environ.get('ORCH_PARALLEL') != '0' and route['intent'] == 'prepare_list'
@@ -768,20 +800,26 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
         run.talk = {**context, 'budget': command['budgetWon']}
     quick = bool(command) and (command['action'] in ('usual', 'prefer') or (command['action'] == 'budget' and not re.search(r'준비|짜 ?줘|목록', message)))
     planning = bool(re.search(r'장보기.*(준비|해결)|(안에서|맞춰|줄여|계절).*(준비|해결)|준비.*(계절|예산)', message))
+    def by_talk(step):
+        # Said as it really ran: code did the whole of it, whatever the plan above expected.
+        run.emit({'type': 'execution_mode', 'mode': 'code', 'reason': '분류 AI 없이 규칙으로 읽고 코드가 처리' if skipped else '분류 AI가 읽은 명령을 코드가 처리',
+                  **({'skipped': list(skipped)} if skipped else {})})
+        return finish(run, {**step, 'items': [], 'uncertainties': []})
+
     record = None if bulk else record_action(message)
     # "이번 주에는 만두는 필요 없어": taking it out of this week's list, not a lasting preference.
     this_week = re.match(r'^\s*이번 ?(?:주|엔)(?:에는|엔|는|에)?\s+(.+?)(?:은|는)\s*(?:필요 ?없|빼|안 ?(?:사|살))', message)
     if this_week and cart:
         step = run_talk(sessionId, userId, message, {'action': 'remove', 'targets': [{'word': this_week.group(1), 'quantity': None}]}, cart, context)
         if step:
-            return finish(run, {**step, 'items': [], 'uncertainties': []})
+            return by_talk(step)
     # "뭐 살 만한 거 추천해 줘": no kind named, so ask what they feel like instead of showing snacks.
     if re.search(r'(뭐|뭘|무엇).{0,8}(살 ?만|살까|사면|사야|추천)|살 ?만한 ?거|추천해 ?줘', message) and not record:
         from ..talk import product_asked
         if not product_asked(message):
             step = run_talk(sessionId, userId, message, {'action': 'recommend', 'targets': []}, cart, context)
             if step:
-                return finish(run, {**step, 'items': [], 'uncertainties': []})
+                return by_talk(step)
     # The answer to "요즘 어떤 게 당기세요?": a kind of food, or "아무거나".
     if (context or {}).get('asked') == 'recommend' and not record:
         from ..talk import product_asked
@@ -789,24 +827,24 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
         wanted = None if none_wanted else (product_asked(message) or re.sub(r'(이|가|을|를|은|는|요)?\s*(땡겨|당겨|먹고 ?싶어|좋아).*$', '', message.strip())[:20] or None)
         step = run_talk(sessionId, userId, message, {'action': 'recommend', 'answered': True, 'targets': [{'word': wanted, 'quantity': None}]}, cart, context)
         if step:
-            return finish(run, {**step, 'items': [], 'uncertainties': []})
+            return by_talk(step)
     # "만두 뭐 있는지 다 보여줘": showing every product of a kind is not a shopping plan, whatever the router guessed.
     listing = re.match(r'^\s*(\S+?)(?:은|는)?\s+(?:상품\s*)?(?:뭐 ?(?:가 )?있|어떤.{0,6}있|종류)', message)
     if listing and not record:
         step = run_talk(sessionId, userId, message, {'action': 'show', 'targets': [{'word': listing.group(1), 'quantity': None}]}, cart, context)
         if step:
-            return finish(run, {**step, 'items': [], 'uncertainties': []})
+            return by_talk(step)
     # "만두 비교해 줘": the kind's products side by side, cheapest for the same amount first.
     ranking = re.match(r'^\s*(\S+?)(?:은|는)?\s+(?:상품\s*)?비교(?:해|좀)', message)
     if ranking and not record and not re.search(r'대신|바꿔|양|용량', message):
         step = run_talk(sessionId, userId, message, {'action': 'rank', 'targets': [{'word': ranking.group(1), 'quantity': None}]}, cart, context)
         if step:
-            return finish(run, {**step, 'items': [], 'uncertainties': []})
+            return by_talk(step)
     if record or (command and command['action'] != 'none' and (not asks_list or quick) and not planning and not overrides):
         cmd = {'action': record, 'targets': []} if record else {**command, 'targets': [t for t in (command.get('targets') or [])]}
         step = run_talk(sessionId, userId, message, cmd, cart, context)
         if step:
-            return finish(run, {**step, 'items': [], 'uncertainties': []})
+            return by_talk(step)
 
     looked = _look_for(heard.get('wanted'), message, known)
     # "호빵도 같이 준비해 줘": a product never bought is searched, and put in with the usual list.
@@ -990,6 +1028,9 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
         prepare()
         if not S['list']:
             return set_task(run, 'offers', 'skipped', reason='담을 후보가 없음')
+        if by_code:
+            S['judged'] = {'items': [_cheaper_by_code(sessionId, userId, c['productId']) for c in S['list']], 'uncertainties': []}
+            return None
         # A long list is judged by several product workers at once; one that fails costs only its own products.
         groups = [S['list']]
         if len(S['list']) > GROUP_SIZE and os.environ.get('ORCH_FANOUT') != '0' and review:

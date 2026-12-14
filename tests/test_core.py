@@ -73,10 +73,10 @@ def test_feedback_is_isolated_per_session_and_rejects_unknown_types():
     assert len(store.get_feedback('b', 'mikyung')['excludedBrands']) == 0
 
 
-async def test_substitute_requests_go_straight_to_the_product_worker():
+async def test_substitute_requests_are_compared_by_code_without_the_product_agent():
     result = await run_request('t4', 'sujin', '저렴한 거', runtime=fake_runtime({'intent': 'find_substitute'}))
     started = [e['workerId'] for e in result['trace'] if e['type'] == 'worker_start']
-    assert started == ['router', 'product-price-intelligence']
+    assert started == ['router']
     assert len(result['items']) >= 4
 
 

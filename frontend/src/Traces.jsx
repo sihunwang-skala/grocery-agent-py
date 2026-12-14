@@ -151,11 +151,14 @@ export function Overview({ onShow }) {
 
 // How the orchestrator handled one run: routing, who was composed, how they ran, and what was checked.
 const SHAPES = { why_and_fix: '원인 분석 + 해결책', bulk_compare: '대량 상품 비교', save_with_family: '절약 + 가족', other: '그 밖의 요청' };
+const SKIPPED = { router: 'Semantic Router', 'product-price-intelligence': 'Product Price Agent' };
 const MODES = { code: 'Deterministic Code', workflow: 'Workflow', single: 'Single Specialist', solo: 'Generalist Single Agent', parallel: 'Parallel Multi-Agent', sequential: 'Sequential Multi-Agent', adaptive: 'Adaptive Multi-Agent' };
 function Orchestration({ events, graph }) {
   const chosen = events.filter((e) => e.type === 'execution_mode').at(-1);
   if (!chosen) return null;
   const delegation = events.find((e) => e.type === 'delegation');
+  const skipped = [...new Set(events.filter((e) => e.type === 'execution_mode').flatMap((e) => e.skipped ?? []))];
+  const routed = events.some((e) => e.type === 'worker_start' && e.workerId === 'router');
   const workers = graph.levels.map((level) => level.filter((n) => n.type === 'worker' && n.status !== 'skipped')).filter((level) => level.length);
   const together = workers.filter((level) => level.length > 1).length;
   const dropped = events.filter((e) => e.type === 'validation').reduce((sum, e) => sum + (e.dropped ?? 0), 0);
@@ -167,9 +170,10 @@ function Orchestration({ events, graph }) {
     <section className="panel orchestration">
       <h3>Orchestration</h3>
       <table className="evidence"><tbody>
-        <tr><th>Semantic Routing</th><td>{chosen.shape ? SHAPES[chosen.shape] : '규칙 기반 판단'}</td></tr>
+        <tr><th>Semantic Routing</th><td>{skipped.includes('router') ? '생략, 규칙으로 읽음' : chosen.shape ? SHAPES[chosen.shape] : routed ? '분류 AI가 판단' : '규칙 기반 판단'}</td></tr>
         <tr><th>Execution Strategy</th><td><b>{MODES[chosen.mode] ?? chosen.mode}</b>{chosen.reason && <span className="muted"> {chosen.reason}</span>}</td></tr>
         <tr><th>Agent Composition</th><td>{workers.length ? workers.map((level) => level.map(withCount).join(' + ')).join(' → ') : '모델 호출 없음'}{together > 0 && <span className="muted"> (+ 는 동시 실행)</span>}</td></tr>
+        {skipped.length > 0 && <tr><th>Skipped Model Calls</th><td>{skipped.map((id) => SKIPPED[id] ?? id).join(', ')}</td></tr>}
         {delegation && <tr><th>Conditional Delegation</th><td>{delegation.agents.map((a) => <div key={a.name}>{a.chosen ? '✓' : '✕'} {a.name} <span className="muted">{a.why}</span></div>)}</td></tr>}
         <tr><th>Validation</th><td>{dropped ? `근거 없는 내용 ${dropped}건 제외` : '제외한 내용 없음'}{rewrites > 0 && `, 다시 작성 ${rewrites}회`}</td></tr>
         {cart && <tr><th>Consent Gate</th><td>{cart.changed ? '고객이 요청해 장바구니 반영' : '요청이 없어 장바구니는 그대로'}</td></tr>}

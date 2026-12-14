@@ -9,8 +9,8 @@ export const WORKERS = [
 const label = Object.fromEntries(WORKERS);
 const ROUTE = {
   prepare_list: '장보기 준비: 구매 패턴 워커 → 상품 가격 워커',
-  price_check: '가격 확인: 구매 패턴 워커를 건너뛰고 상품 가격 워커로',
-  find_substitute: '대체 상품: 구매 패턴 워커를 건너뛰고 상품 가격 워커로',
+  price_check: '가격 확인: 구매 패턴 분석 없이 바로 가격 비교',
+  find_substitute: '대체 상품: 구매 패턴 분석 없이 바로 가격 비교',
   explain: '설명: 구매 패턴 워커까지만',
   feedback_only: '선호 저장만: 워커를 더 부르지 않음',
   other: '지원 밖 요청: 여기서 종료',
@@ -47,6 +47,8 @@ const LOOKUPS = {
 };
 const TEAM_MODES = ['solo', 'single', 'parallel', 'sequential', 'adaptive'];
 export const investigated = (events) => events.some((e) => e.type === 'execution_mode' && TEAM_MODES.includes(e.mode));
+// Models that were not asked because rules or figures were enough.
+export const skippedAgents = (events) => [...new Set(events.filter((e) => e.type === 'execution_mode').flatMap((e) => e.skipped ?? []))];
 
 // What a customer can be told about one run: what was checked and what came of it.
 // Timings are for the company and stay in the admin view.
@@ -60,10 +62,15 @@ export function runSteps(events) {
     'product-price-intelligence': items.length ? (swaps ? `대체 상품 ${swaps}종 제안` : '바꿀 상품 없음') : '',
   };
   const seen = new Map();
+  const skipped = skippedAgents(events);
+  if (skipped.includes('router')) seen.set('정해진 요청이라 바로 처리', 'AI 분석 생략');
+  if (skipped.includes('product-price-intelligence')) seen.set('저장한 가격으로 계산해 비교 (AI 가격 판단 생략)', results['product-price-intelligence']);
   for (const e of events) {
     if (e.type === 'worker_result' && names[e.workerId]) seen.set(names[e.workerId], results[e.workerId] ?? '');
     if (e.type === 'validation' && (e.stage === 'decisions' || e.stage === 'budget')) {
-      seen.set(VALIDATION[e.stage], e.stage === 'decisions' && items.length ? `장보기 목록에 ${added}종` : '');
+      // A list left as it is was only looked at, so nothing is said to be on it.
+      const looked = events.find((x) => x.type === 'done')?.result?.keepList;
+      seen.set(VALIDATION[e.stage], e.stage !== 'decisions' || !items.length ? '' : looked ? `${items.length}종 확인` : `장보기 목록에 ${added}종`);
     }
   }
   if (investigated(events)) {
