@@ -8,7 +8,7 @@
 
 ## 실행 방식은 질문 유형별로 선택
 
-Multi-Agent를 기본값으로 두지 않습니다. OpenAI 비교 실험에 따라 원인 분석과 해결책에는 Adaptive Multi-Agent, 일반 복합 요청에는 Generalist Single Agent를 우선합니다. 대량 상품 비교는 독립 작업의 구조에 맞춰 병렬 분할합니다. [실험 방법 및 결과](../README.md#92-execution-strategy-비교-실험). Claude SDK는 지원하되 최신 실험 결과는 OpenAI에 한정합니다.
+Multi-Agent를 기본값으로 두지 않습니다. OpenAI 비교 실험에 따라 원인 분석과 해결책에는 Adaptive Multi-Agent, 일반 복합 요청에는 Generalist Single Agent를 우선합니다. 대량 상품 비교는 독립 작업의 구조에 맞춰 병렬 분할합니다. [실험 방법 및 결과](../README.md#22-execution-strategy-비교-실험). Claude SDK는 지원하되 최신 실험 결과는 OpenAI에 한정합니다.
 
 ## 코드와 모델의 책임
 
