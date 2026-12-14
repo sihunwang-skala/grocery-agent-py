@@ -681,7 +681,7 @@ To balance recommendation coverage against unnecessary purchases, six policies u
 
 ### 9.2 Execution strategy comparison
 
-**Research question:** Does specialist collaboration improve quality enough to justify its additional latency and cost? The experiment informs the OpenAI execution policy; the Claude SDK remains the default runtime, but this comparison does not establish the same performance for Claude. The controlled comparison was conducted on a separate JavaScript implementation sharing the same routing design, tools and data; Python routing verification is reported separately.
+**Research question:** Does specialist collaboration improve quality enough to justify its additional latency and cost? The experiment informs the OpenAI execution policy; the Claude SDK remains the default runtime, but this comparison does not establish the same performance for Claude. This is a separate benchmark used to establish the execution policy; direct application measurements are reported in sections 9.3 and 9.4.
 
 | Design element | Condition |
 |---|---|
@@ -722,6 +722,19 @@ To verify that the policy is applied in actual execution, each question ran once
 | **Total** | **14** | **13/14** | | |
 
 The cart changed only for the request to prepare the list. The checks cover strategy assignment and cart behaviour. Questions: [routing-new-v2](data/eval/routing-new-v2.json), [routing-new-v1](data/eval/routing-new-v1.json)
+
+### 9.4 Latency by request type
+
+| Request type | Runs | Median latency | P90 |
+|---|---:|---:|---:|
+| Grocery planning | 10 | 1.28 s | 16.05 s |
+| List operations | 6 | 0.58 s | 1.41 s |
+| Savings | 9 | 13.32 s | 22.89 s |
+| Prices | 4 | 1.29 s | 13.15 s |
+| Purchase history | 9 | 1.22 s | 1.48 s |
+| Preferences | 8 | 2.43 s | 19.33 s |
+
+Aggregated from [46 previously measured requests](data/eval/latency.json). P90 uses the nearest-rank method. Strategy-level latency and estimated costs are reported in section 9.3.
 
 ## 10. Engineering problems and measured impact
 

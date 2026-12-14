@@ -733,7 +733,7 @@ flowchart TB
 
 ### 9.2 Execution Strategy 비교 실험
 
-**Research Question:** 복합 구매 판단에 전문 Agent의 협업이 실제로 필요한가, 아니면 하나의 Agent가 동일한 도구를 사용하는 편이 더 효율적인가? Agent 수 자체가 아니라 Task 특성에 따른 품질, 비용, 응답 시간의 Trade-off를 확인하여 Orchestrator의 배정 정책을 결정하는 것이 목적입니다. 비교 실험은 동일 설계, 데이터 및 도구를 공유하는 별도의 JavaScript 구현에서 수행했으며 Python의 Routing 검증과 구분합니다. 실행 정책의 실험 근거는 OpenAI에 한정되며 Claude SDK는 기본 Runtime으로 지원합니다.
+**Research Question:** 복합 구매 판단에 전문 Agent의 협업이 실제로 필요한가, 아니면 하나의 Agent가 동일한 도구를 사용하는 편이 더 효율적인가? Agent 수 자체가 아니라 Task 특성에 따른 품질, 비용, 응답 시간의 Trade-off를 확인하여 Orchestrator의 배정 정책을 결정하는 것이 목적입니다. 배정 정책 수립을 위한 별도 비교 실험이며, 본 앱의 직접 측정 결과는 9.3과 9.4에 정리했습니다. 실행 정책의 실험 근거는 OpenAI에 한정되며 Claude SDK는 기본 Runtime으로 지원합니다.
 
 | 설계 요소 | 실험 조건 |
 |---|---|
@@ -777,6 +777,19 @@ flowchart TB
 장바구니는 장보기 준비를 요청한 질문에서만 바뀌었습니다. 검증은 실행 방식 배정과 장바구니 동작을 대상으로 하며, 마지막 화면 검수 중 추가 수정 이전의 결과입니다.
 
 질문 목록: [data/eval/routing-new-v2.json](data/eval/routing-new-v2.json), [data/eval/routing-new-v1.json](data/eval/routing-new-v1.json)
+
+### 9.4 요청 유형별 응답 시간
+
+| 요청 유형 | 건수 | 중앙값 | P90 |
+|---|---:|---:|---:|
+| 장보기 | 10 | 1.28초 | 16.05초 |
+| 목록 조작 | 6 | 0.58초 | 1.41초 |
+| 절약 | 9 | 13.32초 | 22.89초 |
+| 가격 | 4 | 1.29초 | 13.15초 |
+| 구매 기록 | 9 | 1.22초 | 1.48초 |
+| 취향 | 8 | 2.43초 | 19.33초 |
+
+[기존 46개 요청의 실행 기록](data/eval/latency.json)을 집계했습니다. P90은 Nearest-rank 방식이며, 실행 방식별 응답 시간 및 추정 비용은 9.3에 제시했습니다.
 
 ## 10. 기술적 문제 해결과 성과
 
