@@ -8,6 +8,8 @@ HistoryCart is an AI agent that prepares the next grocery run from a customer's 
 
 ### Try it
 
+**Hosted demo:** [Customer app](https://historycart-agent.onrender.com/) | [Admin console](https://historycart-agent.onrender.com/admin) (free server, so the first visit can take about a minute; runs on the OpenAI runtime)
+
 Every component runs on one computer. Start it as described in [section 13](#13-setup-and-run), then open:
 
 | Screen | URL |

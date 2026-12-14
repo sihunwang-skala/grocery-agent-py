@@ -8,6 +8,8 @@ HistoryCart는 고객의 구매 이력과 개인 선호를 활용해 이번 장�
 
 ### 서비스 체험
 
+**배포 사이트:** [고객 화면](https://historycart-agent.onrender.com/) | [관리자 콘솔](https://historycart-agent.onrender.com/admin) (무료 서버라 첫 접속은 1분 정도 걸릴 수 있습니다. OpenAI Runtime으로 실행합니다.)
+
 모든 구성 요소가 컴퓨터 한 대에서 실행됩니다. [13장](#13-설치-및-실행-방법)대로 실행한 뒤 아래 화면을 열어 주세요.
 
 | 화면 | 주소 |
