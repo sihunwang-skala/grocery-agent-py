@@ -75,6 +75,26 @@ According to [Naver's August 2026 announcement about Kurly N Mart](https://www.n
 
 We studied the shopping behaviour of women aged 35–50 who buy groceries for their households, together with reported experiences and UX research on personal AI agents. The goal is to reduce both the repeated decisions of shopping and the new burden of using AI.
 
+### Pain point summary
+
+| # | Category | Pain Point | Customer problem | Product response |
+|---:|---|---|---|---|
+| 1 | Grocery | Repeat purchases | Customers repeatedly recall when and how much they bought and search for the same items. | Prepare lists from purchase cycles. |
+| 2 | Grocery | Price and budget | Comparing prices, pack sizes and discounts within a budget takes effort. | Compare unit prices, checkout totals and spending changes. |
+| 3 | Grocery | HMR suitability | Taste and quality may not suit the household. | Use purchase feedback and preferences to find alternatives. |
+| 4 | Grocery | Overbuying and waste | Ignoring leftovers can lead to duplicate purchases and waste. | Estimate leftovers, suggest meals and exclude known pantry items. |
+| 5 | Grocery | Conflicting preferences | Household members have different tastes, quantities and preferences. | Find products and meals that fit stated household constraints. |
+| 6 | Grocery | Nutrition comparison | Nutrition labels and serving sizes are difficult to compare. | Compare public reference values and flag missing information. |
+| 7 | Grocery | Fresh-food quality | Freshness and ripeness cannot be checked directly online. | Use seasonal and market information; quality data is future work. |
+| 8 | Grocery | Repurchase and substitution | Even when an item is due, price and preference changes complicate the choice. | Assess purchase need, price and alternatives. |
+| 9 | Personal AI Agent | Typing burden | Even simple actions require a natural-language request. | Direct controls for products, quantities and preferences. |
+| 10 | Personal AI Agent | Text-heavy answers | Prices and recommendation reasons are hard to find in long replies. | Product cards, price comparisons and cycle visuals. |
+| 11 | Personal AI Agent | Repeated context | Customers repeatedly explain budgets, household size and preferences. | Store and reuse personal settings and purchase feedback. |
+| 12 | Personal AI Agent | Unwanted proactive suggestions | Unrequested alerts or recommendations can be intrusive. | Prepare lists on opening; avoid unwanted alerts and purchase pressure. |
+| 13 | Personal AI Agent | Autonomy and payment concerns | Customers worry about orders or payments without consent. | Support decisions and list preparation; leave final decisions to customers. |
+| 14 | Personal AI Agent | Execution reliability | A plausible answer may not match what was actually done. | Split compound requests and validate products and constraints. |
+| 15 | Personal AI Agent | Latency | Model calls for simple requests add waiting time and cost. | Use a deterministic fast path; invoke agents only when needed. |
+
 ### Problems in grocery shopping (8 pain points)
 
 The initial MVP focused on repeated purchase decisions and changing purchase conditions. Six additional grocery problems extend that scope; they overlap and should not be added as independent market sizes.
