@@ -44,7 +44,7 @@ The product UI and sample requests are in Korean; English meanings are given her
 
 ### Contents
 
-[Market](#1-market-and-category) | [Pain points](#2-customer-problems-and-pain-points) | [Target customer](#3-target-customer-and-personas) | [Product design](#4-product-design) | [Features](#5-core-features-and-66-grocery-ideas) | [Scenarios](#6-service-scenarios)
+[Market](#1-market-and-category) | [Pain points](#2-customer-and-personal-ai-agent-problems-15-pain-points) | [Target customer](#3-target-customer-and-personas) | [Product design](#4-product-design) | [Features](#5-core-features-and-66-grocery-ideas) | [Scenarios](#6-service-scenarios)
 
 [Data](#7-data) | [AI agent design](#8-ai-agent-design) | [Experiments](#9-experiments-and-verification) | [Problems and impact](#10-engineering-problems-and-measured-impact) | [Customer study](#11-customer-study-design) | [Next](#12-next-directions) | [Setup](#13-setup-and-run) | [Documents](#14-documents)
 
@@ -71,7 +71,7 @@ According to [Naver's August 2026 announcement about Kurly N Mart](https://www.n
 | Measurability | Time to a final list, edit rate and missed items can be measured |
 | Retention | Context and feedback accumulate with reuse |
 
-## 2. Customer problems and pain points
+## 2. Customer and Personal AI Agent Problems: 15 Pain Points
 
 We studied the shopping behaviour of women aged 35–50 who buy groceries for their households, together with reported experiences and UX research on personal AI agents. The goal is to reduce both the repeated decisions of shopping and the new burden of using AI.
 
