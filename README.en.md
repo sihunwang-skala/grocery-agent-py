@@ -179,7 +179,7 @@ These studies and cases support the design and are not generalised to the perfor
 Assumptions: one grocery run a week, 20–30 minutes of decisions each, 15,000 KRW per hour of opportunity cost, 500,000 KRW of monthly grocery spending.
 
 | Item | Yearly estimate |
-|---|---:|
+| --- | --- |
 | Decision time | 17.3–26 hours |
 | Opportunity cost of time | 260,000–390,000 KRW |
 | Overpayment and unneeded purchases (assumed 3–5% of spending) | 180,000–300,000 KRW |
@@ -193,8 +193,8 @@ The core target is Korean women aged 35–50 who buy groceries for their househo
 
 **Five personas represent distinct purchasing patterns and decision-making needs.** Jeong Mi-kyung (43, two children), the default demo customer, illustrates the tension between family preferences and budget constraints, informed by a [2025 Yonhap interview](https://www.yna.co.kr/view/AKR20251206026000030).
 
-| Persona | Behaviour and design focus | Cumulative item purchases | Distinct items | Source article |
-|---|---|---:|---:|---|
+| Persona | Behaviour | Purchases | Items | Source article |
+| --- | --- | ---: | ---: | --- |
 | Jeong Mi-kyung (43) | Repeat buying, family preference, rising prices | 697 | 19 | [Yonhap, 2025](https://www.yna.co.kr/view/AKR20251206026000030) |
 | Han Su-jin (46) | Weekend shopping, discounts and substitutes | 469 | 19 | [Edaily, 2022](https://m3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01125046632365656) |
 | Choi Hye-won (39) | Working, saving time | 734 | 18 | [Asiae, 2017](https://view.asiae.co.kr/article/2017041916071855846) |
@@ -210,8 +210,8 @@ The same table as the admin console: the 5 most bought items over 24 months. "Ch
 <details>
 <summary>Jeong Mi-kyung</summary>
 
-| Product | Purchases | Median gap (days) | Days since purchase | Days until due | Judgment | Change (%) |
-| --- | ---: | ---: | --- | --- | --- | ---: |
+| Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
 | 행복한콩 국산콩100% 두부 부침용 180g | 73 | 10 | 4 | 6 | Hold | +0.1 |
 | 비비고 포기배추김치 900g | 52 | 14 | 15 | -1 | Buy | +25.0 |
 | 고메 크리스피너겟 450g | 52 | 14 | 11 | 3 | Cycle close | +13.6 |
@@ -225,8 +225,8 @@ Seasonal items: 농심 신라면 120g 20봉, 백설 찹쌀 호떡믹스 400g
 <details>
 <summary>Han Su-jin</summary>
 
-| Product | Purchases | Median gap (days) | Days since purchase | Days until due | Judgment | Change (%) |
-| --- | ---: | ---: | --- | --- | --- | ---: |
+| Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
 | 비비고 수제 진한 고기만두 327g | 104 | 7 | 7 | 0 | Buy | +16.4 |
 | 해찬들 물로만 끓여도 깊고진한 차돌 된장찌개 양념 450g | 52 | 14 | 13 | 1 | Buy | +0.0 |
 | 미정당 어묵떡볶이 346g(용기형) | 52 | 14 | 6 | 8 | Hold | +0.1 |
@@ -240,8 +240,8 @@ Seasonal items: 미정당 국산쌀 떡국떡 1kg
 <details>
 <summary>Choi Hye-won</summary>
 
-| Product | Purchases | Median gap (days) | Days since purchase | Days until due | Judgment | Change (%) |
-| --- | ---: | ---: | --- | --- | --- | ---: |
+| Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
 | 햇반컵반 불닭마요덮밥 219g | 73 | 10 | 5 | 5 | Cycle close | +0.1 |
 | 비비고 윤주모 셰프 황태국 200g | 72 | 10 | 11 | -1 | Buy | +0.1 |
 | 햇반 스팸김치 볶음밥 220g(용기형) | 61 | 12 | 7 | 5 | Cycle close | +0.1 |
@@ -255,8 +255,8 @@ Seasonal items: 햇반 동지팥죽 420g
 <details>
 <summary>Park Eun-young</summary>
 
-| Product | Purchases | Median gap (days) | Days since purchase | Days until due | Judgment | Change (%) |
-| --- | ---: | ---: | --- | --- | --- | ---: |
+| Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
 | 더건강한 저당 닭가슴살 데리야끼맛 120g | 104 | 7 | 8 | -1 | Buy | +19.1 |
 | 매일우유 저지방 1% 200ml 24팩 | 35 | 21 | 10 | 11 | Hold | +0.0 |
 | 크레잇 실속 물만두 1kg | 34 | 21 | 19 | 2 | Buy | +0.0 |
@@ -270,8 +270,8 @@ Seasonal items: 삼호 부산어묵 골드사각 200g
 <details>
 <summary>Yoon Seo-young</summary>
 
-| Product | Purchases | Median gap (days) | Days since purchase | Days until due | Judgment | Change (%) |
-| --- | ---: | ---: | --- | --- | --- | ---: |
+| Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
 | 더건강한 닭가슴살 소시지 청양고추 80g | 104 | 7 | 8 | -1 | Buy | +17.6 |
 | 행복한콩 국산콩 순두부 330g | 104 | 7 | 4 | 3 | Cycle close | -0.1 |
 | 행복한콩 국산콩100% 두부 찌개용 180g | 73 | 10 | 8 | 2 | Buy | +0.1 |
@@ -351,8 +351,8 @@ The MVP focuses on judgment and list preparation. Ordering and payment, automati
 
 Signing in as the default demo customer (Jeong Mi-kyung) shows timing and price per product.
 
-| Product | From synthetic history | Judgment |
-|---|---|---|
+| Product | Purchase history | Judgment |
+| --- | --- | --- |
 | Bibigo cabbage kimchi 900g | 52 purchases, every 14 days, last 15 days ago | Candidate; +25% against past price, compare alternatives |
 | Tofu for pan-frying 180g | 73 purchases, every 10 days, last 4 days ago | Hold |
 | Gomez crispy nuggets 450g | 52 purchases, every 14 days, last 11 days ago | Cycle close |
@@ -378,7 +378,7 @@ Results reflect the demo customer's history and list state at the time.
 **Real products and public price data are combined with synthetic purchase history, kept separate.**
 
 | Data | Size | Use |
-|---|---:|---|
+| --- | --- | --- |
 | Crawled [CJ The Market](https://www.cjthemarket.com/) products | 2,467 | Names, photos, sizes, prices, substitute search |
 | [Consumer Agency store survey](https://www.data.go.kr/data/15083256/fileData.do) | 232,841 rows | 592 products across 438 stores |
 | [Consumer Agency monthly averages](https://www.data.go.kr/data/15143890/fileData.do) | 42,066 rows | 495 products, 2020–2024 |
@@ -391,7 +391,7 @@ Results reflect the demo customer's history and list state at the time.
 
 Names, sizes and units differ between the two sources, so matches are typed and each type has its own comparison scope.
 
-| Match type | Products | Share (%) | Use |
+| Match type | Products | Share&nbsp;(%) | Use |
 | --- | ---: | ---: | --- |
 | Identical product | 32 | 1.3 | Direct price comparison |
 | Same product, different size | 109 | 4.4 | Unit price comparison |
@@ -453,7 +453,7 @@ One worker definition runs on the **Claude Agent SDK (default)** or the OpenAI R
 
 ### 8.2 Agents: 13 roles and tool permissions
 
-| # | Role | Responsibility | Tools | Model (GPT-6 family) |
+| # | Role | Responsibility | Tools | Model&nbsp;(GPT-6) |
 | ---: | --- | --- | --- | --- |
 | 1 | Intent (semantic router) | Intent, question type, purchase conditions | none | luna |
 | 2 | Purchase | Repurchase candidates and patterns | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` | luna |
@@ -601,7 +601,7 @@ sequenceDiagram
 
 Live OpenAI runs; the same structure is visible in the console's example records.
 
-| Strategy | Request | Composition | Time (s) | Cost (USD) |
+| Strategy | Request | Composition | Time&nbsp;(s) | Cost&nbsp;(USD) |
 | --- | --- | --- | ---: | ---: |
 | Adaptive | "Why did we spend more, and how can we cut it?" | Intent, then Spending + Preference together, Shopping scout, Writer | 15.2 | 0.063 |
 | Parallel | "Compare everything we usually buy." | Intent, Purchase, Product ×4 together, code validation | 18.5 | 0.186 |
@@ -670,7 +670,7 @@ Code owns cycles, unit prices, budgets, totals, permissions, limits and cart cha
 
 To balance recommendation coverage against unnecessary purchases, six policies used only the history available at each evaluation point to predict up to five products bought in the following 14 days.
 
-| Policy | Precision (%) | Recall (%) | NDCG | Unnecessary rate (%) | Seasonal recall (%) |
+| Policy | Precision&nbsp;(%) | Recall&nbsp;(%) | NDCG | Unneeded&nbsp;(%) | Seasonal&nbsp;recall&nbsp;(%) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | A. Last purchase and overall median interval | 57.4 | 40.6 | 0.484 | 0.4 | 43.3 |
 | B. Frequency, last 90 days | 61.1 | **68.0** | **0.749** | 23.2 | 13.5 |
@@ -697,8 +697,8 @@ To balance recommendation coverage against unnecessary purchases, six policies u
 
 A run passes when all required items and constraints are satisfied without factual errors. Savings totals were made available to both arms and affected cases rerun.
 
-| Question type | Success (single / multi) | Completion (%) | Median latency (s) | Mean cost (USD) | Choice |
-| --- | --- | --- | --- | --- | --- |
+| Question type | Success (single / multi) | Completion&nbsp;(%) | Median&nbsp;(s) | Avg&nbsp;cost&nbsp;(USD) | Choice |
+| --- | --- | ---: | ---: | ---: | --- |
 | Habit + nutrition | **9/9** / 5/9 | 100 / 94 | **4.4** / 13.6 | 0.037 / 0.034 | Single |
 | Saving + family | 3/9 / 3/9 | 67 / 67 | **7.0** / 14.6 | **0.035** / 0.089 | Single |
 | News + habit + saving | 8/9 / **9/9** | 97 / 100 | **5.8** / 12.3 | 0.037 / 0.049 | Single |
@@ -714,7 +714,7 @@ The separate 18-run bulk comparison showed reduced latency, but neither arm met 
 
 To verify that the policy is applied in actual execution, each question ran once on the Python server with OpenAI: 6 earlier check questions and 8 previously unused questions. These results precede a later UI-review fix and measure routing rather than overall answer success.
 
-| Question type | Runs | Assigned as designed | Median latency (s) | Mean cost (USD) |
+| Question type | Runs | Matched | Median&nbsp;(s) | Avg&nbsp;cost&nbsp;(USD) |
 | --- | ---: | ---: | ---: | ---: |
 | Many-product comparison (parallel) | 4 | 4/4 | 28.0 | 0.196 |
 | Cause + remedy (adaptive) | 2 | 2/2 | 11.6 | 0.071 |
@@ -729,14 +729,14 @@ The cart changed only for the request to prepare the list. The checks cover stra
 
 Reference performance for 66 supported requests (not independently measured on this runtime).
 
-| Execution Strategy | Representative tasks | Requests | Median latency (s) | P90 (s) | Mean LLM calls | Mean cost (USD) |
+| Strategy | Examples | Requests | Median&nbsp;(s) | P90&nbsp;(s) | Avg&nbsp;calls | Avg&nbsp;cost&nbsp;(USD) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Deterministic Code | Price lookup, add/remove products, spending lookup | 32 | **&lt;0.1** | 1.4 | 0.1 | &lt;0.0001 |
-| Workflow | Grocery planning, budget constraints | 12 | 12.7 | 18.0 | 4.9 | 0.0083 |
-| Single Specialist | Nutrition comparison, meals from available ingredients, occasion-based shopping | 8 | 5.6 | 7.1 | 2.6 | 0.0024 |
-| Generalist Single Agent | Family-aware meals, decisions combining news and spending | 8 | 8.1 | 20.2 | 2.4 | 0.0082 |
+| Deterministic Code | Price/spending lookup, list edits | 32 | **&lt;0.1** | 1.4 | 0.1 | &lt;0.0001 |
+| Workflow | Grocery planning, budgets | 12 | 12.7 | 18.0 | 4.9 | 0.0083 |
+| Single Specialist | Nutrition, leftovers, occasion shopping | 8 | 5.6 | 7.1 | 2.6 | 0.0024 |
+| Generalist Single Agent | Family meals, news-aware spending | 8 | 8.1 | 20.2 | 2.4 | 0.0082 |
 | Parallel Multi-Agent | Bulk product comparison | 2 | 22.9 | 23.8 | 11.5 | 0.0312 |
-| Adaptive Multi-Agent | Spending cause analysis and remedies | 4 | 7.5 | 13.0 | 3.3 | 0.0025 |
+| Adaptive Multi-Agent | Spending causes, remedies | 4 | 7.5 | 13.0 | 3.3 | 0.0025 |
 
 **Design effect:** Deterministic tasks use code-first execution; agents are invoked only when judgment is required.
 
@@ -755,8 +755,8 @@ We judged that the decision burden only falls when customers can easily check an
 
 ### Before and after by pain point
 
-| Pain | Usual way | HistoryCart (actual behaviour) | What changes for the customer |
-|---|---|---|---|
+| Pain | Usual way | Actual result | Customer impact |
+| --- | --- | --- | --- |
 | Unwanted suggestions | The app picks and pushes | Only due items are added, and stated conditions are applied | Changes only as asked |
 | Fear of automatic payment | Delegation runs to checkout | Says it cannot pay and offers to prepare the list | Payment stays with the customer |
 | Dropped parts of compound requests | Handled as one lump | Split into removal, comparison and recommendation | Nothing is missed |
@@ -770,8 +770,8 @@ Claude Code and Codex were used for implementation and cross-review. Problem def
 
 Next, target customers will compare their usual way of shopping with HistoryCart.
 
-| Study | Participants and method | Measures |
-|---|---|---|
+| Study | Method | Measures |
+| --- | --- | --- |
 | Problem validation | 8–12 women aged 35–50, interviews and observation | Frequency, severity, current workarounds |
 | MVP value | 15–20 people, crossover on similar tasks | Time to final list, searches, edits, missed and unneeded items, trust |
 | Memory and retention | 4 weeks of use | Preference uptake, edit rate, reuse, time |
