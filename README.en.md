@@ -31,7 +31,7 @@ The product UI and sample requests are in Korean; English meanings are given her
 
 ### How the requirements are met
 
-| Requirement | How it is met | Where to check |
+| Requirement | Implementation | Reference |
 |---|---|---|
 | Run all components on one computer | One FastAPI server serves both the API and the React screens. Data is stored in local files; the external calls are mainly to the model API | `server/app.py`, [section 13](#13-setup-and-run) |
 | Build the orchestration layer from scratch | Task planning, DAG scheduler, delegation contracts, tool authorization, run limits, validation and replanning are written in this repository. No agent framework is used | `server/orchestrator/`, [section 8](#8-ai-agent-design) |
@@ -74,26 +74,6 @@ According to [Naver's August 2026 announcement about Kurly N Mart](https://www.n
 ## 2. Customer and Personal AI Agent Problems: 15 Pain Points
 
 We studied the shopping behaviour of women aged 35–50 who buy groceries for their households, together with reported experiences and UX research on personal AI agents. The goal is to reduce both the repeated decisions of shopping and the new burden of using AI.
-
-### Pain point summary
-
-| # | Category | Pain Point | Customer problem | Product response |
-|---:|---|---|---|---|
-| 1 | Grocery | Repeat purchases | Customers repeatedly recall when and how much they bought and search for the same items. | Prepare lists from purchase cycles. |
-| 2 | Grocery | Price and budget | Comparing prices, pack sizes and discounts within a budget takes effort. | Compare unit prices, checkout totals and spending changes. |
-| 3 | Grocery | HMR suitability | Taste and quality may not suit the household. | Use purchase feedback and preferences to find alternatives. |
-| 4 | Grocery | Overbuying and waste | Ignoring leftovers can lead to duplicate purchases and waste. | Estimate leftovers, suggest meals and exclude known pantry items. |
-| 5 | Grocery | Conflicting preferences | Household members have different tastes, quantities and preferences. | Find products and meals that fit stated household constraints. |
-| 6 | Grocery | Nutrition comparison | Nutrition labels and serving sizes are difficult to compare. | Compare public reference values and flag missing information. |
-| 7 | Grocery | Fresh-food quality | Freshness and ripeness cannot be checked directly online. | Use seasonal and market information; quality data is future work. |
-| 8 | Grocery | Repurchase and substitution | Even when an item is due, price and preference changes complicate the choice. | Assess purchase need, price and alternatives. |
-| 9 | Personal AI Agent | Typing burden | Even simple actions require a natural-language request. | Direct controls for products, quantities and preferences. |
-| 10 | Personal AI Agent | Text-heavy answers | Prices and recommendation reasons are hard to find in long replies. | Product cards, price comparisons and cycle visuals. |
-| 11 | Personal AI Agent | Repeated context | Customers repeatedly explain budgets, household size and preferences. | Store and reuse personal settings and purchase feedback. |
-| 12 | Personal AI Agent | Unwanted proactive suggestions | Unrequested alerts or recommendations can be intrusive. | Prepare lists on opening; avoid unwanted alerts and purchase pressure. |
-| 13 | Personal AI Agent | Autonomy and payment concerns | Customers worry about orders or payments without consent. | Support decisions and list preparation; leave final decisions to customers. |
-| 14 | Personal AI Agent | Execution reliability | A plausible answer may not match what was actually done. | Split compound requests and validate products and constraints. |
-| 15 | Personal AI Agent | Latency | Model calls for simple requests add waiting time and cost. | Use a deterministic fast path; invoke agents only when needed. |
 
 ### Problems in grocery shopping (8 pain points)
 
@@ -194,11 +174,31 @@ Sending a simple price lookup or cart edit through an LLM adds waiting time and 
 
 These studies and cases support the design and are not generalised to the performance of any competing service. [PICKLE](https://apps.apple.com/kr/app/%ED%94%BC%ED%81%B4-%EB%82%98%EB%A7%8C%EC%9D%98-ai-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8/id6795790129?platform=iphone&see-all=reviews) also offers shopping features.
 
+### Pain point summary
+
+| # | Category | Pain&nbsp;Point | Customer&nbsp;problem | Product&nbsp;response |
+|---:|---|---|---|---|
+| 1 | Grocery | Repeat purchases | Customers repeatedly recall when and how much they bought and search for the same items. | Prepare lists from purchase cycles. |
+| 2 | Grocery | Price and budget | Comparing prices, pack sizes and discounts within a budget takes effort. | Compare unit prices, checkout totals and spending changes. |
+| 3 | Grocery | HMR suitability | Taste and quality may not suit the household. | Use purchase feedback and preferences to find alternatives. |
+| 4 | Grocery | Overbuying and waste | Ignoring leftovers can lead to duplicate purchases and waste. | Estimate leftovers, suggest meals and exclude known pantry items. |
+| 5 | Grocery | Conflicting preferences | Household members have different tastes, quantities and preferences. | Find products and meals that fit stated household constraints. |
+| 6 | Grocery | Nutrition comparison | Nutrition labels and serving sizes are difficult to compare. | Compare public reference values and flag missing information. |
+| 7 | Grocery | Fresh-food quality | Freshness and ripeness cannot be checked directly online. | Use seasonal and market information; quality data is future work. |
+| 8 | Grocery | Repurchase and substitution | Even when an item is due, price and preference changes complicate the choice. | Assess purchase need, price and alternatives. |
+| 9 | Personal AI Agent | Typing burden | Even simple actions require a natural-language request. | Direct controls for products, quantities and preferences. |
+| 10 | Personal AI Agent | Text-heavy answers | Prices and recommendation reasons are hard to find in long replies. | Product cards, price comparisons and cycle visuals. |
+| 11 | Personal AI Agent | Repeated context | Customers repeatedly explain budgets, household size and preferences. | Store and reuse personal settings and purchase feedback. |
+| 12 | Personal AI Agent | Unwanted proactive suggestions | Unrequested alerts or recommendations can be intrusive. | Prepare lists on opening; avoid unwanted alerts and purchase pressure. |
+| 13 | Personal AI Agent | Autonomy and payment concerns | Customers worry about orders or payments without consent. | Support decisions and list preparation; leave final decisions to customers. |
+| 14 | Personal AI Agent | Execution reliability | A plausible answer may not match what was actually done. | Split compound requests and validate products and constraints. |
+| 15 | Personal AI Agent | Latency | Model calls for simple requests add waiting time and cost. | Use a deterministic fast path; invoke agents only when needed. |
+
 ### Potential economic size of the pain points
 
 Assumptions: one grocery run a week, 20–30 minutes of decisions each, 15,000 KRW per hour of opportunity cost, 500,000 KRW of monthly grocery spending.
 
-| Item | Yearly estimate |
+| Item | Yearly&nbsp;estimate |
 | --- | --- |
 | Decision time | 17.3–26 hours |
 | Opportunity cost of time | 260,000–390,000 KRW |
@@ -213,7 +213,7 @@ The core target is Korean women aged 35–50 who buy groceries for their househo
 
 **Five personas represent distinct purchasing patterns and decision-making needs.** Jeong Mi-kyung (43, two children), the default demo customer, illustrates the tension between family preferences and budget constraints, informed by a [2025 Yonhap interview](https://www.yna.co.kr/view/AKR20251206026000030).
 
-| Persona | Behaviour | Purchases | Items | Source article |
+| Persona | Behaviour | Purchases | Items | Source&nbsp;article |
 | --- | --- | ---: | ---: | --- |
 | Jeong Mi-kyung (43) | Repeat buying, family preference, rising prices | 697 | 19 | [Yonhap, 2025](https://www.yna.co.kr/view/AKR20251206026000030) |
 | Han Su-jin (46) | Weekend shopping, discounts and substitutes | 469 | 19 | [Edaily, 2022](https://m3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01125046632365656) |
@@ -225,11 +225,11 @@ The five personas have 3,114 item purchases over 24 months and 79 distinct items
 
 ### Repurchase judgment by persona
 
-The same table as the admin console: the 5 most bought items over 24 months. "Change" is the current price against the last synthetic price paid; it is reference only and never adds an item by itself. Product names are kept in Korean.
+The five most frequently purchased items over 24 months, using the same data as the admin console. Count is cumulative item purchases; Gap, Elapsed and Due are measured in days (a negative Due means overdue). Change (%) compares the current price with the last synthetic price paid; a price increase alone never adds an item to the list. Product names are kept in Korean.
 
 #### Jeong Mi-kyung
 
-| Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
+| Product | Count | Gap | Elapsed | Due | Judgment | Change&nbsp;(%) |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
 | 행복한콩 국산콩100% 두부 부침용 180g | 73 | 10 | 4 | 6 | Hold | +0.1 |
 | 비비고 포기배추김치 900g | 52 | 14 | 15 | -1 | Buy | +25.0 |
@@ -242,7 +242,7 @@ Seasonal items: 농심 신라면 120g 20봉, 백설 찹쌀 호떡믹스 400g
 
 #### Han Su-jin
 
-| Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
+| Product | Count | Gap | Elapsed | Due | Judgment | Change&nbsp;(%) |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
 | 비비고 수제 진한 고기만두 327g | 104 | 7 | 7 | 0 | Buy | +16.4 |
 | 해찬들 물로만 끓여도 깊고진한 차돌 된장찌개 양념 450g | 52 | 14 | 13 | 1 | Buy | +0.0 |
@@ -255,7 +255,7 @@ Seasonal items: 미정당 국산쌀 떡국떡 1kg
 
 #### Choi Hye-won
 
-| Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
+| Product | Count | Gap | Elapsed | Due | Judgment | Change&nbsp;(%) |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
 | 햇반컵반 불닭마요덮밥 219g | 73 | 10 | 5 | 5 | Cycle close | +0.1 |
 | 비비고 윤주모 셰프 황태국 200g | 72 | 10 | 11 | -1 | Buy | +0.1 |
@@ -268,7 +268,7 @@ Seasonal items: 햇반 동지팥죽 420g
 
 #### Park Eun-young
 
-| Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
+| Product | Count | Gap | Elapsed | Due | Judgment | Change&nbsp;(%) |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
 | 더건강한 저당 닭가슴살 데리야끼맛 120g | 104 | 7 | 8 | -1 | Buy | +19.1 |
 | 매일우유 저지방 1% 200ml 24팩 | 35 | 21 | 10 | 11 | Hold | +0.0 |
@@ -281,7 +281,7 @@ Seasonal items: 삼호 부산어묵 골드사각 200g
 
 #### Yoon Seo-young
 
-| Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
+| Product | Count | Gap | Elapsed | Due | Judgment | Change&nbsp;(%) |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
 | 더건강한 닭가슴살 소시지 청양고추 80g | 104 | 7 | 8 | -1 | Buy | +17.6 |
 | 행복한콩 국산콩 순두부 330g | 104 | 7 | 4 | 3 | Cycle close | -0.1 |
@@ -302,7 +302,7 @@ In ordinary shopping the customer recalls and searches for items from an empty c
 
 **HistoryCart puts items whose cycle is due or close into the cart beforehand. The customer reviews a list where repeated decisions are already handled, then gets help with this week's budget or family changes.**
 
-| Decision | Usual way | HistoryCart |
+| Decision | Usual&nbsp;way | HistoryCart |
 |---|---|---|
 | What and when to buy | Remember items and last dates | Candidates from cycles and seasons |
 | How much | Re-judge usual amount and situation | Past quantity, family size and guests |
@@ -316,7 +316,7 @@ In ordinary shopping the customer recalls and searches for items from an empty c
 
 ### Customer value
 
-| Value | Design direction |
+| Value | Design&nbsp;direction |
 |---|---|
 | Time | Less searching, record checking and comparing |
 | Stress | Fewer conditions and choices to judge |
@@ -361,7 +361,7 @@ The MVP focuses on judgment and list preparation. Ordering and payment, automati
 
 Signing in as the default demo customer (Jeong Mi-kyung) shows timing and price per product.
 
-| Product | Purchase history | Judgment |
+| Product | Purchase&nbsp;history | Judgment |
 | --- | --- | --- |
 | Bibigo cabbage kimchi 900g | 52 purchases, every 14 days, last 15 days ago | Candidate; +25% against past price, compare alternatives |
 | Tofu for pan-frying 180g | 73 purchases, every 10 days, last 4 days ago | Hold |
@@ -370,7 +370,7 @@ Signing in as the default demo customer (Jeong Mi-kyung) shows timing and price 
 
 ### Sample conversations (live runs)
 
-| Request (Korean, translated) | Result |
+| Request (translated) | Result |
 |---|---|
 | Skip laver this week and keep it within 30,000 won | Laver excluded this week; list built at 24,111 won with held items and quantity options |
 | Remove kimchi, compare ramen, recommend a child's snack | Split into removal, comparison and recommendation, shown per item |
@@ -401,7 +401,7 @@ Results reflect the demo customer's history and list state at the time.
 
 Names, sizes and units differ between the two sources, so matches are typed and each type has its own comparison scope.
 
-| Match type | Products | Share&nbsp;(%) | Use |
+| Match&nbsp;type | Products | Share&nbsp;(%) | Use |
 | --- | ---: | ---: | --- |
 | Identical product | 32 | 1.3 | Direct price comparison |
 | Same product, different size | 109 | 4.4 | Unit price comparison |
@@ -611,7 +611,7 @@ sequenceDiagram
 
 Live OpenAI runs; the same structure is visible in the console's example records.
 
-| Strategy | Request | Composition | Time&nbsp;(s) | Cost&nbsp;(USD) |
+| Strategy | Request | Composition | Time&nbsp;(s) | Cost&nbsp;($) |
 | --- | --- | --- | ---: | ---: |
 | Adaptive | "Why did we spend more, and how can we cut it?" | Intent, then Spending + Preference together, Shopping scout, Writer | 15.2 | 0.063 |
 | Parallel | "Compare everything we usually buy." | Intent, Purchase, Product ×4 together, code validation | 18.5 | 0.186 |
@@ -680,7 +680,7 @@ Code owns cycles, unit prices, budgets, totals, permissions, limits and cart cha
 
 To balance recommendation coverage against unnecessary purchases, six policies used only the history available at each evaluation point to predict up to five products bought in the following 14 days.
 
-| Policy | Precision&nbsp;(%) | Recall&nbsp;(%) | NDCG | Unneeded&nbsp;(%) | Seasonal&nbsp;recall&nbsp;(%) |
+| Policy | Precision&nbsp;(%) | Recall&nbsp;(%) | NDCG | Unneeded&nbsp;(%) | Seasonal recall (%) |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | A. Last purchase and overall median interval | 57.4 | 40.6 | 0.484 | 0.4 | 43.3 |
 | B. Frequency, last 90 days | 61.1 | **68.0** | **0.749** | 23.2 | 13.5 |
@@ -695,7 +695,7 @@ To balance recommendation coverage against unnecessary purchases, six policies u
 
 **Research question:** Does specialist collaboration improve quality enough to justify its additional latency and cost? The experiment informs the OpenAI execution policy; the Claude SDK remains the default runtime, but this comparison does not establish the same performance for Claude. This is a separate benchmark used to establish the execution policy; direct application measurements are reported in section 9.3.
 
-| Design element | Condition |
+| Design&nbsp;element | Condition |
 |---|---|
 | Baseline / treatment | Generalist single agent vs multi-agent on matched requests |
 | Controls | Same model settings, tools, data, limits, required items, substitution rules, validation and at most one rewrite |
@@ -705,9 +705,9 @@ To balance recommendation coverage against unnecessary purchases, six policies u
 | Evaluation | Predefined requirements and decision rules; one developer graded blind to execution arm |
 | Metrics | Task success, completeness, factual and constraint checks, median latency and mean estimated upper-bound cost |
 
-A run passes when all required items and constraints are satisfied without factual errors. Savings totals were made available to both arms and affected cases rerun.
+A run passes when all required items and constraints are satisfied without factual errors. Savings totals were made available to both arms and affected cases rerun. Paired results are shown in single-agent / multi-agent (S/M) order.
 
-| Question type | Success (single / multi) | Completion&nbsp;(%) | Median&nbsp;(s) | Avg&nbsp;cost&nbsp;(USD) | Choice |
+| Question&nbsp;type | Success&nbsp;(S/M) | Completion&nbsp;(%) | Median&nbsp;(s) | Avg&nbsp;cost&nbsp;($) | Choice |
 | --- | --- | ---: | ---: | ---: | --- |
 | Habit + nutrition | **9/9** / 5/9 | 100 / 94 | **4.4** / 13.6 | 0.037 / 0.034 | Single |
 | Saving + family | 3/9 / 3/9 | 67 / 67 | **7.0** / 14.6 | **0.035** / 0.089 | Single |
@@ -724,7 +724,7 @@ The separate 18-run bulk comparison showed reduced latency, but neither arm met 
 
 To verify that the policy is applied in actual execution, each question ran once on the Python server with OpenAI: 6 earlier check questions and 8 previously unused questions. These results precede a later UI-review fix and measure routing rather than overall answer success.
 
-| Question type | Runs | Matched | Median&nbsp;(s) | Avg&nbsp;cost&nbsp;(USD) |
+| Question&nbsp;type | Runs | Matched | Median&nbsp;(s) | Avg&nbsp;cost&nbsp;($) |
 | --- | ---: | ---: | ---: | ---: |
 | Many-product comparison (parallel) | 4 | 4/4 | 28.0 | 0.196 |
 | Cause + remedy (adaptive) | 2 | 2/2 | 11.6 | 0.071 |
@@ -739,7 +739,7 @@ The cart changed only for the request to prepare the list. The checks cover stra
 
 Reference performance for 66 supported requests (not independently measured on this runtime).
 
-| Strategy | Examples | Requests | Median&nbsp;(s) | P90&nbsp;(s) | Avg&nbsp;calls | Avg&nbsp;cost&nbsp;(USD) |
+| Strategy | Examples | Requests | Median&nbsp;(s) | P90&nbsp;(s) | Avg&nbsp;calls | Avg&nbsp;cost&nbsp;($) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Deterministic Code | Price/spending lookup, list edits | 32 | **&lt;0.1** | 1.4 | 0.1 | &lt;0.0001 |
 | Workflow | Grocery planning, budgets | 12 | 12.7 | 18.0 | 4.9 | 0.0083 |
@@ -754,7 +754,7 @@ Reference performance for 66 supported requests (not independently measured on t
 
 We judged that the decision burden only falls when customers can easily check and correct what the agent decided. About 80% of development time went into the frontend and customer experience.
 
-| Problem | Engineering solution | Measured impact |
+| Problem | Engineering solution | Measured&nbsp;impact |
 |---|---|---|
 | More agents add cost and latency without always adding quality | Assignment table decided by a like-for-like single/multi comparison | [Section 9](#9-experiments-and-verification) |
 | Which specialist is needed depends on the finding | Code splits the spending change and composes agents from it | [Section 9](#9-experiments-and-verification) |
@@ -763,9 +763,18 @@ We judged that the decision burden only falls when customers can easily check an
 | A product with another use could be offered as a substitute | Kind, filling and use rules; savings computed by code over the whole list | 0 cross-kind or cross-use swaps in 4 comparison runs, monthly saving shown per product |
 | Over-recommendation | Backtesting of 6 policies | [Section 9](#9-experiments-and-verification) |
 
+| Design challenge | Design decision |
+|---|---|
+| Natural-language flexibility vs UI convenience | Natural language for compound conditions; direct manipulation for simple actions; product-centered visual-first UX |
+| Limited access to real customer histories | Five synthetic personas informed by public consumer behavior, real products, and a separate 100-household synthetic evaluation dataset |
+| Unstructured product names and pack sizes | Product entity resolution and quantity normalization |
+| Unit prices vs actual spending | Display savings and checkout totals separately |
+| Autonomy and execution safety | Delegation contracts, tool permissions, execution budgets, loop guards, trust levels and checkpoints |
+| Personalization and customer control | Separate temporary exclusions from lasting preferences; store only explicit feedback and support editing and cancellation |
+
 ### Before and after by pain point
 
-| Pain | Usual way | Actual result | Customer impact |
+| Pain | Usual&nbsp;way | Actual&nbsp;result | Customer&nbsp;impact |
 | --- | --- | --- | --- |
 | Unwanted suggestions | The app picks and pushes | Only due items are added, and stated conditions are applied | Changes only as asked |
 | Fear of automatic payment | Delegation runs to checkout | Says it cannot pay and offers to prepare the list | Payment stays with the customer |
