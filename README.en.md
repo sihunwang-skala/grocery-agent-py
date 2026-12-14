@@ -24,7 +24,7 @@ The product UI and sample requests are in Korean; English meanings are given her
 | Item | Detail |
 |---|---|
 | Category | Groceries (repeat-purchase items) |
-| Target customer | Korean women aged 35\~50 who mainly shop for their household |
+| Target customer | Korean women aged 35–50 who mainly shop for their household |
 | Tech stack | Python, FastAPI, Claude Agent SDK, OpenAI Responses API, React |
 | Scope | 66 grocery requests across 9 areas, 12 personal settings, 13 agent/LLM roles, 5 execution modes (6 paths including two single-agent paths), one custom orchestrator |
 | Verification | 293/293 server tests, 16/16 UI tests, live-model (OpenAI) execution-strategy assignment 13/14, 0 unrequested cart changes |
@@ -73,7 +73,7 @@ According to [Naver's August 2026 announcement about Kurly N Mart](https://www.n
 
 ## 2. Customer problems and pain points
 
-We studied the shopping behaviour of women aged 35\~50 who buy groceries for their households, together with reported experiences and UX research on personal AI agents. The goal is to reduce both the repeated decisions of shopping and the new burden of using AI.
+We studied the shopping behaviour of women aged 35–50 who buy groceries for their households, together with reported experiences and UX research on personal AI agents. The goal is to reduce both the repeated decisions of shopping and the new burden of using AI.
 
 ### Problems in grocery shopping (8 pain points)
 
@@ -176,20 +176,20 @@ These studies and cases support the design and are not generalised to the perfor
 
 ### Potential economic size of the pain points
 
-Assumptions: one grocery run a week, 20\~30 minutes of decisions each, 15,000 KRW per hour of opportunity cost, 500,000 KRW of monthly grocery spending.
+Assumptions: one grocery run a week, 20–30 minutes of decisions each, 15,000 KRW per hour of opportunity cost, 500,000 KRW of monthly grocery spending.
 
 | Item | Yearly estimate |
 |---|---:|
-| Decision time | 17.3\~26 hours |
-| Opportunity cost of time | 260,000\~390,000 KRW |
-| Overpayment and unneeded purchases (assumed 3\~5% of spending) | 180,000\~300,000 KRW |
-| **Total potential burden** | **440,000\~690,000 KRW** |
+| Decision time | 17.3–26 hours |
+| Opportunity cost of time | 260,000–390,000 KRW |
+| Overpayment and unneeded purchases (assumed 3–5% of spending) | 180,000–300,000 KRW |
+| **Total potential burden** | **440,000–690,000 KRW** |
 
-If list-making time falls 30% and overpayment and unneeded purchases of 3\~5% are cut, the potential customer value is about 258,000\~417,000 KRW a year. This is a scenario to test, not a measured result, and time value is separate from cash saved.
+If list-making time falls 30% and overpayment and unneeded purchases of 3–5% are cut, the potential customer value is about 258,000–417,000 KRW a year. This is a scenario to test, not a measured result, and time value is separate from cash saved.
 
 ## 3. Target customer and personas
 
-The core target is Korean women aged 35\~50 who buy groceries for their household, where repeat needs, price pressure, family preference and limited time collide. Five synthetic personas with different buying styles are built on behaviour found in public consumer interviews.
+The core target is Korean women aged 35–50 who buy groceries for their household, where repeat needs, price pressure, family preference and limited time collide. Five synthetic personas with different buying styles are built on behaviour found in public consumer interviews.
 
 **Five personas represent distinct purchasing patterns and decision-making needs.** Jeong Mi-kyung (43, two children), the default demo customer, illustrates the tension between family preferences and budget constraints, informed by a [2025 Yonhap interview](https://www.yna.co.kr/view/AKR20251206026000030).
 
@@ -381,7 +381,7 @@ Results reflect the demo customer's history and list state at the time.
 |---|---:|---|
 | Crawled [CJ The Market](https://www.cjthemarket.com/) products | 2,467 | Names, photos, sizes, prices, substitute search |
 | [Consumer Agency store survey](https://www.data.go.kr/data/15083256/fileData.do) | 232,841 rows | 592 products across 438 stores |
-| [Consumer Agency monthly averages](https://www.data.go.kr/data/15143890/fileData.do) | 42,066 rows | 495 products, 2020\~2024 |
+| [Consumer Agency monthly averages](https://www.data.go.kr/data/15143890/fileData.do) | 42,066 rows | 495 products, 2020–2024 |
 | 5 demo customers (synthetic) | 3,114 | 24 months of item purchases, patterns and personalization |
 | 100 synthetic evaluation households | 37,226 | Policy comparison, separate from demo customers |
 
@@ -418,11 +418,11 @@ Names, sizes and units differ between the two sources, so matches are typed and 
 
 ```mermaid
 flowchart TB
-  UI["React customer app / admin console"] --> API["FastAPI / SSE"]
+  UI["React App<br/>Admin Console"] --> API["FastAPI / SSE"]
   API --> SR["Semantic router"]
   subgraph ORC["Custom orchestrator"]
-    SR --> SEL["Execution strategy selector"]
-    SEL --> SCH["Planner + DAG scheduler"]
+    SR --> SEL["Strategy<br/>Selector"]
+    SEL --> SCH["Planner<br/>DAG Scheduler"]
     SCH --> VAL["Validation"]
     VAL --> GATE["Consent gate"]
   end
@@ -436,8 +436,8 @@ flowchart TB
   PAR --> POOL
   ADA --> POOL
   POOL --> TOOL["Scoped tools"]
-  TOOL --> DATA[("History / memory / catalog / reference data")]
-  POOL --> R["Runtime adapter"]
+  TOOL --> DATA[("History / Memory<br/>Catalog / Reference")]
+  POOL --> R["Runtime<br/>Adapter"]
   R --> CL["Claude Agent SDK (default)"]
   R --> OA["OpenAI Responses API"]
   GATE --> OUT["Answer / cart"]
@@ -532,9 +532,66 @@ The console's **Conditional Delegation** row shows who was chosen, who was left 
 
 ### 8.6 Dependency-aware scheduling and parallel execution
 
+```mermaid
+flowchart TB
+  AN["Analyze"] --> HI["History"]
+  AN --> SE["Season"]
+  SE --> OF["Offers"]
+  HI --> CH["Check"]
+  OF --> CH
+  CH -. "Constraint violation" .-> RP["Replan"] --> RC["Recheck"]
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> pending
+  pending --> running: Dependencies ready
+  pending --> skipped: Not needed
+  pending --> blocked: Dependency failed
+  running --> succeeded
+  running --> failed: Retry exhausted
+  succeeded --> [*]
+  failed --> [*]
+```
+
 The scheduler rejects duplicate ids and missing or cyclic dependencies, runs ready tasks concurrently (for example `history` and `offers`), starts a task that needs another result afterwards, marks dependents of a failed task `blocked` while the writer proceeds with what was found, and accepts tasks at run time up to a limit.
 
 ### 8.7 Real runs
+
+```mermaid
+sequenceDiagram
+  actor U as Customer
+  participant O as Orchestrator
+  participant SP as Spending
+  participant PR as Preference
+  participant SC as Scout
+  participant W as Writer
+  U->>O: Cause and remedy
+  O->>O: Decompose spending change
+  par Adaptive
+    O->>SP: Analyze spending
+  and
+    O->>PR: Analyze habits
+  end
+  O->>SC: Find alternatives using findings
+  O->>W: Validated findings
+  W-->>U: Cause and remedy
+```
+
+```mermaid
+sequenceDiagram
+  actor U as Customer
+  participant O as Orchestrator
+  participant PU as Purchase
+  participant P as Product x4
+  U->>O: Compare usual products
+  O->>PU: Purchase patterns
+  par Parallel
+    O->>P: Product groups 1-4
+  end
+  O->>O: Normalize prices and validate
+  O-->>U: Comparison; cart unchanged without consent
+```
 
 Live OpenAI runs; the same structure is visible in the console's example records.
 
@@ -546,9 +603,33 @@ Live OpenAI runs; the same structure is visible in the console's example records
 
 ### 8.8 Memory and context
 
+```mermaid
+flowchart TB
+  F["Feedback"] --> V{"Validate"}
+  V --> M[("Personal memory")]
+  M --> S["Select candidates"]
+  M --> A["Filter alternatives"]
+  M --> Q["Adjust quantity"]
+  S --> L["Next shopping list"]
+  A --> L
+  Q --> L
+  L --> F
+```
+
 Feedback is validated and stored: "not this week" excludes for 7 days, "never this brand" persists, "that was too much" lowers quantity. Preferences the customer saved survive context trimming.
 
 ### 8.9 Evaluation, validation, observability
+
+```mermaid
+flowchart TB
+  A["Agent proposal"] --> S{"Schema"}
+  S --> T{"Tool scope"}
+  T --> V{"Validate facts and constraints"}
+  V -->|"Violation"| R["Filter / retry / replan"]
+  V -->|"Pass"| G{"Cart change requested?"}
+  G -->|"Yes"| C["Update cart"]
+  G -->|"No"| O["Show suggestion"]
+```
 
 | Area | Implementation |
 |---|---|
@@ -661,8 +742,8 @@ Next, target customers will compare their usual way of shopping with HistoryCart
 
 | Study | Participants and method | Measures |
 |---|---|---|
-| Problem validation | 8\~12 women aged 35\~50, interviews and observation | Frequency, severity, current workarounds |
-| MVP value | 15\~20 people, crossover on similar tasks | Time to final list, searches, edits, missed and unneeded items, trust |
+| Problem validation | 8–12 women aged 35–50, interviews and observation | Frequency, severity, current workarounds |
+| MVP value | 15–20 people, crossover on similar tasks | Time to final list, searches, edits, missed and unneeded items, trust |
 | Memory and retention | 4 weeks of use | Preference uptake, edit rate, reuse, time |
 
 **The primary metric is time to a final grocery list.** Initial targets: 30% shorter, zero violations of stated must-have conditions, no increase in missed or excess purchases. These are goals, not results.
