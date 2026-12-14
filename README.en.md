@@ -453,21 +453,23 @@ One worker definition runs on the **Claude Agent SDK (default)** or the OpenAI R
 
 ### 8.2 Agents: 13 roles and tool permissions
 
-| # | Role | Responsibility | Tools | GPT model |
+| # | Role | Responsibility | Tools | Model (GPT-6 family) |
 | ---: | --- | --- | --- | --- |
-| 1 | Intent (semantic router) | Intent, question type, purchase conditions | none | 6-luna |
-| 2 | Purchase | Repurchase candidates and patterns | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` | 6-luna |
-| 3 | Product | Products, price comparison, substitutes | `get_product_offer`, `search_products`, `get_price_history`, `find_substitutes` | 6.1-terra |
-| 4 | Market researcher | Stored articles, observed and surveyed prices | `read_news`, `get_price_changes`, `get_survey_price` | 6-luna |
-| 5 | Spending analyst | Splits spending change into price, quantity, items | `get_monthly_spending`, `compare_spending` | 6-luna |
-| 6 | Preference analyst | Habit changes and saved preferences | `get_habits`, `get_saved_preferences` | 6-luna |
-| 7 | Family coordinator | Household conditions | `get_habits`, `get_saved_preferences`, `search_products` | 6-luna |
-| 8 | Meal planner | Leftovers and meals | `get_probably_at_home`, `search_products` | 6-luna |
-| 9 | Nutrition analyst | Nutrition references | `get_nutrition`, `search_products` | 6-luna |
-| 10 | Shopping scout | Product search and fit of alternatives | `search_products` | 6.1-terra |
-| 11 | Coordinator | Chooses specialists and follow-ups | none | 6.1-terra |
-| 12 | Synthesizer (writer) | Writes from validated findings | none | 6.1-terra |
-| 13 | Generalist | One agent reads and judges several areas | all specialist lookups (10) | 6.1-terra |
+| 1 | Intent (semantic router) | Intent, question type, purchase conditions | none | luna |
+| 2 | Purchase | Repurchase candidates and patterns | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` | luna |
+| 3 | Product | Products, price comparison, substitutes | `get_product_offer`, `search_products`, `get_price_history`, `find_substitutes` | terra |
+| 4 | Market researcher | Stored articles, observed and surveyed prices | `read_news`, `get_price_changes`, `get_survey_price` | luna |
+| 5 | Spending analyst | Splits spending change into price, quantity, items | `get_monthly_spending`, `compare_spending` | luna |
+| 6 | Preference analyst | Habit changes and saved preferences | `get_habits`, `get_saved_preferences` | luna |
+| 7 | Family coordinator | Household conditions | `get_habits`, `get_saved_preferences`, `search_products` | luna |
+| 8 | Meal planner | Leftovers and meals | `get_probably_at_home`, `search_products` | luna |
+| 9 | Nutrition analyst | Nutrition references | `get_nutrition`, `search_products` | luna |
+| 10 | Shopping scout | Product search and fit of alternatives | `search_products` | terra |
+| 11 | Coordinator | Chooses specialists and follow-ups | none | terra |
+| 12 | Synthesizer (writer) | Writes from validated findings | none | terra |
+| 13 | Generalist | One agent reads and judges several areas | all specialist lookups (10) | terra |
+
+`luna`: `gpt-6-luna`, `terra`: `gpt-6.1-terra`.
 
 Parallel instances are not counted as roles. [contracts.py](server/orchestrator/contracts.py) checks tool permissions at handoff and at every call.
 

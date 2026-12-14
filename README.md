@@ -493,21 +493,23 @@ Worker 정의는 하나이고 Runtime Adapter가 **Claude Agent SDK(기본)** �
 
 ### 8.2 Agent 구성: 13개 역할과 Tool 권한
 
-| # | Agent / LLM 역할 | 책임 | Tool 권한 | GPT 모델 |
+| # | Agent / LLM 역할 | 책임 | Tool 권한 | 모델 (GPT-6 계열) |
 | ---: | --- | --- | --- | --- |
-| 1 | Intent (Semantic Router) | 의도, 질문 유형, 구매 조건 추출 | 없음 | 6-luna |
-| 2 | Purchase | 재구매 후보와 개인 구매 패턴 | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` | 6-luna |
-| 3 | Product | 상품, 가격 비교, 대체 상품 | `get_product_offer`, `search_products`, `get_price_history`, `find_substitutes` | 6.1-terra |
-| 4 | Market Researcher | 저장 기사, 관측 가격 변화, 매장 조사 가격 | `read_news`, `get_price_changes`, `get_survey_price` | 6-luna |
-| 5 | Spending Analyst | 지출 변화를 가격, 수량, 품목으로 분해 | `get_monthly_spending`, `compare_spending` | 6-luna |
-| 6 | Preference Analyst | 구매 습관 변화와 저장한 선호 | `get_habits`, `get_saved_preferences` | 6-luna |
-| 7 | Family Coordinator | 가족 조건 조율 | `get_habits`, `get_saved_preferences`, `search_products` | 6-luna |
-| 8 | Meal Planner | 남은 재료 활용과 식단 | `get_probably_at_home`, `search_products` | 6-luna |
-| 9 | Nutrition Analyst | 영양 참고값 비교 | `get_nutrition`, `search_products` | 6-luna |
-| 10 | Shopping Scout | 상품 탐색과 대안 적합성 | `search_products` | 6.1-terra |
-| 11 | Coordinator | 담당 선택과 후속 Task 제안 | 없음 | 6.1-terra |
-| 12 | Synthesizer (Writer) | 검증된 조사 결과로 답 작성 | 없음 | 6.1-terra |
-| 13 | Generalist | 여러 영역을 한 Agent가 조회하고 판단 | 전문 조회 Tool 전체 (10개) | 6.1-terra |
+| 1 | Intent (Semantic Router) | 의도, 질문 유형, 구매 조건 추출 | 없음 | luna |
+| 2 | Purchase | 재구매 후보와 개인 구매 패턴 | `get_user_context`, `get_purchase_history`, `analyze_purchase_patterns` | luna |
+| 3 | Product | 상품, 가격 비교, 대체 상품 | `get_product_offer`, `search_products`, `get_price_history`, `find_substitutes` | terra |
+| 4 | Market Researcher | 저장 기사, 관측 가격 변화, 매장 조사 가격 | `read_news`, `get_price_changes`, `get_survey_price` | luna |
+| 5 | Spending Analyst | 지출 변화를 가격, 수량, 품목으로 분해 | `get_monthly_spending`, `compare_spending` | luna |
+| 6 | Preference Analyst | 구매 습관 변화와 저장한 선호 | `get_habits`, `get_saved_preferences` | luna |
+| 7 | Family Coordinator | 가족 조건 조율 | `get_habits`, `get_saved_preferences`, `search_products` | luna |
+| 8 | Meal Planner | 남은 재료 활용과 식단 | `get_probably_at_home`, `search_products` | luna |
+| 9 | Nutrition Analyst | 영양 참고값 비교 | `get_nutrition`, `search_products` | luna |
+| 10 | Shopping Scout | 상품 탐색과 대안 적합성 | `search_products` | terra |
+| 11 | Coordinator | 담당 선택과 후속 Task 제안 | 없음 | terra |
+| 12 | Synthesizer (Writer) | 검증된 조사 결과로 답 작성 | 없음 | terra |
+| 13 | Generalist | 여러 영역을 한 Agent가 조회하고 판단 | 전문 조회 Tool 전체 (10개) | terra |
+
+`luna`: `gpt-6-luna`, `terra`: `gpt-6.1-terra`.
 
 병렬 인스턴스는 별도 역할로 세지 않습니다. Tool 권한은 [contracts.py](server/orchestrator/contracts.py)가 위임 시점과 호출 시점에 각각 확인합니다. Worker 정의: `server/workers.py`, 모델 설정: [server/models.py](server/models.py)
 
