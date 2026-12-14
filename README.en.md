@@ -4,7 +4,9 @@
 
 [한국어](README.md)
 
-HistoryCart is an AI agent that prepares the next grocery run from a customer's purchase history and preferences. Instead of searching from an empty cart, the customer starts from a list of items whose repurchase cycle is due or close, then only tells the agent what has changed.
+HistoryCart is a personalized shopping agent designed to address 15 pain points in grocery shopping and the use of existing personal AI agents. It uses purchase history and personal preferences to prepare grocery lists proactively and support complex purchasing decisions involving price comparisons, budgets, and household preferences. A product-centered UI reduces the burden of repetitive natural-language input and lengthy text responses.
+
+Its key differentiator is a **Custom Orchestrator** that selects the appropriate execution strategy based on the intent and complexity of each request: deterministic code, workflows, single-agent execution, or multi-agent collaboration. Rather than invoking agents for every request, it composes and coordinates specialists only when needed, balancing response quality, latency, and cost.
 
 ### Try it
 
