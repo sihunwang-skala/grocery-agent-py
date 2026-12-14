@@ -583,7 +583,7 @@ async def run_team(run, message, research=None, shape=None):
         run.partial = True
 
     lines = [f for group in box['findings'] if not (box['swaps'] and group['by'] == '대체 상품') for f in group['findings']]
-    answer = box['answer'] or ('\n'.join(f'· {f}' for f in lines[:8]) if lines else '지금은 조사하지 못했어요. 잠시 후 다시 말씀해 주세요.')
+    answer = box['answer'] or ('\n'.join(f'· {f}' for f in lines[:8]) if lines else ('지금은 조사하지 못했어요. 잠시 후 다시 말씀해 주세요.' if run.partial else '저장해 둔 자료에는 확인되는 내용이 없어요.'))
     if box['swaps']:    # the amounts are computed here, so the app lists them itself
         total = saved_total()
         answer += '\n\n바꾸면 아낄 수 있는 것\n' + '\n'.join(f"· {s['from']} → {s['to']}: 한 달 약 {s['monthlySavingWon']:,}원" for s in box['swaps'])

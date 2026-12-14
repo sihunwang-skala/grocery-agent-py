@@ -217,7 +217,7 @@ function SummaryCard({ card }) {
         <button type="button" key={title} aria-pressed={shown === title} className={shown === title ? 'on' : ''} onClick={() => setShown(shown === title ? null : title)}><b>{list.length}</b><small>{title}</small></button>
       ))}</div>
       {shown && (rows.length
-        ? <span className="shot-strip">{rows.map((r) => (r.price != null ? <ShotRow key={r.id} p={{ name: r.name, imageUrl: r.imageUrl, price: r.price, unit: r.price, productId: r.productId }} /> : <span className="shot-row" key={r.id}><Pic name={r.name} /><span className="shot-grow"><span>{r.name}</span>{r.detail && <small style={{ display: 'block' }}>{r.detail}</small>}</span></span>))}</span>
+        ? <span className="shot-strip">{rows.map((r) => <ShotRow key={r.id} p={{ productId: r.productId ?? r.id, name: r.name, imageUrl: r.imageUrl, price: r.price, unit: r.price, note: r.price == null ? r.detail : undefined }} />)}</span>
         : <p className="sum-empty">{shown}이 없어요.</p>)}
       {card.rest && <small>{card.rest}</small>}
     </div>
@@ -230,15 +230,16 @@ function AskCard({ card }) {
     <div className="list-a">
       {card.caption && <em>{card.caption}</em>}
       {card.rows.map((r) => (
-        <React.Fragment key={r.id}>
-        {r.from && <section className="from">{r.from.img ? <img src={r.from.img} alt="" /> : <Pic name={r.from.name} />}<span><b>{r.from.name}</b><small>지금 담긴 상품</small></span><strong>{r.from.detail}</strong></section>}
-        <section>
-          {r.img ? <img src={r.img} alt="" /> : <Pic name={r.name} />}
-          <span><b>{r.name}</b>{r.detail && <small>{r.detail}</small>}{r.note && <small className="good">{r.note}</small>}{r.news && <Outlook view={r.news} />}</span>
-          {r.add ? <span className="side"><strong>{r.value}</strong><AddAlongside id={r.id} /></span> : r.value && <span className="val"><strong className={r.tone}>{r.value}</strong>{r.per && <small>{r.per}</small>}</span>}
-          {r.record && <button type="button" onClick={() => tapped(`${r.name} 지난 기록`, { record: r.id })}>보기</button>}
-        </section>
-        </React.Fragment>
+        <div className="ask-row" key={r.id}>
+          {r.from && <ShotRow p={{ name: r.from.name, imageUrl: r.from.img, note: `지금 담긴 상품 · ${r.from.detail}` }} />}
+          <ShotRow p={{ name: r.name, productId: r.from ? undefined : r.id, imageUrl: r.img, note: <>
+            {r.detail && <span className="row-line">{r.detail}</span>}
+            {r.note && <span className="row-line good">{r.note}</span>}
+            {r.value && <span className="row-line"><strong className={r.tone}>{r.value}</strong>{r.per && ` · ${r.per}`}</span>}
+          </> }} />
+          {r.news && <Outlook view={r.news} />}
+          {r.record && <button type="button" onClick={() => tapped(`${r.name} 지난 기록`, { record: r.id })}>지난 기록 보기</button>}
+        </div>
       ))}
       {card.rest && <small className="rest">{card.rest}</small>}
       {card.more && <button type="button" className="list-more" onClick={() => tapped(card.more.label, { card: card.more.card })}>{card.more.label}</button>}
@@ -768,12 +769,7 @@ function Step({ step }) {
   return (
     <details className="step">
       <summary>{head}<i aria-hidden="true">▾</i></summary>
-      {step.rows.map((r) => (
-        <div className="step-row" key={r.name}>
-          {r.imageUrl && <img src={r.imageUrl} alt="" loading="lazy" />}
-          <div><b>{r.name}</b>{r.note && <small>{r.note}</small>}</div>
-        </div>
-      ))}
+      <span className="shot-strip">{step.rows.map((r) => <ShotRow key={r.name} p={{ name: r.name, imageUrl: r.imageUrl, note: r.note }} />)}</span>
     </details>
   );
 }
@@ -935,7 +931,7 @@ function ChatInner({ onResult, onAdd, onOps, cart, cartCount, cartTotal, phone, 
       }
     } catch (error) {
       // The browser's own words for a dropped connection are no use to a shopper.
-      say('agent', error instanceof TypeError ? '잠깐 연결이 끊겼어요. 한 번 더 보내 주세요.' : error.message);
+      say('agent', error instanceof TypeError || error.name === 'SyntaxError' ? '잠깐 연결이 끊겼어요. 한 번 더 보내 주세요.' : error.message);
     }
     setStatus([]);
   }
@@ -1209,7 +1205,7 @@ export default function Customer({ shell }) {
                         {item.original.imageUrl && <img src={item.original.imageUrl} alt="" />}
                         <span>{item.original.name}{pickOf(item).included
                           ? <QtyRow price={item.original.price} quantity={pickOf(item).quantity} onChange={(n) => { setPick(item, countPatch(n)); chatLog({ role: 'note', key: idOf(item), text: `${item.original.name} ${n > 0 ? `${n}개로 바꿨어요` : '뺐어요'}` }); }} />
-                          : <b>{won(item.original.price)}</b>}</span>
+                          : <QtyRow floor={1} price={item.original.price} quantity={0} onChange={(n) => { if (n > 0) setPick(item, { quantity: n, included: true, manual: true }); }} />}</span>
                         <em>{pickOf(item).included ? '담음 ✓' : '뺌'}<u>자세히</u></em>
                       </summary>
                       <Card key={idOf(item)} item={item} pick={pickOf(item)} tags={new Set((home.choices ?? []).filter((x) => x.productId === idOf(item)).map((x) => x.type))} onTag={(body, on, label) => (on ? takeBack(body) : choose(body, `${label}(으)로 기억할게요`))} onPick={(c) => setPick(item, c)} altAdded={Boolean(item.alternative && picks[item.alternative.productId]?.included)} onAlt={(on) => {

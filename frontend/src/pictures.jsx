@@ -68,18 +68,10 @@ const BETTER = /^(.+) ([\d,]+원)짜리가 있어요\. \(지금 (.+) ([\d,]+원)
 
 function Better({ items, found, render }) {
   const [, toName, toPrice, fromName, fromPrice, fromSize, toSize, saving, hint] = found;
-  const side = (tag, name, price, size) => (
-    <span className="vs-side">
-      <em>{tag}</em>
-      <img src={items.find((p) => p.name === name)?.imageUrl} alt="" />
-      <small>{name}</small>
-      <b>{price}</b>
-      <i>{size}</i>
-    </span>
-  );
+  const side = (tag, name, price, size) => <ShotRow p={{ name, imageUrl: items.find((x) => x.name === name)?.imageUrl, price: Number(price.replace(/\D/g, '')), note: `${tag} · ${size}` }} />;
   return (
     <span className="vs">
-      <span className="vs-two">{side('지금', fromName, fromPrice, fromSize)}{side('추천', toName, toPrice, toSize)}</span>
+      <span className="shot-strip">{side('지금', fromName, fromPrice, fromSize)}{side('추천', toName, toPrice, toSize)}</span>
       <span className="vs-say">{bySentence(saving).split('\n').map((s) => <span key={s}>{render(s)}</span>)}</span>
       <span className="vs-hint">{hint}</span>
     </span>
@@ -123,7 +115,7 @@ export function Answer({ text: raw, render, plain, quiet }) {
           // Any other "· name: what is said": still the picture and the name, with the words under the name.
           const split = /^·\s*(.+?):\s+(.+)$/.exec(l.line);
           return split ? <ShotRow key={l.line} p={{ name: split[1], imageUrl: l.found[0].imageUrl, productId: l.found[0].productId, note: render(split[2]) }} />
-            : <span className="shot-row" key={l.line}><img src={l.found[0].imageUrl} alt="" /><span>{render(l.line.replace(/^·\s*/, ''))}</span></span>;
+            : <ShotRow key={l.line} p={{ name: l.found[0].name, imageUrl: l.found[0].imageUrl, note: render(l.line.replace(/^·\s*/, '')) }} />;
         })();
       })}
       </Fold>
@@ -164,7 +156,7 @@ export function DayChips({ text }) {
           {g.days.map((d) => <button type="button" key={d} aria-pressed={picked?.date === iso(g.year, g.month, d)} onClick={() => open(iso(g.year, g.month, d))}>{d}</button>)}
         </div>
       ))}
-      {picked && <ul>{picked.rows.map((r) => <li key={r.productId + r.purchasedAt}><span>{r.name}{r.quantity > 1 ? ` · ${r.quantity}개` : ''}</span><b>{won(r.totalPrice)}</b></li>)}</ul>}
+      {picked && <span className="shot-strip">{picked.rows.map((r) => <ShotRow key={r.productId + r.purchasedAt} p={{ productId: r.productId, name: r.name, imageUrl: r.imageUrl, note: `${r.quantity > 1 ? `${r.quantity}개 · ` : ''}낸 값 ${won(r.totalPrice)}` }} />)}</span>}
     </div>
     </details>
   );
@@ -174,7 +166,8 @@ export function DayChips({ text }) {
 export function ShotRow({ p, children }) {
   const catalog = useCatalog();
   const cart = useContext(CartContext);
-  const hit = catalog.find((x) => x.name === p.name) ?? catalog.find((x) => x.name.startsWith(`${p.name} `));
+  const hit = catalog.find((x) => x.name === p.name) ?? catalog.find((x) => x.name.startsWith(`${p.name} `))
+    ?? catalog.find((x) => x.productId === p.productId);
   const image = p.imageUrl || hit?.imageUrl;
   const id = p.productId ?? hit?.productId;
   const unit = p.unit ?? (p.price != null ? p.price / (p.quantity > 0 ? p.quantity : 1) : hit?.price);
@@ -187,7 +180,7 @@ export function ShotRow({ p, children }) {
   const more = p.parts && id;
   return (
     <>
-    <span className={`shot-row${more ? ' tappable' : ''}`} onClick={more ? (e) => { if (!e.target.closest('button')) setOpen(!open); } : undefined} aria-expanded={more ? open : undefined}>{image ? <img src={image} alt="" /> : <span className="shot-nopic" />}<span className="shot-grow"><span>{p.name}</span>{line && <small className="unit">{line}</small>}{p.replaces && <small className="unit">{p.replaces} 대신 담았어요</small>}</span>
+    <span className={`shot-row${more || p.onOpen ? ' tappable' : ''}`} onClick={more || p.onOpen ? (e) => { if (e.target.closest('button')) return; if (p.onOpen) p.onOpen(); else setOpen(!open); } : undefined} aria-expanded={more ? open : undefined}>{image ? <img src={image} alt="" /> : <span className="shot-nopic" />}<span className="shot-grow"><span>{p.name}</span>{line && <small className="unit">{line}</small>}{p.replaces && <small className="unit">{p.replaces} 대신 담았어요</small>}</span>
       {inList !== null ? (
         <span className="qty-row"><b>{won(unit * Math.max(inList, q || 1))}</b><span className="stepper"><button type="button" aria-label="수량 줄이기" onClick={() => set(inList - 1)}>−</button><span>{inList}</span><button type="button" aria-label="수량 늘리기" onClick={() => set(inList + 1)}>+</button></span></span>
       ) : <>{p.price != null && <b>{won(p.price)}</b>}{children}</>}
@@ -210,4 +203,8 @@ export function NamedRow({ name }) {
 }
 
 // Words as the customer reads them: dates, amounts and counts are bold, and so is every product name.
-export const rich = (text) => friendly(text).split(/(\d{4}년 \d+월 \d+일|\d[\d,]*원|\d+(?:개월|개|종|번|명|분|봉|팩|병|통|모|판|캔|컵|포|박스|묶음)|\d+일(?= 전| 지|마다|이| 뒤))/).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : typeof part === 'string' ? boldNames(part, i) : part)).flat();
+const FIGURES = /(\d{4}년 \d+월 \d+일|\d[\d,]*원|\d+(?:개월|개|종|번|명|분|봉|팩|병|통|모|판|캔|컵|포|박스|묶음)|\d+일(?= 전| 지|마다|이| 뒤))/;
+// Names are picked out first: a name often carries a count ("20봉") that would otherwise cut it in two.
+export const rich = (text) => boldNames(friendly(text)).flatMap((part, n) => (typeof part === 'string'
+  ? part.split(FIGURES).map((piece, i) => (i % 2 ? <b key={`f${n}-${i}`}>{piece}</b> : piece))
+  : [part]));

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { getJson, postJson, won, sessionId } from './api.js';
 import { Pic, rich, useCatalog } from './pictures.jsx';
 import { Detail } from './History.jsx';
-import { ShotRow } from './pictures.jsx';
+import { ShotRow, CartContext } from './pictures.jsx';
 import Customer, { Chat, Account, userId, ListTalk, QtyRow, chatLog, Later } from './Customer.jsx';
 import { applyList, applyOps, cartOf, read, write } from './cart.js';
 import { totals, defaultPick } from './totals.js';
@@ -34,9 +34,7 @@ function Summary({ purchases, today, onAsk }) {
         {before > 0 && <em className={now > before ? 'up' : 'down'}>{now > before ? '▲' : '▼'} {won(Math.abs(now - before))}</em>}
       </div>
       <h2>자주 산 상품</h2>
-      <ul className="a-choices">{often.map((h) => (
-        <li key={h.productId}><img src={h.imageUrl} alt="" /><span><b>{h.name}</b><small>최근 석 달 {h.times}번 · 마지막 {new Date(h.purchasedAt).getMonth() + 1}월 {new Date(h.purchasedAt).getDate()}일</small></span></li>
-      ))}</ul>
+      <span className="shot-strip">{often.map((h) => <ShotRow key={h.productId} p={{ productId: h.productId, name: h.name, imageUrl: h.imageUrl, note: `최근 석 달 ${h.times}번 · 마지막 ${new Date(h.purchasedAt).getMonth() + 1}월 ${new Date(h.purchasedAt).getDate()}일` }} />)}</span>
       <button className="a-go a-ask" onClick={onAsk}>곧 떨어질 것 물어보기 ›</button>
     </>
   );
@@ -397,6 +395,7 @@ export default function Assistant() {
   const dueBox = boxOf('슬슬 떨어질 때 됐죠? 🙂', due.filter((i) => recommended.has(i.original.productId)));
 
   return (
+    <CartContext.Provider value={{ cart: listed, onOps }}>
     <div className="assistant">
       <header className="a-top">
         
@@ -514,5 +513,6 @@ export default function Assistant() {
         ))}
       </nav>
     </div>
+    </CartContext.Provider>
   );
 }

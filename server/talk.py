@@ -63,10 +63,15 @@ WORDS = {
 }
 
 
-def fits(word, name):
+def _fits_one(word, name):
     if word in WORDS:
         return bool(WORDS[word].search(name))
     return kind_of(name) == word or word in re.sub(r'\([^)]*\)', '', name)
+
+
+# "비비고 왕만두" also means "비비고 꽉찬 왕만두": every word said has to fit, not the whole phrase in one piece.
+def fits(word, name):
+    return _fits_one(word, name) or (' ' in word.strip() and all(_fits_one(part, name) for part in word.split()))
 
 
 def _mixed(name):
@@ -656,7 +661,7 @@ def run_talk(sessionId, userId, message, command, cart=None, context=None):
         nxt['focus'] = [frm['productId']]
 
         def size(p):
-            return f"{p['packageSize']}{p['unit']}" if p.get('packageSize') else '용량 정보 없음'
+            return f"{p['packageSize']:g}{p['unit']}" if p.get('packageSize') else '용량 정보 없음'
         if frm.get('packageSize') and to.get('packageSize'):
             diff = to['price'] - frm['price']
             saving = f"같은 양으로 치면 {won((unit(frm) - unit(to)) * frm['packageSize'])} 아껴요. 낼 돈은 {won(abs(diff))} {'더 들어요' if diff > 0 else '덜 들어요'}."

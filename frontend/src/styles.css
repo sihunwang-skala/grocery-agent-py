@@ -1635,3 +1635,8 @@ details.shop-group.later > summary::-webkit-details-marker { display: none; }
 details.shop-group.later > summary::after { content: '▾'; transition: transform .15s; }
 details.shop-group.later[open] > summary::after { transform: rotate(180deg); }
 details.shop-group.later[open] > summary { margin-bottom: 4px; }
+
+/* Every product row reads the same: picture, name and its notes, then the amount over the count buttons. */
+.shot-row .row-line { display: block; }
+.ask-row + .ask-row { border-top: 1px solid #ece9e6; }
+.shot-row > .qty-row { flex: none; flex-direction: column; align-items: flex-end; margin-top: 0; }

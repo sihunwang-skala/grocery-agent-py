@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ShotRow } from './pictures.jsx';
 import { createPortal } from 'react-dom';
 import { sessionId, won, getJson } from './api.js';
 import { qty, counterOf } from './counter.js';
@@ -69,24 +70,12 @@ export default function History({ userId, onAdd, onChoice, onUndo }) {
       {view === 'date' && groups.slice(0, limit).map(([date, list]) => (
         <section key={date} className="history-day">
           <h3><span>{full(date)}</span>{list.length > 1 && <span>총 {won(list.reduce((s, r) => s + r.totalPrice, 0))}</span>}</h3>
-          <ul>{list.map((r) => (
-            <li key={r.productId}><button className="history-row shot-row" onClick={() => setOpen(r.productId)}>
-              {r.imageUrl ? <img src={r.imageUrl} alt="" loading="lazy" /> : <span className="shot-nopic" />}
-              <span className="shot-grow"><span>{r.name}</span>{r.quantity > 1 && <small className="unit">{qty(r.name, r.quantity)} · 한 {counterOf(r.name)} {won(r.totalPrice / r.quantity)}</small>}</span>
-              <b>{won(r.totalPrice)}</b>
-            </button></li>
-          ))}</ul>
+          <span className="shot-strip">{list.map((r) => <ShotRow key={r.productId} p={{ productId: r.productId, name: r.name, imageUrl: r.imageUrl, note: `낸 값 ${won(r.totalPrice)}${r.quantity > 1 ? ` · ${qty(r.name, r.quantity)}` : ''}`, onOpen: () => setOpen(r.productId) }} />)}</span>
         </section>
       ))}
       {view === 'product' && (
         <section className="history-day">
-          <ul>{groups.slice(0, limit).map(([productId, list]) => (
-            <li key={productId}><button className="history-row shot-row" onClick={() => setOpen(productId)}>
-              {list[0].imageUrl ? <img src={list[0].imageUrl} alt="" loading="lazy" /> : <span className="shot-nopic" />}
-              <span className="shot-grow"><span>{list[0].name}</span><small className="unit">마지막 {full(list[0].purchasedAt)}</small></span>
-              <b>{list.length}번</b>
-            </button></li>
-          ))}</ul>
+          <span className="shot-strip">{groups.slice(0, limit).map(([productId, list]) => <ShotRow key={productId} p={{ productId, name: list[0].name, imageUrl: list[0].imageUrl, note: `${list.length}번 · 마지막 ${full(list[0].purchasedAt)}`, onOpen: () => setOpen(productId) }} />)}</span>
         </section>
       )}
       {groups.length > limit && <button className="more" onClick={() => setLimit(limit + PAGE)}>더 보기</button>}
@@ -223,12 +212,7 @@ export function Detail({ userId, productId, onClose, onAdd, onChoice, onUndo, in
         {data && (
           <>
             {!bare && <div className="drawer-head">
-              <img src={product.imageUrl} alt="" />
-              <div>
-                <b>{product.name}</b>
-                {cycle?.nextExpectedAt && <p className={`say ${cycle.due ? 'now' : ''}`}>{cycle.due ? '슬슬 떨어질 때 됐죠? 🙂' : `${day(cycle.nextExpectedAt)}쯤 또 필요하겠어요`}</p>}
-              </div>
-              <strong className="head-won">{won(product.price)}</strong>
+              <ShotRow p={{ productId: product.productId ?? productId, name: product.name, imageUrl: product.imageUrl, price: product.price, unit: product.price, note: cycle?.nextExpectedAt ? <span className={`say ${cycle.due ? 'now' : ''}`}>{cycle.due ? '슬슬 떨어질 때 됐죠? 🙂' : `${day(cycle.nextExpectedAt)}쯤 또 필요하겠어요`}</span> : '' }} />
             </div>}
 
             {/* The conclusion first, then one row per fact. */}

@@ -91,7 +91,7 @@ def substitute_view(session_id, user_id, rows):
     elif none:
         lines.append('더 저렴한 상품은 찾지 못했어요.')
     if found and none:
-        lines.append(f"더 저렴한 상품이 없는 것: {', '.join(none)}")
+        lines.append(f'나머지 {len(none)}개는 더 저렴한 상품이 없어 그대로예요.')
     return '\n'.join(lines), found
 
 

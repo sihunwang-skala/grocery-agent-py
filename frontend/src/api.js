@@ -21,7 +21,8 @@ export const postJson = (url, body, extra = {}) => fetch(url, { method: 'POST', 
 export async function streamRun(url, body, onEvent) {
   // One key per user action: a resend of this action is recognised, asking again later is a new one.
   const res = await postJson(url, body, { 'idempotency-key': crypto.randomUUID() });
-  if (!res.ok) throw new Error((await res.json()).error);
+  // A server that is restarting answers with a web page, not JSON.
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? '잠깐 연결이 끊겼어요. 한 번 더 보내 주세요.');
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = '';
   let last = null;

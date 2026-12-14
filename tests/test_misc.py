@@ -232,3 +232,27 @@ def test_a_lasting_preference_already_on_is_not_stacked_in_the_log_again():
     log[0]['at'] = '2020-01-01T00:00:00.000Z'
     store.save_feedback('mem-test-1', user, {'type': 'too_expensive'})
     assert len(store.get_feedback('mem-test-1', user)['log']) == first
+
+
+def test_guests_counted_without_myeong_are_read_but_ages_and_item_counts_are_not():
+    from server import guests
+    for say, household, adults, children in [
+        ('평소는 4명, 이번에는 어른 2, 아이2이 와', 4, 2, 2),
+        ('어른 2 아이 1 와', None, 2, 1),
+        ('손님 3 와', None, 3, 0),
+        ('아이 2살이야', None, 0, 0),
+        ('아이 2개 담아줘', None, 0, 0),
+    ]:
+        got = guests.parse_headcount(say)
+        assert (got['household'], got['adults'], got['children']) == (household, adults, children), say
+
+
+def test_words_of_a_product_name_said_apart_still_find_it():
+    from server.talk import fits
+    assert fits('비비고 왕만두', '비비고 꽉찬 왕만두 고기 1.05kg')
+    assert not fits('해태 왕만두', '비비고 꽉찬 왕만두 고기 1.05kg')
+
+
+def test_whole_numbers_are_written_without_a_decimal_point():
+    from server.counter import qty
+    assert qty('비비고 꽉찬 왕만두 고기', 2.0) == qty('비비고 꽉찬 왕만두 고기', 2) == '2봉'

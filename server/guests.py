@@ -17,8 +17,13 @@ def _n(text):
     return int(text) if text.isdigit() else _WORDS[text]
 
 
-def _find(label, message):
-    m = re.search(rf'(?:{label})\s*(?:에는|엔|은|는|이|가|만|에)?\s*(?:총|모두|전부|다해서|다 해서|합쳐서)?\s*{_NUM}\s*(?:명|분|사람)', message)
+# Guests are often counted without "명" ("어른 2, 아이2이 와"). A figure followed by 개, 살, 일 and the like is not a count.
+_BARE = r'(\d{1,2})(?!\d|\s*(?:개|봉|팩|병|통|세|살|일|원|번|주|인분|박스|묶음|kg|g))(?:(?![가-힣])|(?=(?:이랑|랑|하고|이|가|와|과|정도|씩)(?![가-힣])))'
+
+
+def _find(label, message, bare=False):
+    head = rf'(?:{label})\s*(?:에는|엔|은|는|이|가|만|에)?\s*(?:총|모두|전부|다해서|다 해서|합쳐서)?\s*'
+    m = re.search(rf'{head}{_NUM}\s*(?:명|분|사람)', message) or (re.search(head + _BARE, message) if bare else None)
     return _n(m.group(1)) if m else None
 
 
@@ -30,9 +35,9 @@ def parse_headcount(message, bare=False):
         m = re.fullmatch(r'\s*[가-힣ㄱ-ㅎㅏ-ㅣ]{0,6}\s*(\d{1,2})\s*명\s*(?:이야|이에요|이예요|입니다|이다|임|이요)?[.!]?\s*', message)
         if m and not re.search(r'손님|어른|아이|애', message):
             household = int(m.group(1))
-    adults = _find('어른|성인|어르신', message)
-    children = _find('아이|아이들|어린이|애들|애', message)
-    guests = _find('손님', message)
+    adults = _find('어른|성인|어르신', message, bare=True)
+    children = _find('아이들|아이|어린이|애들|애', message, bare=True)
+    guests = _find('손님', message, bare=True)
     if adults is None and children is None and guests is not None:
         adults = guests
     known = adults is not None or children is not None

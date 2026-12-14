@@ -32,4 +32,6 @@ def counter_of(name):
 
 
 def qty(name, n):
+    if isinstance(n, float) and n.is_integer():
+        n = int(n)  # "2봉", never "2.0봉"
     return f'{n}{counter_of(name)}'

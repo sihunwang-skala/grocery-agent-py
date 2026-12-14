@@ -547,6 +547,9 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
         told = guest_math.parse_headcount(message)
         if told['known'] and household_now:
             overrides = {**overrides, 'guests': {'household': household_now, 'adults': told['adults'], 'children': told['children']}}
+    # Telling how many guests come is asking for more to be bought for them, so the list may change.
+    if overrides.get('guests'):
+        run.asked = True
     # Only the usual number of people, no request: remember it, say so, and use it from the next list on.
     if (not waiting and not short_answer and told_now['household'] and not told_now['known'] and len(message) <= 30
             and not re.search(r'손님|오셔|방문|놀러|[?？]|줘|해 ?줘|담아|추천', message)):
