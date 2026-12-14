@@ -4,9 +4,9 @@
 
 [한국어](README.md)
 
-HistoryCart is a personalized shopping agent designed to address 15 pain points in grocery shopping and the use of existing personal AI agents. It uses purchase history and personal preferences to prepare grocery lists proactively and support complex purchasing decisions involving price comparisons, budgets, and household preferences. A product-centered UI reduces the burden of repetitive natural-language input and lengthy text responses.
+HistoryCart is a personalized shopping agent designed to address 15 pain points identified in grocery shopping and the use of existing personal AI agents. It draws on purchase history and personal preferences to prepare grocery lists proactively and support purchasing decisions that account for prices, budgets, and household preferences. Its product-centered UI reduces repetitive natural-language input and the burden of reading lengthy responses.
 
-Its core technology is **Task-aware, Model-aware Hybrid Orchestration**. A custom orchestrator selects an execution strategy based on request intent, complexity, and model-specific execution policies: deterministic code, workflows, single-agent execution, parallel multi-agent execution, or adaptive multi-agent execution. It composes specialist agents only when needed (Dynamic Agent Composition) and delegates follow-up tasks based on intermediate results (Conditional Delegation). Comparative experiments inform the trade-offs between response quality, latency, and cost.
+Its core technology is **Task-aware, Model-aware Hybrid Orchestration**. A custom orchestrator considers request intent, complexity, and model-specific execution policies, handling well-defined tasks with deterministic code and workflows and using single-agent or multi-agent execution when judgment is required. When collaboration is needed, Dynamic Agent Composition assembles specialist agents, independent tasks run in parallel, and Conditional Delegation assigns follow-up work based on intermediate results. Execution strategies are informed by comparative experiments using OpenAI models, balancing response quality, latency, and cost.
 
 ### Try it
 
