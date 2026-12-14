@@ -26,7 +26,7 @@ The product UI and sample requests are in Korean; English meanings are given her
 | Category | Groceries (repeat-purchase items) |
 | Target customer | Korean women aged 35\~50 who mainly shop for their household |
 | Tech stack | Python, FastAPI, Claude Agent SDK, OpenAI Responses API, React |
-| Scope | 66 grocery requests (46 basic, 20 added), 12 personal settings, 12 operational agent/LLM worker roles, 5 execution modes, one custom orchestrator |
+| Scope | 66 grocery requests across 9 areas, 12 personal settings, 13 agent/LLM roles, 5 execution modes (6 paths including two single-agent paths), one custom orchestrator |
 | Verification | 293/293 server tests, 16/16 UI tests, live-model (OpenAI) execution-strategy assignment 13/14, 0 unrequested cart changes |
 
 ### How the requirements are met
@@ -191,7 +191,7 @@ If list-making time falls 30% and overpayment and unneeded purchases of 3\~5% ar
 
 The core target is Korean women aged 35\~50 who buy groceries for their household, where repeat needs, price pressure, family preference and limited time collide. Five synthetic personas with different buying styles are built on behaviour found in public consumer interviews.
 
-The core persona is **Jeong Mi-kyung (43, two children)**. A [2025 Yonhap interview](https://www.yna.co.kr/view/AKR20251206026000030) reports a homemaker in her 40s asking her children to eat less of the cheese and butter they like after prices rose. The clash between family preference and budget fits HistoryCart's purchase judgment well.
+**Five personas represent distinct purchasing patterns and decision-making needs.** Jeong Mi-kyung (43, two children), the default demo customer, illustrates the tension between family preferences and budget constraints, informed by a [2025 Yonhap interview](https://www.yna.co.kr/view/AKR20251206026000030).
 
 | Persona | Behaviour and design focus | Cumulative item purchases | Distinct items | Source article |
 |---|---|---:|---:|---|
@@ -330,46 +330,20 @@ In ordinary shopping the customer recalls and searches for items from an empty c
 
 ### Idea tab: 66 requests in 9 areas
 
-**Prompt discovery** means the customer does not have to think of what to ask. Each idea has a sample request and the values to fill in, such as a product name or an amount.
+**Prompt discovery** helps customers start a request by filling in relevant values.
 
-| Area | Basic | Added | Total | Examples |
-|---|---:|---:|---:|---|
-| Preparing groceries | 10 | 2 | 12 | Repeat items, seasonal, guests, occasions |
-| Editing the list | 6 | 0 | 6 | Add, remove, quantity, total |
-| Budget and saving | 9 | 2 | 11 | Budget, cutting food cost, saving plan |
-| Price comparison | 4 | 1 | 5 | Past price paid, one item or the whole usual list |
-| Purchase history | 9 | 2 | 11 | Spend, frequency, period comparison |
-| Preferences | 8 | 1 | 9 | Brand, size, changing habits |
-| Market and spending analysis | 0 | 4 | 4 | Price news, why spending changed, alternatives |
-| Family tastes and meals | 0 | 4 | 4 | Differing tastes, snacks, dinners |
-| Ingredients and nutrition | 0 | 4 | 4 | Leftovers, nutrition reference values |
-| **Total** | **46** | **20** | **66** | |
-
-Twenty requests that use the specialist agents were added to the basic 46. The response times and completion check in section 9 cover the basic 46; four representative added requests were run with a real model.
-
-### The 46 basic requests
-
-| Area | Requests |
-|---|---|
-| Preparing (10) | Prepare this week, add the usual, see what runs out soon, when will this run out, seasonal items, recommend something, add shopping to Google Calendar, nutrition facts, guests this week, focus on the children |
-| List (6) | Add, add a number of, remove, show the list, show the total, finish shopping |
-| Budget and saving (9) | Shop within an amount, set a budget, cut food cost, 10% less, find cheaper, cheaper than this, skip bulk packs, price rise is a burden, buy ahead or not |
-| Price (4) | Items that got expensive, price of this now, compare this, what is there like this |
-| History (9) | How much spent, this month, most bought ranking, most bought this year, bought this time last year, how often this time last year, how many recently, how often, when last |
-| Preferences (8) | Skip this week only, always skip a brand, keep a brand, keep brand for the child, too much last time, prefers large sizes, leave as added, why was it added |
-
-### The 20 added requests
-
-| Area | Requests |
-|---|---|
-| Preparing groceries (2) | Camping food, lunch boxes |
-| Budget and saving (2) | Monthly saving plan, where to cut food cost |
-| Price comparison (1) | Compare every frequently bought product |
-| Purchase history (2) | Compare with the previous quarter, what is bought more often |
-| Preferences (1) | How tastes have changed |
-| Market and spending analysis (4) | Effect of price news, why spending changed, alternatives for risen items, items to watch this month |
-| Family tastes and meals (4) | Dinner for differing tastes, children's snacks, weekend family dinner, a week of dinners |
-| Ingredients and nutrition (4) | Use leftovers, what is probably at home, compare two foods, pick the less salty one |
+| Area | Count | Requests |
+|---|---:|---|
+| Preparing groceries | 12 | Prepare this week, add the usual, see what runs out soon, when will this run out, seasonal items, recommend something, add shopping to Google Calendar, nutrition facts, guests this week, focus on the children, Camping food, lunch boxes |
+| Editing the list | 6 | Add, add a number of, remove, show the list, show the total, finish shopping |
+| Budget and saving | 11 | Shop within an amount, set a budget, cut food cost, 10% less, find cheaper, cheaper than this, skip bulk packs, price rise is a burden, buy ahead or not, Monthly saving plan, where to cut food cost |
+| Price comparison | 5 | Items that got expensive, price of this now, compare this, what is there like this, Compare every frequently bought product |
+| Purchase history | 11 | How much spent, this month, most bought ranking, most bought this year, bought this time last year, how often this time last year, how many recently, how often, when last, Compare with the previous quarter, what is bought more often |
+| Preferences | 9 | Skip this week only, always skip a brand, keep a brand, keep brand for the child, too much last time, prefers large sizes, leave as added, why was it added, How tastes have changed |
+| Market and spending analysis | 4 | Effect of price news, why spending changed, alternatives for risen items, items to watch this month |
+| Family tastes and meals | 4 | Dinner for differing tastes, children's snacks, weekend family dinner, a week of dinners |
+| Ingredients and nutrition | 4 | Use leftovers, what is probably at home, compare two foods, pick the less salty one |
+| **Total** | **66** | |
 
 The MVP focuses on judgment and list preparation. Ordering and payment, automatic history import, live price monitoring and pantry checking are later scope. Nutrition facts are reference values from an external source, and Google Calendar is a link to create an event.
 
@@ -593,12 +567,12 @@ Code owns cycles, unit prices, budgets, totals, permissions, limits and cart cha
 |---|---|
 | Regression tests (no API calls) | **293/293 server, 16/16 UI** |
 | Routing verification (live OpenAI) | Strategy assignment **13/14**, **0** unrequested cart changes |
-| Single vs multi-agent comparison (OpenAI) | 4 question types, 72 runs |
+| Single vs multi-agent comparison (OpenAI) | 4 specialist task types, 72 runs; separate 18-run bulk comparison |
 | Temporal backtesting | 100 synthetic households, 37,226 purchases, 797 evaluation points |
 
 ### 9.1 Policy comparison and product decisions
 
-Six recommendation policies predicted up to five products bought in the following 14 days.
+To balance recommendation coverage against unnecessary purchases, six policies used only the history available at each evaluation point to predict up to five products bought in the following 14 days.
 
 | Policy | Precision | Recall | NDCG | Unnecessary rate | Seasonal recall |
 |---|---:|---:|---:|---:|---:|
@@ -609,11 +583,23 @@ Six recommendation policies predicted up to five products bought in the followin
 | E. D + same season last year | 62.1% | 35.6% | 0.465 | 1.2% | **90.4%** |
 | F. D + similar households | 33.1% | 34.9% | 0.460 | 0.0% | 40.4% |
 
-Fit was preferred over volume: frequency policies recall more but recommend much that is not needed, so D was chosen. Seasonal products are shown separately for confirmation (recall 40.4% to 90.4% with last year's season). Similar households are reference only. The evaluation data is synthetic; the unnecessary rate is a proxy metric.
+**Design decision:** use D as the default policy, present seasonal items separately for confirmation, and use similar-household information for exploration. The dataset is synthetic; the unnecessary rate is a proxy metric.
 
 ### 9.2 Execution strategy comparison
 
-**Conditions:** OpenAI. Both arms used the same models (analysis and writing `gpt-6.1-terra`, routing `gpt-6-luna`), tools, data, limits, required items and answer checks. Questions and the pass rule were fixed before running: 3 questions per type, 3 runs per arm, 72 runs. A run passes when every required item and condition is met and nothing false is said; one developer graded blind to the arm. Costs are the app's upper-bound estimate. The comparison ran on a parallel implementation that shares the same routing design, data and tools.
+**Research question:** Does specialist collaboration improve quality enough to justify its additional latency and cost? The experiment informs execution strategy selection. The controlled comparison was conducted on a separate JavaScript implementation sharing the same routing design, tools and data; Python routing verification is reported separately.
+
+| Design element | Condition |
+|---|---|
+| Baseline / treatment | Generalist single agent vs multi-agent on matched requests |
+| Controls | Same model settings, tools, data, limits, required items, substitution rules, validation and at most one rewrite |
+| Models | gpt-6.1-terra for analysis and writing; gpt-6-luna for routing (configured identifiers) |
+| Task stratification | Four task types, three distinct questions per type |
+| Repeated trials | Three runs per question per arm, 72 runs |
+| Evaluation | Predefined requirements and decision rules; one developer graded blind to execution arm |
+| Metrics | Task success, completeness, factual and constraint checks, median latency and mean estimated upper-bound cost |
+
+A run passes when all required items and constraints are satisfied without factual errors. Savings totals were made available to both arms and affected cases rerun.
 
 | Question type | Success (single / multi) | Completion | Median latency | Mean cost | Choice |
 |---|---|---|---|---|---|
@@ -622,11 +608,15 @@ Fit was preferred over volume: frequency policies recall more but recommend much
 | News + habit + saving | 8/9 / **9/9** | 97% / 100% | **5.8 s** / 12.3 s | $0.037 / $0.049 | Single |
 | Cause + remedy | 4/9 / **9/9** | 81% / 100% | 4.8 s / 7.3 s | $0.024 / $0.044 | **Multi (adaptive)** |
 
-**Decision:** only cause + remedy goes to adaptive multi-agent; the other compound types use a generalist single agent; many-product comparison is split in parallel so that one worker is not handed the whole list. Questions: [data/eval/policy-v2.json](data/eval/policy-v2.json)
+**Design decision:** Use adaptive multi-agent execution when the cause determines the next action, parallel execution for independent product comparisons, and a generalist single agent for other compound requests.
+
+The separate 18-run bulk comparison showed reduced latency, but neither arm met the full success criteria. Parallelization is a structural design choice for independent tasks.
+
+[Predefined questions and decision rules](data/eval/policy-v2.json).
 
 ### 9.3 Routing verification
 
-Each question ran once on the final Python server with live OpenAI models: 6 earlier check questions and 8 new ones fixed before the last change.
+To verify that the policy is applied in actual execution, each question ran once on the Python server with OpenAI: 6 earlier check questions and 8 previously unused questions. These results precede a later UI-review fix and measure routing rather than overall answer success.
 
 | Question type | Runs | Assigned as designed | Median latency | Mean cost |
 |---|---:|---:|---:|---:|
@@ -645,12 +635,12 @@ We judged that the decision burden only falls when customers can easily check an
 
 | Problem | Engineering solution | Measured impact |
 |---|---|---|
-| More agents add cost and latency without always adding quality | Assignment table decided by a like-for-like single/multi comparison | Habit + nutrition: single 9/9 in 4.4 s (multi 5/9, 13.6 s). Saving + family: same success at $0.035 vs $0.089 |
-| Which specialist is needed depends on the finding | Code splits the spending change and composes agents from it | Cause + remedy success 4/9 (single) to 9/9 (adaptive) |
-| The same intent is worded many ways | LLM semantic routing, code checks, rule fallback | Assigned as designed 13/14 (new questions 7/8) |
-| A suggestion could reach the cart without consent | Consent gate separating suggestions from changes | Of 14 runs, only the 1 asking run changed the cart |
+| More agents add cost and latency without always adding quality | Assignment table decided by a like-for-like single/multi comparison | [Section 9](#9-experiments-and-verification) |
+| Which specialist is needed depends on the finding | Code splits the spending change and composes agents from it | [Section 9](#9-experiments-and-verification) |
+| The same intent is worded many ways | LLM semantic routing, code checks, rule fallback | [Section 9](#9-experiments-and-verification) |
+| A suggestion could reach the cart without consent | Consent gate separating suggestions from changes | [Section 9](#9-experiments-and-verification) |
 | A product with another use could be offered as a substitute | Kind, filling and use rules; savings computed by code over the whole list | 0 cross-kind or cross-use swaps in 4 comparison runs, monthly saving shown per product |
-| Over-recommendation | Backtesting of 6 policies | Policy with 65.6% precision and 0.0% unnecessary rate chosen |
+| Over-recommendation | Backtesting of 6 policies | [Section 9](#9-experiments-and-verification) |
 
 ### Before and after by pain point
 
@@ -696,6 +686,12 @@ Next, target customers will compare their usual way of shopping with HistoryCart
 | Voice and computer use | Voice input and approved cart actions widen interaction |
 | Production runtime | Access control, storage policy and continuous evaluation for real data |
 | Latency | Measure model and tool bottlenecks and parallelise independent lookups |
+| Continuous evaluation | Risk-based CI regression checks and selective LLM evaluation |
+| Statistical and ML prediction | Survival analysis, time-series forecasting and learning-to-rank for purchase timing, quantity and alternatives |
+| Data-driven orchestration | Evaluate cost-sensitive classification and contextual bandits using execution traces and feedback |
+| Agent integration | A2A collaboration between domain agents and external personal AI with consented context |
+
+These are future directions, not implemented capabilities.
 
 ## 13. Setup and run
 

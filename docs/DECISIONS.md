@@ -8,7 +8,7 @@ Planning, DAG scheduler, delegation contracts, tool guard, limits, validation an
 
 ## Execution strategy chosen per question type
 
-Multi-agent execution is not the default. In a like-for-like comparison it raised success only for cause + remedy (9/9 vs 4/9). That type uses adaptive multi-agent, many-product comparison uses parallel multi-agent, and other compound requests use a generalist single agent. See [README 8.12 and 9.2](../README.en.md).
+Multi-agent execution is not the default. The controlled OpenAI comparison informs adaptive execution for cause and remedy and single-agent execution for other compound tasks. Bulk comparison uses parallel splitting because the work is independent. See [experiment design and results](../README.en.md#92-execution-strategy-comparison). The Claude SDK remains supported; the latest evaluation applies to OpenAI.
 
 ## Code and model responsibilities
 
