@@ -6,7 +6,7 @@
 
 HistoryCart is a personalized shopping agent designed to address 15 pain points in grocery shopping and the use of existing personal AI agents. It uses purchase history and personal preferences to prepare grocery lists proactively and support complex purchasing decisions involving price comparisons, budgets, and household preferences. A product-centered UI reduces the burden of repetitive natural-language input and lengthy text responses.
 
-Its core technology is **Adaptive Agent Orchestration**. A custom orchestrator selects an execution strategy based on request intent and complexity: deterministic code, workflows, single-agent execution, parallel multi-agent execution, or adaptive multi-agent execution (Execution Strategy Selection). It composes and coordinates specialist agents only when needed (Dynamic Agent Composition), using comparative experiments to inform quality, latency, and cost trade-offs.
+Its core technology is **Task-aware, Model-aware Hybrid Orchestration**. A custom orchestrator selects an execution strategy based on request intent, complexity, and model-specific execution policies: deterministic code, workflows, single-agent execution, parallel multi-agent execution, or adaptive multi-agent execution. It composes specialist agents only when needed (Dynamic Agent Composition) and delegates follow-up tasks based on intermediate results (Conditional Delegation). Comparative experiments inform the trade-offs between response quality, latency, and cost.
 
 ### Try it
 
