@@ -207,8 +207,7 @@ The five personas have 3,114 item purchases over 24 months and 79 distinct items
 
 The same table as the admin console: the 5 most bought items over 24 months. "Change" is the current price against the last synthetic price paid; it is reference only and never adds an item by itself. Product names are kept in Korean.
 
-<details>
-<summary>Jeong Mi-kyung</summary>
+#### Jeong Mi-kyung
 
 | Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
@@ -220,10 +219,8 @@ The same table as the admin console: the 5 most bought items over 24 months. "Ch
 
 Seasonal items: 농심 신라면 120g 20봉, 백설 찹쌀 호떡믹스 400g
 
-</details>
 
-<details>
-<summary>Han Su-jin</summary>
+#### Han Su-jin
 
 | Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
@@ -235,10 +232,8 @@ Seasonal items: 농심 신라면 120g 20봉, 백설 찹쌀 호떡믹스 400g
 
 Seasonal items: 미정당 국산쌀 떡국떡 1kg
 
-</details>
 
-<details>
-<summary>Choi Hye-won</summary>
+#### Choi Hye-won
 
 | Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
@@ -250,10 +245,8 @@ Seasonal items: 미정당 국산쌀 떡국떡 1kg
 
 Seasonal items: 햇반 동지팥죽 420g
 
-</details>
 
-<details>
-<summary>Park Eun-young</summary>
+#### Park Eun-young
 
 | Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
@@ -265,10 +258,8 @@ Seasonal items: 햇반 동지팥죽 420g
 
 Seasonal items: 삼호 부산어묵 골드사각 200g
 
-</details>
 
-<details>
-<summary>Yoon Seo-young</summary>
+#### Yoon Seo-young
 
 | Product | Purchases | Gap&nbsp;(days) | Days&nbsp;ago | Days&nbsp;to&nbsp;due | Judgment | Change&nbsp;(%) |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
@@ -280,7 +271,6 @@ Seasonal items: 삼호 부산어묵 골드사각 200g
 
 Seasonal items: 칸쵸 단팥 호빵 372g, 4입 4개
 
-</details>
 
 [Purchase patterns and settings by persona](http://localhost:8787/admin#users)
 
