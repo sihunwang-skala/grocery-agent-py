@@ -1,12 +1,12 @@
 # HistoryCart
 
-**Personal Grocery Decision Agent**
+Personal Grocery Decision Agent
 
 [English](README.en.md)
 
-HistoryCart는 식료품 구매와 기존 Personal AI Agent 이용 과정에서 발견한 15가지 Pain Points를 해결하기 위해 설계한 개인 맞춤형 쇼핑 Agent입니다. 구매 이력과 개인 선호를 바탕으로 장보기를 미리 준비하고, 가격과 예산, 가족의 선호를 종합적으로 고려해 구매 결정을 돕습니다. 상품 중심 UI를 통해 반복적인 자연어 입력과 긴 답변을 읽어야 하는 부담도 줄입니다.
+HistoryCart는 소비자의 반복적인 식료품 구매 과정과 기존 Personal AI Agent의 이용 과정에서 발생하는 15가지 Pain Points를 줄이기 위해 설계한 개인 맞춤형 쇼핑 Agent입니다. 구매 이력과 개인 선호를 활용해 장보기를 미리 준비하고, 상품 중심 UI를 통해 반복 검색과 자연어 입력의 부담을 줄입니다.
 
-핵심 기술은 **Task-aware, Model-aware Hybrid Orchestration**입니다. Custom Orchestrator는 요청의 의도와 복잡도, 모델별 실행 정책을 고려해 정형화된 작업은 코드와 Workflow로 처리하고, 판단이 필요한 작업에는 Single Agent 또는 Multi-Agent를 활용합니다. 협업이 필요한 경우 Dynamic Agent Composition으로 전문 Agent를 구성하고, 독립적인 작업은 병렬로 실행하며 중간 결과에 따라 Conditional Delegation으로 후속 작업을 위임합니다. 실행 전략은 OpenAI 기반 비교 실험을 바탕으로 응답 품질, Latency, Cost 간의 Trade-off를 고려해 설계했습니다.
+Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의 의도와 복잡도, 모델별 실행 정책에 따라 Code, Workflow, Single Agent, Multi-Agent 중 적합한 실행 방식을 선택합니다. 필요한 경우에만 전문 Agent를 동적으로 구성하고 협업시켜 응답 품질, Latency, Cost를 고려한 효율적인 구매 판단을 지원합니다.
 
 ### 서비스 체험
 
