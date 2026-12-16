@@ -45,6 +45,23 @@ The product UI and sample requests are in Korean; English meanings are given her
 <img src="docs/screenshots/admin-traces.png" width="830" alt="Admin console: execution trace"><br><sub>Admin console: execution trace</sub>
 
 
+### What makes it different
+
+<table>
+<tr>
+<td align="center" valign="top"><img src="docs/screenshots/my-criteria.png" width="200" alt="12 personal settings, set by talking"><br><sub>12 personal settings, set by talking</sub></td>
+<td align="center" valign="top"><img src="docs/screenshots/learned.png" width="200" alt="Learned from purchase history"><br><sub>Learned from purchase history</sub></td>
+<td align="center" valign="top"><img src="docs/screenshots/why.png" width="200" alt="Why each item is in the cart"><br><sub>Why each item is in the cart</sub></td>
+<td align="center" valign="top"><img src="docs/screenshots/price-change.png" width="200" alt="Price changes and summary"><br><sub>Price changes and summary</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top"><img src="docs/screenshots/store-compare.png" width="200" alt="Store price comparison"><br><sub>Store price comparison</sub></td>
+<td align="center" valign="top"><img src="docs/screenshots/news.png" width="200" alt="News that affects prices"><br><sub>News that affects prices</sub></td>
+<td align="center" valign="top"><img src="docs/screenshots/budget.png" width="200" alt="Fit a budget in one sentence"><br><sub>Fit a budget in one sentence</sub></td>
+<td align="center" valign="top"><img src="docs/screenshots/purchase-history.png" width="200" alt="Purchase history"><br><sub>Purchase history</sub></td>
+</tr>
+</table>
+
 ### How the requirements are met
 
 | Requirement | Implementation | Reference |
