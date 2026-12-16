@@ -29,6 +29,20 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 | 구현 규모 | 9개 분야, 66가지 장보기 요청, 12가지 개인화 기준, 13개 운영 Agent/LLM Worker 역할, 5가지 상위 실행 방식(Single의 두 경로 구분 시 6개), 1개 Custom Orchestrator |
 | 검증 결과 | 서버 자동 테스트 293/293, 화면 테스트 16/16, 실제 모델(OpenAI) 실행 방식 배정 13/14, 요청하지 않은 장바구니 변경 0건 |
 
+### 주요 화면
+
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/chat-home.png" width="200" alt="미리 챙긴 장바구니"><br><sub>미리 챙긴 장바구니</sub></td>
+<td align="center"><img src="docs/screenshots/chat-answer.png" width="200" alt="말로 장보기"><br><sub>말로 장보기</sub></td>
+<td align="center"><img src="docs/screenshots/shop.png" width="200" alt="전체 상품"><br><sub>전체 상품</sub></td>
+<td align="center"><img src="docs/screenshots/ideas.png" width="200" alt="66가지 장보기 아이디어"><br><sub>66가지 장보기 아이디어</sub></td>
+</tr>
+</table>
+
+<img src="docs/screenshots/admin-traces.png" width="830" alt="관리자 콘솔: 실행 과정 확인"><br><sub>관리자 콘솔: 실행 과정 확인</sub>
+
+
 ### 과제 요구사항 대응
 
 | 요구사항 | 구현 | 확인할&nbsp;곳 |

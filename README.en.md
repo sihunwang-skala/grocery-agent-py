@@ -31,6 +31,20 @@ The product UI and sample requests are in Korean; English meanings are given her
 | Scope | 66 grocery requests across 9 areas, 12 personal settings, 13 agent/LLM roles, 5 execution modes (6 paths including two single-agent paths), one custom orchestrator |
 | Verification | 293/293 server tests, 16/16 UI tests, live-model (OpenAI) execution-strategy assignment 13/14, 0 unrequested cart changes |
 
+### Main screens
+
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/chat-home.png" width="200" alt="Cart prepared in advance"><br><sub>Cart prepared in advance</sub></td>
+<td align="center"><img src="docs/screenshots/chat-answer.png" width="200" alt="Shopping by talking"><br><sub>Shopping by talking</sub></td>
+<td align="center"><img src="docs/screenshots/shop.png" width="200" alt="All products"><br><sub>All products</sub></td>
+<td align="center"><img src="docs/screenshots/ideas.png" width="200" alt="66 grocery ideas"><br><sub>66 grocery ideas</sub></td>
+</tr>
+</table>
+
+<img src="docs/screenshots/admin-traces.png" width="830" alt="Admin console: execution trace"><br><sub>Admin console: execution trace</sub>
+
+
 ### How the requirements are met
 
 | Requirement | Implementation | Reference |
