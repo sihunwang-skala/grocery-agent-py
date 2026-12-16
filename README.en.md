@@ -35,11 +35,6 @@ The product UI and sample requests are in Korean; English meanings are given her
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/my-criteria.png" width="270" alt="12 personal settings, set by talking"><br><sub>12 personal settings, set by talking</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/learned.png" width="270" alt="Learned from purchase history"><br><sub>Learned from purchase history</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/purchase-history.png" width="270" alt="Purchase history"><br><sub>Purchase history</sub></td>
-</tr>
-<tr>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/chat-home.png" width="270" alt="Cart prepared in advance"><br><sub>Cart prepared in advance</sub></td>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/chat-answer.png" width="270" alt="Shopping by talking"><br><sub>Shopping by talking</sub></td>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/budget.png" width="270" alt="Fit a budget in one sentence"><br><sub>Fit a budget in one sentence</sub></td>
@@ -48,6 +43,11 @@ The product UI and sample requests are in Korean; English meanings are given her
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/store-compare.png" width="270" alt="Store price comparison"><br><sub>Store price comparison</sub></td>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/news.png" width="270" alt="News that affects prices"><br><sub>News that affects prices</sub></td>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/ideas.png" width="270" alt="66 grocery ideas"><br><sub>66 grocery ideas</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/my-criteria.png" width="270" alt="12 personal settings, set by talking"><br><sub>12 personal settings, set by talking</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/learned.png" width="270" alt="Learned from purchase history"><br><sub>Learned from purchase history</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/purchase-history.png" width="270" alt="Purchase history"><br><sub>Purchase history</sub></td>
 </tr>
 </table>
 

@@ -33,11 +33,6 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/my-criteria.png" width="270" alt="말로 정하는 내 정보 12가지"><br><sub>말로 정하는 내 정보 12가지</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/learned.png" width="270" alt="구매 기록에서 알게 된 것"><br><sub>구매 기록에서 알게 된 것</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/purchase-history.png" width="270" alt="구매 기록"><br><sub>구매 기록</sub></td>
-</tr>
-<tr>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/chat-home.png" width="270" alt="미리 챙긴 장바구니"><br><sub>미리 챙긴 장바구니</sub></td>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/chat-answer.png" width="270" alt="말로 장보기"><br><sub>말로 장보기</sub></td>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/budget.png" width="270" alt="말 한마디로 예산 맞추기"><br><sub>말 한마디로 예산 맞추기</sub></td>
@@ -46,6 +41,11 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/store-compare.png" width="270" alt="매장 가격 비교"><br><sub>매장 가격 비교</sub></td>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/news.png" width="270" alt="가격에 영향을 주는 기사"><br><sub>가격에 영향을 주는 기사</sub></td>
 <td align="center" valign="top" width="33%"><img src="docs/screenshots/ideas.png" width="270" alt="66가지 장보기 아이디어"><br><sub>66가지 장보기 아이디어</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/my-criteria.png" width="270" alt="말로 정하는 내 정보 12가지"><br><sub>말로 정하는 내 정보 12가지</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/learned.png" width="270" alt="구매 기록에서 알게 된 것"><br><sub>구매 기록에서 알게 된 것</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/purchase-history.png" width="270" alt="구매 기록"><br><sub>구매 기록</sub></td>
 </tr>
 </table>
 
