@@ -109,7 +109,7 @@ def _aspect_of(reason):
 
 
 RATING_LABELS = {'again': '또 살 거예요', 'quality': '상태가 아쉬웠어요', 'family': '가족이 안 먹어요',
-                 **{reason: f'{title} {label}' for _k, title, lst in RATINGS for reason, label in lst}}
+                 **{reason: label if label.startswith(title) else f'{title} {label}' for _k, title, lst in RATINGS for reason, label in lst}}
 
 
 def ratings_of(fb, product_id):

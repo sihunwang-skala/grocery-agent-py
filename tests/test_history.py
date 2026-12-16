@@ -392,3 +392,9 @@ def test_runs_older_than_the_retention_period_are_deleted_on_load(tmp_path, monk
     kept = R._expire(R._load(path), path)
     assert [r['id'] for r in kept] == ['new']
     assert '옛 입력' not in path.read_text(encoding='utf8')
+
+
+def test_rating_label_does_not_repeat_its_title():
+    from server.store import RATING_LABELS
+    assert RATING_LABELS['good'] == '맛있어요'
+    assert RATING_LABELS['price'] == '가격 비싸요'

@@ -35,10 +35,12 @@ The product UI and sample requests are in Korean; English meanings are given her
 
 <table>
 <tr>
-<td align="center"><img src="docs/screenshots/chat-home.png" width="200" alt="Cart prepared in advance"><br><sub>Cart prepared in advance</sub></td>
-<td align="center"><img src="docs/screenshots/chat-answer.png" width="200" alt="Shopping by talking"><br><sub>Shopping by talking</sub></td>
-<td align="center"><img src="docs/screenshots/shop.png" width="200" alt="All products"><br><sub>All products</sub></td>
-<td align="center"><img src="docs/screenshots/ideas.png" width="200" alt="66 grocery ideas"><br><sub>66 grocery ideas</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/chat-home.png" width="400" alt="Cart prepared in advance"><br><sub>Cart prepared in advance</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/ideas.png" width="400" alt="66 grocery ideas"><br><sub>66 grocery ideas</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/shop.png" width="400" alt="All products"><br><sub>All products</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/chat-answer.png" width="400" alt="Shopping by talking"><br><sub>Shopping by talking</sub></td>
 </tr>
 </table>
 
@@ -49,16 +51,20 @@ The product UI and sample requests are in Korean; English meanings are given her
 
 <table>
 <tr>
-<td align="center" valign="top"><img src="docs/screenshots/my-criteria.png" width="200" alt="12 personal settings, set by talking"><br><sub>12 personal settings, set by talking</sub></td>
-<td align="center" valign="top"><img src="docs/screenshots/learned.png" width="200" alt="Learned from purchase history"><br><sub>Learned from purchase history</sub></td>
-<td align="center" valign="top"><img src="docs/screenshots/why.png" width="200" alt="Why each item is in the cart"><br><sub>Why each item is in the cart</sub></td>
-<td align="center" valign="top"><img src="docs/screenshots/price-change.png" width="200" alt="Price changes and summary"><br><sub>Price changes and summary</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/my-criteria.png" width="400" alt="12 personal settings, set by talking"><br><sub>12 personal settings, set by talking</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/learned.png" width="400" alt="Learned from purchase history"><br><sub>Learned from purchase history</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top"><img src="docs/screenshots/store-compare.png" width="200" alt="Store price comparison"><br><sub>Store price comparison</sub></td>
-<td align="center" valign="top"><img src="docs/screenshots/news.png" width="200" alt="News that affects prices"><br><sub>News that affects prices</sub></td>
-<td align="center" valign="top"><img src="docs/screenshots/budget.png" width="200" alt="Fit a budget in one sentence"><br><sub>Fit a budget in one sentence</sub></td>
-<td align="center" valign="top"><img src="docs/screenshots/purchase-history.png" width="200" alt="Purchase history"><br><sub>Purchase history</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/why.png" width="400" alt="Why each item is in the cart"><br><sub>Why each item is in the cart</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/price-change.png" width="400" alt="Price changes and summary"><br><sub>Price changes and summary</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/store-compare.png" width="400" alt="Store price comparison"><br><sub>Store price comparison</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/budget.png" width="400" alt="Fit a budget in one sentence"><br><sub>Fit a budget in one sentence</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/news.png" width="400" alt="News that affects prices"><br><sub>News that affects prices</sub></td>
+<td align="center" valign="top" width="50%"><img src="docs/screenshots/purchase-history.png" width="400" alt="Purchase history"><br><sub>Purchase history</sub></td>
 </tr>
 </table>
 
