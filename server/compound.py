@@ -99,6 +99,8 @@ def parse(message):
         steps.append((action, targets))
     if pending or not steps:
         return None
+    if any(len(t['word']) > 15 or re.search(r'[.?!]', t['word']) for _, targets in steps for t in targets):
+        return None
     # One verb with one product is an ordinary sentence for the usual path.
     if len(steps) < 2 and sum(len(t) for _, t in steps) < 2:
         return None

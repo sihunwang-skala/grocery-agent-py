@@ -87,7 +87,7 @@ export function Answer({ text: raw, render, plain, quiet }) {
   if (better && items.length) return <Better items={items} found={better} render={render} />;
   const lines = String(text).split('\n').map((line) => {
     const found = namedIn(items, line);
-    const cut = line.startsWith('·') ? { text: line, listed: [] } : dropList(line, found);
+    const cut = /^[·✓■]/.test(line) ? { text: line, listed: [] } : dropList(line, found);
     return { line: cut.text, listed: cut.listed, found };
   });
   const isRow = (l) => l.line.startsWith('·') && l.found.length > 0;

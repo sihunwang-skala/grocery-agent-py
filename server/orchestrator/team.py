@@ -114,7 +114,7 @@ ROUTING = {
 def strategy(message, goal, change, research=None, shape=None):
     """Who answers, per model provider, from trials with the same data, rules and checks for both (3 runs a question).
     OpenAI (data/eval/policy-v2.json, 2026-12-14): a team did better only on cause-and-fix."""
-    table = ROUTING['openai' if os.environ.get('AI_PROVIDER') == 'openai' else 'claude']
+    table = ROUTING['claude' if os.environ.get('AI_PROVIDER') == 'claude' else 'openai']
     # who is needed follows from what was measured: no price effect, no market research
     if table.get(shape) == 'adaptive':
         return 'adaptive', measured_wave(message, change), {}, '무엇이 달라졌는지 먼저 계산하고, 그 원인에 필요한 담당만 맡김'
@@ -182,6 +182,11 @@ def unbought(others, cart, answer):
     """Products the answer names that are not in the basket. Another pack size of a basket product is that product."""
     have = [c['product']['name'] for c in cart]
     return [p['name'] for p in others if core_name(p) in answer and not any(core_name(p) in name for name in have)]
+
+
+def _is_named(product, answer):
+    """Whether a sentence calls the product by its name or by a word of it (the brand and the pack size do not count)."""
+    return any(w in answer for w in re.findall(r'[가-힣]{2,}', core_name(product)))
 
 
 def core_name(product):
@@ -601,6 +606,10 @@ async def run_team(run, message, research=None, shape=None):
     if WANTS_LIST.search(message) and not box['swaps']:
         items = [_item(c, chosen[5]) for c in chosen[0]]
         if items:
+            # The text and the basket are written apart. When the text names none of what was put in, one sentence says why each is there.
+            unsaid = [c for c in chosen[0] if not _is_named(c['product'], answer)]
+            if len(unsaid) == len(chosen[0]):
+                answer += '\n\n담은 상품은 ' + ', '.join(f"{c['product']['name']}({c['reason']})" for c in unsaid) + '예요.'
             answer += '\n\n담은 상품: ' + ', '.join(i['original']['name'] for i in items)
     else:
         usual = {p['productId'] for p in store.patterns(run.user_id)}

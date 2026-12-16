@@ -83,8 +83,27 @@ function Profile({ home, onEdit }) {
   );
 }
 // What was worked out from what they bought, as folders; the customer's own choices are in Kept above.
-function Observed({ groups, catalog }) {
+// What a summary row was worked out from. A product in it opens that product's record.
+function Records({ rows, pictureOf, userId }) {
+  const [open, setOpen] = useState('');
+  return (
+    <div className="obs-records">{rows.map((x) => {
+      if (!x.productId) return <p key={x.label}><b>{x.label}</b><small>{x.value}</small></p>;
+      const image = pictureOf(x.productId);
+      return (
+        <React.Fragment key={x.productId}>
+          <button type="button" className="obs-row" aria-expanded={open === x.productId} onClick={() => setOpen(open === x.productId ? '' : x.productId)}>{image ? <img src={image} alt="" /> : <i />}<span><b>{x.label}</b><small>{x.value}</small></span><em aria-hidden="true">{open === x.productId ? '▴' : '▾'}</em></button>
+          {open === x.productId && <Detail inline bare userId={userId} productId={x.productId} onClose={() => setOpen('')} />}
+        </React.Fragment>
+      );
+    })}</div>
+  );
+}
+
+// A row about one product opens its record: last bought, how often, month by month and how the price moved.
+function Observed({ groups, catalog, userId }) {
   const [more, setMore] = useState({});
+  const [open, setOpen] = useState('');
   return groups.map((g) => {
     const shown = more[g.title] ? g.rows : g.rows.slice(0, 3);
     return (
@@ -92,8 +111,18 @@ function Observed({ groups, catalog }) {
         <h3><span aria-hidden="true">{g.icon}</span>{g.title}</h3>
         <p className="obs-note">{g.note}</p>
         <ul>{shown.map((r) => {
-          const image = r.productId ? catalog.find((x) => x.productId === r.productId)?.imageUrl : null;
-          return <li key={r.label}>{image ? <img src={image} alt="" /> : <i />}<span><b>{r.label}</b><small>{r.value}</small></span></li>;
+          const pictureOf = (id) => (id ? catalog.find((x) => x.productId === id)?.imageUrl : null);
+          const image = pictureOf(r.productId ?? r.photo);
+          const body = <>{image ? <img src={image} alt="" /> : r.records ? null : <i />}<span><b>{r.label}</b><small>{r.value}</small></span></>;
+          if (!r.productId && !r.records) return <li key={r.label}>{body}</li>;
+          const key = `${g.title}:${r.productId ?? r.label}`;
+          return (
+            <React.Fragment key={r.label}>
+              <li><button type="button" className="obs-row" aria-expanded={open === key} onClick={() => setOpen(open === key ? '' : key)}>{body}<em aria-hidden="true">{open === key ? '▴' : '▾'}</em></button></li>
+              {open === key && r.productId && <li className="obs-detail"><Detail inline bare userId={userId} productId={r.productId} onClose={() => setOpen('')} /></li>}
+              {open === key && r.records && <li className="obs-detail"><Records rows={r.records} pictureOf={pictureOf} userId={userId} /></li>}
+            </React.Fragment>
+          );
         })}</ul>
         {g.rows.length > 3 && !more[g.title] && <button type="button" className="obs-more" onClick={() => setMore({ ...more, [g.title]: true })}>{g.rows.length - 3}개 더 보기</button>}
       </section>
@@ -493,7 +522,7 @@ export default function Assistant() {
             {bought.length > 0 && <Summary purchases={bought} today={home.today} onAsk={() => run({ ask: '곧 떨어질 거 알려줘' })} />}
             <h2>내가 정한 기준</h2>
             <Profile home={home} onEdit={setIdea} />
-            {observed.length > 0 && <><h2>구매 기록에서 알게 된 것</h2><Observed groups={observed} catalog={catalog} /></>}
+            {observed.length > 0 && <><h2>구매 기록에서 알게 된 것</h2><Observed groups={observed} catalog={catalog} userId={userId} /></>}
             <a className="a-task" href="/admin#orchestration" target="_top">
               <span className="a-icon" aria-hidden="true">🛠️</span>
               <span><b>관리자 콘솔</b><small>AI 실행 기록과 검증 결과를 봐요.</small></span>

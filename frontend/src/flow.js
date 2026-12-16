@@ -78,7 +78,9 @@ export function runSteps(events) {
     if (seen.size) seen.set('답의 숫자와 상품을 조회 결과와 대조', '');
   }
   if (events.find((e) => e.type === 'done')?.result?.keepList && items.length) seen.set('장보기 목록은 바꾸지 않음', '');
-  return [...seen].map(([label, result]) => ({ label, result }));
+  // What code looked at behind the answer (e.g. the season's fruit and which of it is sold) comes ready-made with the result.
+  const basis = events.find((e) => e.type === 'done')?.result?.basis ?? [];
+  return [...[...seen].map(([label, result]) => ({ label, result })), ...basis];
 }
 
 // Totals for one run, from events that were actually emitted.

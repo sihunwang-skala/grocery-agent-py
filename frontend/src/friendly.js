@@ -12,7 +12,7 @@ const flows = (line) => line !== '' && !line.startsWith('·');
 // A line a rule rewrote keeps the shape the rule gave it.
 export const friendly = (text) => String(text ?? '').split('\n').reduce((out, line) => {
   const rule = RULES.find(([pattern]) => pattern.test(line));
-  const next = { text: rule ? line.replace(rule[0], rule[1]) : line, joins: !rule && flows(line) };
+  const next = { text: rule ? line.replace(rule[0], rule[1]) : line, joins: !rule && !/^[✓■]/.test(line) && flows(line) };
   const before = out.at(-1);
   if (before?.joins && next.joins && /[.?!]$/.test(before.text)) before.text = `${before.text} ${next.text}`;
   else out.push(next);

@@ -765,11 +765,12 @@ function withRows(steps, items) {
 
 function Step({ step }) {
   const head = <><b>{step.label}</b>{step.result && <span>{step.result}</span>}</>;
-  if (!step.rows) return head;
+  if (!step.rows && !step.detail?.length) return head;
   return (
     <details className="step">
       <summary>{head}<i aria-hidden="true">▾</i></summary>
-      <span className="shot-strip">{step.rows.map((r) => <ShotRow key={r.name} p={{ name: r.name, imageUrl: r.imageUrl, note: r.note }} />)}</span>
+      {step.detail?.length > 0 && <ul className="step-lines">{step.detail.map((d) => <li key={d}>{d}</li>)}</ul>}
+      {step.rows && <span className="shot-strip">{step.rows.map((r) => <ShotRow key={r.name} p={{ name: r.name, imageUrl: r.imageUrl, note: r.note }} />)}</span>}
     </details>
   );
 }
@@ -880,8 +881,10 @@ function ChatInner({ onResult, onAdd, onOps, cart, cartCount, cartTotal, phone, 
   async function send(text, choice) {
     if (!text.trim() || status.length) return;
     if (text.includes('○')) { toBlank(text); return; }
-    if (/영양|칼로리/.test(text)) { setInput(''); tapped(text, { nutrition: text }); return; }
-    if (/캘린더|달력/.test(text)) { setInput(''); tapped(text, { calendar: calendarOf(cartCount, cartTotal) }); return; }
+    // A message with many requests goes to the server whole; the two cards below are for a single question.
+    const many = text.split(/[,，]/).length > 4;
+    if (!many && /영양|칼로리/.test(text)) { setInput(''); tapped(text, { nutrition: text }); return; }
+    if (!many && /캘린더|달력/.test(text)) { setInput(''); tapped(text, { calendar: calendarOf(cartCount, cartTotal) }); return; }
     const message = choice?.message ?? text;
     setUp(true);
     setInput(''); say('user', text, undefined, { request: message }); setStatus(['확인하고 있어요']);
@@ -918,13 +921,14 @@ function ChatInner({ onResult, onAdd, onOps, cart, cartCount, cartTotal, phone, 
         // What was put in is shown with its picture, price and count, not as a run of names.
         const picked = items.length > 0 && /담은 상품:/.test(answer) ? items.filter((it) => defaultPick(it).included).map((it) => {
           const product = swapAsAnswered(it) ? it.alternative : it.original;
-          return { name: product.name, price: product.price, quantity: it.quantity, imageUrl: product.imageUrl };
+          return { name: product.name, price: product.price, quantity: it.quantity, imageUrl: product.imageUrl, note: it.requested && it.reason ? `${qty(product.name, it.quantity)} · ${it.reason}` : undefined };
         }) : undefined;
         const text = prepared ? answer.split('\n').slice(2).join('\n') : picked ? withoutNames(answer.replace(/\s*담은 상품:[^\n]*/, '')) : withoutNames(answer);
         // A greeting has no grounds to show.
         const chatted = events.some((e) => e.type === 'route' && e.intent === 'other');
         // An investigated answer shows what was looked up even when no product comes with it.
-        say('agent', text, !investigated(events) && !skippedAgents(events).length && (chatted || found || items.length === 0) ? undefined : withRows(runSteps(events), items), { found, showing, picked, choices: kept, checks: verdict?.checks, list, unsure: uncertainties.slice(0, 2) });
+        say('agent', text, !investigated(events) && !skippedAgents(events).length && !last.result.basis?.length && (chatted || found || items.length === 0) ? undefined : withRows(runSteps(events), items), { found, showing, picked, choices: kept, checks: verdict?.checks, list, unsure: uncertainties.slice(0, 2) });
+        if (last.result.calendar) say('agent', '', undefined, { calendar: calendarOf(last.result.calendar.count, last.result.calendar.total) });
         // A result that is only partly checked says so on screen, so it is never read as complete.
         if (endingNote(last.result)) say('note', endingNote(last.result));
         if (items.length && !last.result.keepList) onResult(items, last.result.replaceList !== false);

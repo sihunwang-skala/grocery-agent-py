@@ -80,9 +80,15 @@ def habits(user_id):
 
 
 def saved(session_id, user_id):
+    """Everything the customer set under 내가 정한 기준, by name, so a model never has to ask for it again."""
+    from . import guests
     fb = store.get_feedback(session_id, user_id)
-    return {'excludedBrands': fb['excludedBrands'], 'excluded': [_name(p) for p in fb['excludedProducts']], 'preferLarge': fb['preferLarge'],
-            'kidsItems': [_name(p) for p in fb['kidsItems']], 'ratings': {_name(p): r for p, r in fb['ratings'].items() if store.get_product(p)}}
+    names = lambda ids: [_name(p) for p in ids if store.get_product(p)]
+    return {'householdSize': guests.get_household(user_id), 'kidsItems': names(fb['kidsItems']), 'essentials': names(fb['essentials']),
+            'priceFirst': names(fb['priceFirst']), 'brandFlexible': names(fb['brandFlexible']), 'preferredBrands': fb['preferredBrands'],
+            'excludedBrands': fb['excludedBrands'], 'excluded': names(fb['excludedProducts']), 'preferLarge': fb['preferLarge'],
+            'priceSensitive': fb['priceSensitive'], 'skipThisTime': names(fb['skipOnce']),
+            'ratings': {_name(p): r for p, r in fb['ratings'].items() if store.get_product(p)}}
 
 
 def monthly_average(user_id):

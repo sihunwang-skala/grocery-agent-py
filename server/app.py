@@ -9,7 +9,7 @@ from typing import Literal, Any, Dict, List, Optional
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from . import chips, env, store, workers
 from .observed import observed
@@ -47,7 +47,7 @@ PORT = int(os.environ.get('PORT', 8787))
 DEMO_SESSION = 'demo-history'
 DAILY_RUN_BUDGET = int(os.environ.get('DAILY_RUN_BUDGET', 200))
 PER_MINUTE = int(os.environ.get('RATE_LIMIT_PER_MINUTE', 6))
-PROVIDER = 'openai' if os.environ.get('AI_PROVIDER') == 'openai' else 'claude'
+PROVIDER = 'claude' if os.environ.get('AI_PROVIDER') == 'claude' else 'openai'    # the OpenAI API unless Claude is asked for by name
 if PROVIDER == 'openai':
     from .adapters.openai_adapter import run_worker
 else:
@@ -85,6 +85,9 @@ async def _headers(request: Request, call_next):
     response.headers['x-content-type-options'] = 'nosniff'
     response.headers['referrer-policy'] = 'strict-origin-when-cross-origin'
     response.headers['x-frame-options'] = 'SAMEORIGIN'
+    # The page names its hashed scripts and styles, so a browser must ask again or it keeps showing the old screen.
+    if response.headers.get('content-type', '').startswith('text/html'):
+        response.headers['cache-control'] = 'no-cache'
     return response
 
 
@@ -364,6 +367,11 @@ class Context(BaseModel):
     suggested: Optional[Suggested] = None
     pendingBase: Optional[bool] = None
     pendingGuests: Optional[Dict[str, Any]] = None
+
+    @field_validator('word', 'asked', mode='before')
+    @classmethod
+    def drop_long_word(cls, v):
+        return None if isinstance(v, str) and len(v) > 20 else v
 
 
 class Talk(BaseModel):

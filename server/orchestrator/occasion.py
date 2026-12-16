@@ -11,7 +11,7 @@ import asyncio
 import os
 import re
 
-from .. import store
+from .. import store, team_tools
 from ..evidence import explain_for  # noqa: F401  (finish() reads it for every item)
 from ..request import parse_budget
 from .. import workers
@@ -81,6 +81,7 @@ async def run_occasion(run, message):
     run.budget.limits.update(maxWorkerCalls=12, maxToolCalls=60)
     box = {'needs': [], 'picks': [], 'notes': []}
     usual = [p['name'] for p in store.patterns(run.user_id)][:12]
+    criteria = team_tools.saved(run.session_id, run.user_id)
 
     def task(task_id, owner, title, depends_on, reason, **extra):
         return {'taskId': task_id, 'owner': owner, 'title': title, 'dependsOn': depends_on, 'status': 'pending', 'reason': reason, **extra}
@@ -90,7 +91,7 @@ async def run_occasion(run, message):
     def pick_handler(task_id, needs):
         async def handle(_revise):
             try:
-                out = await delegate(run, task_id, workers.shopper, message, {'needs': needs, 'usual': usual}, part=task_id)
+                out = await delegate(run, task_id, workers.shopper, message, {'needs': needs, 'usual': usual, 'saved': criteria}, part=task_id)
                 box['picks'] += out['picks']
                 if not needs:    # one worker did everything: its own needs are the order of importance
                     box['needs'] = [{'title': p['need']} for p in out['picks']]
@@ -102,7 +103,7 @@ async def run_occasion(run, message):
         return handle
 
     async def plan(revise):
-        out = await delegate(run, 'plan', workers.planner, message, {'usual': usual})
+        out = await delegate(run, 'plan', workers.planner, message, {'usual': usual, 'saved': criteria})
         box['needs'] = out['needs'][:MAX_NEEDS]
         added = []
         for i, need in enumerate(box['needs'], 1):

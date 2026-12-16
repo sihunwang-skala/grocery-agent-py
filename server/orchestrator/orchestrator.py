@@ -20,6 +20,8 @@ from ..request import asks_cart_change, mentions, normalize_amounts
 from ..counter import qty
 from ..talk import eun, record_action, run_talk
 from .. import guests as guest_math
+from .. import criteria, errands, recall, report, season, tasks, why_last
+from ..basis import break_labelled, memory_step, request_check, with_pick_hint
 from ..answers import last_year_answer, last_year_products, price_rise_answer, seasonal_products, reasons_answer, seasonal_answer, substitute_view, weekly_spend_note
 from . import revocations
 from .constraints import accept_constraints
@@ -189,6 +191,55 @@ BULK_SIZE, GROUP_SIZE, MAX_GROUPS = 20, 5, 4
 LASTING = re.compile(r'(?:앞으로|다음부터|이제부터|계속|항상).{0,30}(?:추천하지 ?마|담지 ?마|빼|사지 ?마|안 ?사|싫|선호|좋아|위주)')
 
 
+# A fact about one product belongs to the sentence that says it: "재래김은 브랜드 바꿔도 돼" says nothing about 김치.
+TAG_SAID = {'kids_item': r'아이', 'essential': r'꼭|빠지면', 'brand_flexible': r'브랜드.{0,8}(?:바꿔|바꾸|달라|상관)',
+            'price_first': r'(?:가격|싼 ?(?:게|것)).{0,6}우선', 'exclude_product': r'(?:담지|추천하지|사지) ?마|빼'}
+SAVED_AS = {'kids_item': '아이들이 먹는 상품', 'essential': '꼭 사는 상품', 'price_first': '가격이 우선인 상품', 'brand_flexible': '브랜드 바꿔도 되는 상품',
+            'prefer_brand': '좋아하는 브랜드', 'exclude_brand': '안 사는 브랜드', 'exclude_product': '앞으로 안 담을 상품',
+            'prefer_large': '용량 취향', 'too_expensive': '가격 중요도', 'rate': '드셔 본 평가', 'skip_once': '이번만 뺀 상품', 'already_bought': '이미 산 상품'}
+LASTING_TAGS = ('kids_item', 'essential', 'brand_flexible', 'price_first')
+
+
+def _sentences(message):
+    return [t.strip() for t in re.split(r'[.!?\n]+', message) if t.strip()]
+
+
+def _said_in_its_sentence(message, type_, product):
+    cue = TAG_SAID.get(type_)
+    said = [t for t in _sentences(message) if cue and re.search(cue, t)]
+    if not said:
+        return len(_sentences(message)) < 2 or _named_in(message, product)
+    return any(_named_in(t, product) for t in said)
+
+
+# The product itself, not only its brand. Many products have no kind word, so the words of the name count too.
+def _named_in(text, product):
+    words = [w for w in product['name'].split() if len(w) > 1 and w != product.get('brand') and not w[0].isdigit()]
+    return mentions(text, {**product, 'brand': None}) or any(w in text for w in words)
+
+
+def _saved_answer(kept, household=None, missed=()):
+    lines = [f'✓ 우리 집 인원: 평소 {household}명'] if household else []
+    for type_, label in SAVED_AS.items():
+        values = [f.get('brand') or (store.get_product(f.get('productId')) or {}).get('name') for f in kept if f['type'] == type_]
+        if type_ in ('prefer_large', 'too_expensive'):
+            values = [{'prefer_large': '큰 상품 먼저', 'too_expensive': '가격을 더 중요하게'}[type_]] if values else []
+        elif type_ == 'rate':
+            values = [f"{(store.get_product(f['productId']) or {}).get('name')} {store.RATING_LABELS.get(f.get('reason'))}" for f in kept if f['type'] == 'rate']
+        if values:
+            lines.append(f"✓ {label}: {', '.join(dict.fromkeys(v for v in values if v))}")
+    answer = '"내가 정한 기준"을 업데이트했어요. 내 정보에서도 확인할 수 있어요.\n' + '\n'.join(lines)
+    if missed:
+        answer += ('\n저장하지 못한 말씀: ' + ' / '.join(f'"{t}"' for t in dict.fromkeys(missed))
+                   + '\n그 상품을 찾지 못했어요. 내 정보의 "내가 정한 기준"에서 직접 골라 주세요.')
+    return answer
+
+
+def _missed_facts(message, kept):
+    return [t for type_ in LASTING_TAGS if not any(f['type'] == type_ for f in kept)
+            for t in _sentences(message) if re.search(TAG_SAID[type_], t) and (type_ != 'kids_item' or '먹' in t)]
+
+
 async def _remember_lasting(run, message, previous, cart, context):
     patterns = store.patterns(run.user_id)
     alias = {f'p{i + 1}': p['productId'] for i, p in enumerate(patterns)}
@@ -220,6 +271,8 @@ async def _remember_lasting(run, message, previous, cart, context):
             word = (store.get_product(pid) or {}).get('keyword')
             items = [{**f, 'productId': i} for i in pointed if i == pid or (word and store.get_product(i).get('keyword') == word)]
         for item in items:
+            if item.get('productId') and not _said_in_its_sentence(message, item['type'], store.get_product(item['productId'])):
+                continue
             saved = store.save_feedback(run.session_id, run.user_id, item, {'runId': run.run_id, 'message': message})
             run.emit({'type': 'feedback_saved', 'saved': saved, 'item': item})
             saved_any = True
@@ -294,7 +347,9 @@ def _with_names(text):
 
 def _compared(session_id, user_id, count):
     """The comparison of a long list is added up by code, so no price change or saving is left to a worker's memory."""
-    rose = sorted((p for p in store.patterns(user_id) if p.get('priceRose') and (p.get('priceChangeRate') or 0) > 0), key=lambda p: -p['priceChangeRate'])
+    fb = store.get_feedback(session_id, user_id)
+    rose = sorted((p for p in store.patterns(user_id) if p.get('priceRose') and (p.get('priceChangeRate') or 0) > 0
+                   and p.get('brand') not in fb['excludedBrands'] and p['productId'] not in fb['excludedProducts']), key=lambda p: -p['priceChangeRate'])
     cheaper = []
     for t in team_tools.replaceable(session_id, user_id, count):
         best = max(t['candidates'], key=lambda c: c['monthlySavingWon'])
@@ -446,6 +501,19 @@ def _unasked(result):
     return {**result, 'answer': answer, 'keepList': True, 'replaceList': False}
 
 
+# "· 딸기: 없음 (생딸기 상품 없음)": a candidate that was not found is not an answer. What was looked at is behind the "i".
+EMPTY_LINE = re.compile(r'(?<!\S)·[ \t]*[^:·\n]{1,20}:[ \t]*없음[^·\n]*?(?=[ \t]*(?:·|$))', re.M)
+
+
+def without_empty_lines(text):
+    out = []
+    for line in str(text or '').split('\n'):
+        cleaned = EMPTY_LINE.sub('', line).strip()
+        if cleaned or not EMPTY_LINE.search(line):    # a line that held only empty candidates goes away with them
+            out.append(cleaned if EMPTY_LINE.search(line) else line)
+    return '\n'.join(out).strip()
+
+
 def finish(run, proposed):
     current = _apply_late_choices(run, proposed)
     if getattr(run, 'asked', None) is False and current['items'] and not current.get('keepList'):
@@ -453,13 +521,24 @@ def finish(run, proposed):
     if current['items']:
         run.emit({'type': 'cart', 'changed': not current.get('keepList')})
     said = [*([run.memo] if run.memo else []), *current['uncertainties']]
-    result = {**current, 'answer': _with_names(current['answer']), 'uncertainties': [_with_names(u) for u in said]}
+    result = {**current, 'answer': break_labelled(without_empty_lines(_with_names(current['answer']))), 'uncertainties': [_with_names(u) for u in said if not EMPTY_LINE.search(f'· {u}')]}
+    recall.remember(run.session_id, run.user_id, result['answer'])
+    if getattr(run, 'recalled', None):
+        result['answer'] = '\n'.join([*(f'■ {x}' for x in run.recalled), result['answer']])
     total = sum(i['lineTotal'] for i in result['items'])
     saving = sum((i.get('saving') or 0) for i in result['items'])
     items = [{**i, 'evidence': explain_for(run.user_id, i['original']['productId'])} for i in result['items']]
     failed = ['일부 상품 조회가 실패해, 대안이나 가격을 다 확인하지 못했어요.'] if run.failed_tools else []
     result = {**result, 'uncertainties': list(dict.fromkeys([*failed, *result['uncertainties']]))[:4]}
-    final = {**result, 'items': items, **({'context': run.talk} if not result.get('context') and run.talk else {}),
+    shown = {p['name'] for p in (result.get('found') or [])} | {i['original']['name'] for i in items}
+    basis = season.fruit_basis(getattr(run, 'message', ''), shown) or []
+    result = {**result, 'answer': with_pick_hint(result['answer'], {**result, 'items': items})}
+    asked = request_check(getattr(run, 'message', ''), {**result, 'items': items})
+    if asked:
+        basis = [*basis, asked]
+    if items or result.get('found') or result.get('showing'):
+        basis = [*basis, memory_step(run.session_id, run.user_id, getattr(run, 'previous', ''), getattr(run, 'context', None))]
+    final = {**result, 'items': items, **({'basis': basis} if basis else {}), **({'context': run.talk} if not result.get('context') and run.talk else {}),
              **_ending(run, result), 'estimatedTotal': total, 'estimatedSaving': saving}
     for task in run.tasks.values():
         if task['status'] == 'pending':
@@ -508,7 +587,37 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
     context, previous, trimmed = fit_context(context, previous)
     run = Run(sessionId, userId, runtime, onEvent, signal, resume)
     run.emit({'type': 'run_start', 'message': message})
+    # an earlier answer copied along with the question is not part of the question
+    message = re.split(r'\s*(?:(?:말씀하신|물어보신) ?\d+가지|■)', message)[0].strip() or message
     message = normalize_amounts(message)
+    # talk of several sentences that asks for things to be done: code reads and changes the list itself
+    done = None if resume or overrides else errands.run(message, sessionId, userId, cart or [], context)
+    if done:
+        run.emit({'type': 'execution_mode', 'mode': 'code', 'reason': '여러 문장의 부탁을 코드가 목록과 기록으로 처리함'})
+        run.asked, run.talk = True, done['context']
+        return finish(run, {'answer': done['answer'], 'ops': done['ops'], 'items': [], 'uncertainties': [], 'found': []})
+    # "값이 올랐다던 상품": named from any earlier answer of this conversation, not only the one just before.
+    message, run.recalled, forgotten = recall.expand(message, sessionId, userId)
+    run.message = message
+    if forgotten and not overrides and len(report._parts(message)) < report.MIN_TOPICS:
+        run.emit({'type': 'execution_mode', 'mode': 'code', 'reason': '가리킨 상품이 앞 대화에 없어 안내'})
+        return finish(run, {'keepList': True, 'answer': '앞 대화에서 그 상품을 찾지 못했어요. 상품 이름으로 말씀해 주세요.', 'items': [], 'uncertainties': []})
+    if run.recalled and not overrides and len(report._parts(message)) < report.MIN_TOPICS:
+        done = recall.change(message, sessionId, userId, cart, context)
+        if done:
+            run.emit({'type': 'execution_mode', 'mode': 'code', 'reason': '앞 대화에서 가리킨 상품을 코드로 처리'})
+            run.talk = done['context']
+            return finish(run, {'answer': done['answer'], 'ops': done['ops'], 'items': [], 'uncertainties': [], 'found': done.get('found') or []})
+        looked_up = report.read(message, sessionId, userId, least=1)
+        if looked_up:
+            run.emit({'type': 'execution_mode', 'mode': 'code', 'reason': '앞 대화에서 가리킨 상품을 코드가 계산함'})
+            run.talk = {**context, 'focus': looked_up['focus']}
+            return finish(run, {'keepList': True, 'answer': looked_up['answer'], 'items': [], 'uncertainties': []})
+    run.previous, run.context = previous, context
+    # "방금 답변 어떤 근거로?": the grounds are behind the "i" of that answer. Asked again, they are told in words.
+    if why_last.is_why_last(message) and not overrides:
+        run.emit({'type': 'execution_mode', 'mode': 'code', 'reason': '방금 답변의 근거를 기록에서 찾아 안내'})
+        return finish(run, {'keepList': True, 'answer': why_last.reply(sessionId, userId, run.run_id), 'items': [], 'uncertainties': []})
     # a clicked choice is the customer's own request; otherwise the words decide whether the list may change
     run.asked = bool(overrides) or asks_cart_change(message) or bool(PLAIN_REQUEST.fullmatch(message.strip()))
     from . import occasion, team
@@ -522,6 +631,28 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
         if LASTING.search(message) and not resume and run.trust.decide('remember') == 'allow':
             await _remember_lasting(run, message, previous, cart, context)
         return None
+    # Only standing wishes, several at once: code saves each one and lists it. No AI call, and nothing is left out.
+    wishes = None if resume or overrides or run.trust.decide('remember') != 'allow' else criteria.read(message, userId)
+    if wishes:
+        run.emit({'type': 'execution_mode', 'mode': 'code', 'reason': '저장할 기준만 말씀하셔서 문장마다 코드가 읽어 저장함'})
+        if wishes['household']:
+            guest_math.set_household(userId, wishes['household'])
+        for item in wishes['items']:
+            saved = store.save_feedback(sessionId, userId, item, {'runId': run.run_id, 'message': message})
+            run.emit({'type': 'feedback_saved', 'saved': saved, 'item': item})
+        answer = _saved_answer(wishes['items'], wishes['household'], wishes['missed'])
+        return finish(run, {'keepList': True, 'answer': answer, 'items': [], 'uncertainties': []})
+    done = None if resume or overrides else await tasks.run(message, sessionId, userId, cart, context)
+    if done:
+        run.emit({'type': 'execution_mode', 'mode': 'code', 'reason': f"요청 {done['asked']}가지를 코드가 차례로 처리함"})
+        run.asked = True
+        run.talk = done['context']
+        return finish(run, {'answer': done['answer'], 'ops': done['ops'], 'items': [], 'uncertainties': [], 'found': [], 'calendar': done['calendar']})
+    looked_up = None if resume or overrides else report.read(message, sessionId, userId)
+    if looked_up:
+        run.emit({'type': 'execution_mode', 'mode': 'code', 'reason': f"묻는 것 {looked_up['asked']}가지를 코드가 하나씩 계산함"})
+        run.talk = {**context, 'focus': looked_up['focus']}
+        return finish(run, {'keepList': True, 'answer': looked_up['answer'], 'items': [], 'uncertainties': []})
     if not overrides and occasion.is_occasion(message):
         return await before_specialists(previous, cart, context) or await occasion.run_occasion(run, message)
     told_now = guest_math.parse_headcount(message, bare=not (context.get('pendingGuests') or context.get('pendingBase')))
@@ -669,7 +800,7 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
         feedback.extend({'type': 'skip_once', 'productId': r} for r in pointed if not any(f.get('productId') == r for f in feedback))
     too_big = []
     if re.search(r'양이.{0,6}많|너무 ?커|작은 ?(걸|거|것|용량|사이즈)', message):
-        too_big = [r for r in (real(k['productId']) for k in known) if mentions(heard_in, {**store.get_product(r), 'brand': None})]
+        too_big = [r for r in (real(k['productId']) for k in known) if _named_in(heard_in, store.get_product(r))]
     if len(too_big) == 1:
         feedback.append({'type': 'rate', 'productId': too_big[0], 'reason': 'too_much'})
     if re.search(r'(대용량|큰 ?(것|거|걸|용량))(이|을|으로)? ?(더 )?(좋|선호)', message) and not any(f['type'] == 'prefer_large' for f in feedback):
@@ -685,10 +816,13 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
         if f['type'] in ('exclude_brand', 'prefer_brand'):
             return (f.get('brand') or '\u0000') in heard_in
         if f['type'] == 'too_expensive':
-            return bool(re.search(r'비싸|비싼', message))
+            return bool(re.search(r'비싸|비싼|가격.{0,10}(?:따지|따져|중요|민감)', message))
         if f['type'] == 'prefer_large':
             return bool(re.search(r'대용량|큰 것|큰 걸', message))
-        return said(f.get('productId'))
+        product = store.get_product(f.get('productId'))
+        return said(f.get('productId')) and _said_in_its_sentence(heard_in, f['type'], product)
+    if re.search(r'가격.{0,6}(?:많이 )?(?:따지|따져|중요|민감)', message) and not any(f['type'] == 'too_expensive' for f in feedback):
+        feedback.append({'type': 'too_expensive'})
     route = {'intent': intent, 'feedback': [f for f in feedback if keep_feedback(f)],
              'targetProductIds': [r for r in (real(i) for i in heard['targetProductIds']) if said(r)]}
     adds_more = bool(re.search(r'(도|까지) ?(같이|함께|담|넣|추가)|추가해|넣어 ?줘', message))
@@ -867,6 +1001,11 @@ async def run_request(sessionId, userId, message, previous='', overrides=None, c
                 # "이거 취소해" right after this means what was just saved, not the product talked about before.
                 run.talk = {**context, 'lastSaved': [f['type'] for f in feedback if f['type'] in saved]}
             answer = f"{' · '.join(said_)}을 저장했고 다음 추천에 반영할게요." if said_ else '말씀하신 내용을 저장했고 다음 추천에 반영할게요.'
+            missed = _missed_facts(message, route['feedback'])
+            household = guest_math.get_household(userId)
+            household = household if household and re.search(rf'{household} ?명', message) else None
+            if route['feedback'] or missed:
+                answer = _saved_answer(route['feedback'], household, missed)
         return finish(run, {'answer': answer, 'items': [], 'uncertainties': []})
 
     fb = store.get_feedback(sessionId, userId)

@@ -231,6 +231,17 @@ def save_feedback(session_id, user_id, entry, source=None):
     return True
 
 
+def notes(session_id, user_id):
+    """What a later sentence may point back to: what was wanted, recommended, taken out, aimed for."""
+    return dict(feedback.get(f'{session_id}:{user_id}', {}).get('notes') or {})
+
+
+def note(session_id, user_id, key, value):
+    current = copy.deepcopy(get_feedback(session_id, user_id))
+    current['notes'] = {**notes(session_id, user_id), key: value}
+    _persist(f'{session_id}:{user_id}', current)
+
+
 def forget_feedback(session_id, user_id, entry):
     current = get_feedback(session_id, user_id)
     cancelled_at = now_iso()
@@ -248,7 +259,7 @@ def forget_feedback(session_id, user_id, entry):
     for l in log:
         if not l.get('cancelledAt'):
             _apply(rebuilt, l)
-    _persist(f'{session_id}:{user_id}', {**rebuilt, 'log': log})
+    _persist(f'{session_id}:{user_id}', {**rebuilt, 'log': log, **({'notes': current['notes']} if current.get('notes') else {})})
     return True
 
 

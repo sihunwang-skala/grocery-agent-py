@@ -216,3 +216,20 @@ body:has(.a-tabs-shop) .shop-ask .shop-send:disabled { opacity: .45; }
 .obs.profile li small { color: #222; }
 .obs-edit { border: 0; background: none; color: #222; font-weight: 700; text-decoration: underline; font-size: 13px; padding: 4px 0 4px 8px; flex: none; }
 .obs.profile li b > span { display: inline; }
+/* A product row in My Info opens its record underneath. */
+.obs li button.obs-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 0; text-align: left; text-decoration: none; font-weight: 400; cursor: pointer; }
+.obs li button.obs-row > span { flex: 1; }
+.obs li button.obs-row em { font-style: normal; color: #888; }
+.obs li.obs-detail { display: block; }
+.obs li.obs-detail img, .obs li.obs-detail i { width: auto; height: auto; }
+.obs li.obs-detail span { display: revert; }
+/* Boxed product rows keep their picture and price off the border. */
+.a-ideas .shot-strip { padding-left: 0; padding-right: 0; }
+.a-ideas .shot-strip .shot-row, .a-ideas .shot-strip .shot-row:first-child { padding: 10px 12px; margin-top: 8px; border: 1px solid #f0e2e8; border-radius: 14px; }
+.a-ideas .obs ul > li { padding: 8px 10px; margin-top: 6px; border-radius: 14px; }
+.a-ideas .obs ul > li.obs-detail { padding: 4px 10px; }
+.a-ideas .shot-strip { margin-bottom: 10px; }
+.obs .obs-records > p { display: flex; justify-content: space-between; margin: 0; padding: 8px 2px; border-top: 1px solid #f0e2e8; font-size: 13px; }
+.obs .obs-records button.obs-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 0; border: 0; border-top: 1px solid #f0e2e8; background: none; text-align: left; text-decoration: none; font-weight: 400; cursor: pointer; }
+.obs .obs-records button.obs-row > img, .obs .obs-records button.obs-row > i { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex: none; background: #f4eef1; }
+.obs .obs-records button.obs-row > span { display: flex; flex-direction: column; flex: 1; }

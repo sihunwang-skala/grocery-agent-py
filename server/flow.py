@@ -24,4 +24,5 @@ def run_steps(events):
     detail = {'purchase-intelligence': names(items), 'product-price-intelligence': swapped}
     by_label = {_NAMES[w]: detail[w] for w in detail if w in _NAMES}
     by_label.update({_VALIDATION[st]: names(bought) for st in ('decisions',) if st in _VALIDATION})
-    return [{'label': k, 'result': v, 'detail': by_label.get(k, []) if v else []} for k, v in seen.items()]
+    steps = [{'label': k, 'result': v, 'detail': by_label.get(k, []) if v else []} for k, v in seen.items()]
+    return [*steps, *(((done or {}).get('result') or {}).get('basis') or [])]

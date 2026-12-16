@@ -1640,3 +1640,4 @@ details.shop-group.later[open] > summary { margin-bottom: 4px; }
 .shot-row .row-line { display: block; }
 .ask-row + .ask-row { border-top: 1px solid #ece9e6; }
 .shot-row > .qty-row { flex: none; flex-direction: column; align-items: flex-end; margin-top: 0; }
+.steps .step-lines { margin: 6px 0 4px; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--muted, #6b6b6b); }
