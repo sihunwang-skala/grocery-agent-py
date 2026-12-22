@@ -58,23 +58,23 @@ Sample requests are written in Korean and shown in English by the English view; 
 
 <table>
 <tr>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/chat-home.png" width="270" alt="Cart prepared in advance"><br><sub>Cart prepared in advance</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/chat-answer.png" width="270" alt="Shopping by talking"><br><sub>Shopping by talking</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/budget.png" width="270" alt="Fit a budget in one sentence"><br><sub>Fit a budget in one sentence</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/en/chat-home.png" width="270" alt="Cart prepared in advance"><br><sub>Cart prepared in advance</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/en/chat-answer.png" width="270" alt="Shopping by talking"><br><sub>Shopping by talking</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/en/budget.png" width="270" alt="Fit a budget in one sentence"><br><sub>Fit a budget in one sentence</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/store-compare.png" width="270" alt="Store price comparison"><br><sub>Store price comparison</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/news.png" width="270" alt="News that affects prices"><br><sub>News that affects prices</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/ideas.png" width="270" alt="66 grocery ideas"><br><sub>66 grocery ideas</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/en/store-compare.png" width="270" alt="Store price comparison"><br><sub>Store price comparison</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/en/news.png" width="270" alt="News that affects prices"><br><sub>News that affects prices</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/en/ideas.png" width="270" alt="66 grocery ideas"><br><sub>66 grocery ideas</sub></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/my-criteria.png" width="270" alt="12 personal settings, set by talking"><br><sub>12 personal settings, set by talking</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/learned.png" width="270" alt="Learned from purchase history"><br><sub>Learned from purchase history</sub></td>
-<td align="center" valign="top" width="33%"><img src="docs/screenshots/purchase-history.png" width="270" alt="Purchase history"><br><sub>Purchase history</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/en/my-criteria.png" width="270" alt="12 personal settings, set by talking"><br><sub>12 personal settings, set by talking</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/en/learned.png" width="270" alt="Learned from purchase history"><br><sub>Learned from purchase history</sub></td>
+<td align="center" valign="top" width="33%"><img src="docs/screenshots/en/purchase-history.png" width="270" alt="Purchase history"><br><sub>Purchase history</sub></td>
 </tr>
 </table>
 
-<img src="docs/screenshots/admin-traces.png" width="830" alt="Admin console: execution trace"><br><sub>Admin console: execution trace</sub>
+<img src="docs/screenshots/en/admin-traces.png" width="830" alt="Admin console: execution trace"><br><sub>Admin console: execution trace</sub>
 
 ### How the requirements are met
 
