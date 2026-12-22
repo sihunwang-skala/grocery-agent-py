@@ -22,6 +22,7 @@ from .orchestrator.slim import slim_event
 from .orchestrator.policy import limit_code
 from .data_report import data_report
 from .evidence import explain_for, holding
+from .keeper.routes import register as register_agent
 from . import guests
 from .flow import run_steps
 from .inbox import dispatcher, open_inbox
@@ -214,6 +215,9 @@ async def stream(request, meta, execute):
             if not task.done():
                 cancel.abort()  # closing the page cancels the work still to be done
     return StreamingResponse(gen(), media_type='text/event-stream', headers=headers)
+
+
+register_agent(app, lambda r: limit(r), body_of, valid_session, Fail)
 
 
 # ---- health and accounts --------------------------------------------------------------------------
@@ -763,6 +767,7 @@ dist = ROOT / 'frontend' / 'dist'
 if dist.exists():
     @app.get('/admin')
     @app.get('/shop')
+    @app.get('/agent')
     async def spa():
         return FileResponse(dist / 'index.html')
     app.mount('/', StaticFiles(directory=dist, html=True), name='static')
