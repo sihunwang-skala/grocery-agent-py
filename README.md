@@ -19,6 +19,8 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 
 ### 데모 영상
 
+**제품 소개와 오케스트레이션 상세** (LangChain 없이 직접 만든 버전). 2분쯤부터 에이전트 구조를 그림으로 설명합니다.
+
 **한국어 (6분 23초)**
 
 https://github.com/user-attachments/assets/8e59f93b-ba9a-4613-930b-97ee259300a6

@@ -19,6 +19,8 @@ Built on Task-aware, Model-aware Hybrid Orchestration, it selects the appropriat
 
 ### Demo video
 
+**Product tour and orchestration in detail** (our own orchestrator, without LangChain). Diagrams of the agent structure start at about 2:00.
+
 **한국어 (6:23)**
 
 https://github.com/user-attachments/assets/8e59f93b-ba9a-4613-930b-97ee259300a6
