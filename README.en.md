@@ -7,9 +7,9 @@ Personal Grocery Decision Agent
 ## ▶ Try it now
 
 <p align="center">
-  <a href="https://historycart-agent.onrender.com/"><img alt="Open the app" src="https://img.shields.io/badge/%E2%96%B6%20Open%20the%20app-c2185b?style=for-the-badge" height="48"></a>
+  <a href="https://historycart-agent.onrender.com/"><img alt="Open the app" src="https://img.shields.io/badge/%E2%96%B6%20Open%20the%20app-c2185b?style=for-the-badge" width="320"></a>
   &nbsp;&nbsp;
-  <a href="https://historycart-agent.onrender.com/admin"><img alt="Admin console" src="https://img.shields.io/badge/Admin%20console-444444?style=for-the-badge" height="48"></a>
+  <a href="https://historycart-agent.onrender.com/admin"><img alt="Admin console" src="https://img.shields.io/badge/Admin%20console-444444?style=for-the-badge" width="190"></a>
 </p>
 
 <p align="center"><b><a href="https://historycart-agent.onrender.com/">historycart-agent.onrender.com</a></b><br>Nothing to install. It runs on a free server, so the first visit can take about a minute.</p>

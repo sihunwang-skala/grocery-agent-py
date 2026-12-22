@@ -7,9 +7,9 @@ Personal Grocery Decision Agent
 ## ▶ 지금 바로 써 보기
 
 <p align="center">
-  <a href="https://historycart-agent.onrender.com/"><img alt="고객 화면 열기" src="https://img.shields.io/badge/%E2%96%B6%20고객%20화면%20열기-c2185b?style=for-the-badge" height="48"></a>
+  <a href="https://historycart-agent.onrender.com/"><img alt="고객 화면 열기" src="https://img.shields.io/badge/%E2%96%B6%20고객%20화면%20열기-c2185b?style=for-the-badge" width="320"></a>
   &nbsp;&nbsp;
-  <a href="https://historycart-agent.onrender.com/admin"><img alt="관리자 콘솔" src="https://img.shields.io/badge/관리자%20콘솔-444444?style=for-the-badge" height="48"></a>
+  <a href="https://historycart-agent.onrender.com/admin"><img alt="관리자 콘솔" src="https://img.shields.io/badge/관리자%20콘솔-444444?style=for-the-badge" width="190"></a>
 </p>
 
 <p align="center"><b><a href="https://historycart-agent.onrender.com/">historycart-agent.onrender.com</a></b><br>설치 없이 바로 됩니다. 무료 서버라 첫 접속은 1분 정도 걸릴 수 있습니다.</p>
