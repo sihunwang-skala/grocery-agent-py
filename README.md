@@ -8,6 +8,10 @@ HistoryCart는 소비자의 반복적인 식료품 구매 과정과 기존 Perso
 
 Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의 의도와 복잡도, 모델별 실행 정책에 따라 Code, Workflow, Single Agent, Multi-Agent 중 적합한 실행 방식을 선택합니다. 필요한 경우에만 전문 Agent를 동적으로 구성하고 협업시켜 응답 품질, Latency, Cost를 고려한 효율적인 구매 판단을 지원합니다.
 
+### 데모 영상
+
+[한국어](submission/demo.mp4) | [English](submission/demo_en.mp4) (LangChain Deep Agents로 만든 HistoryCart 버전의 시연입니다.)
+
 ### 서비스 체험
 
 **배포 사이트:** [고객 화면](https://historycart-agent.onrender.com/) | [관리자 콘솔](https://historycart-agent.onrender.com/admin) (무료 서버라 첫 접속은 1분 정도 걸릴 수 있습니다. OpenAI Runtime으로 실행합니다.)

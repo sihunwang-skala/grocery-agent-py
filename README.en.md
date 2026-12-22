@@ -8,6 +8,10 @@ HistoryCart is a personalized shopping agent designed to address 15 pain points 
 
 Built on Task-aware, Model-aware Hybrid Orchestration, it selects the appropriate execution strategy from code, workflows, single-agent execution, and multi-agent collaboration based on request intent, complexity, and model-specific policies. It dynamically composes and coordinates specialist agents only when needed, supporting efficient purchasing decisions while balancing response quality, latency, and cost.
 
+### Demo video
+
+[한국어](submission/demo.mp4) | [English](submission/demo_en.mp4) (shows the HistoryCart version built on LangChain Deep Agents)
+
 ### Try it
 
 **Hosted demo:** [Customer app](https://historycart-agent.onrender.com/) | [Admin console](https://historycart-agent.onrender.com/admin) (free server, so the first visit can take about a minute; runs on the OpenAI runtime)
