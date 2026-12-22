@@ -8,7 +8,8 @@ const template = (text) => {
   const values = [];
   return [text.replace(NUMBER, (n) => `{${values.push(n) - 1}}`), values];
 };
-const fill = (pattern, values) => pattern.replace(/\{(\d+)\}/g, (m, i) => values[i] ?? m);
+const ONE = /(?<![\d.,/])1 (months|years|days|weeks|items|times|pieces|cups|packs|products|types)\b/g;
+const fill = (pattern, values) => pattern.replace(/\{(\d+)\}/g, (m, i) => values[i] ?? m).replace(ONE, (m, unit) => `1 ${unit.slice(0, -1)}`);
 
 let table = {};
 const waiting = new Map(); // text -> [apply]

@@ -233,3 +233,4 @@ body:has(.a-tabs-shop) .shop-ask .shop-send:disabled { opacity: .45; }
 .obs .obs-records button.obs-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 0; border: 0; border-top: 1px solid #f0e2e8; background: none; text-align: left; text-decoration: none; font-weight: 400; cursor: pointer; }
 .obs .obs-records button.obs-row > img, .obs .obs-records button.obs-row > i { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex: none; background: #f4eef1; }
 .obs .obs-records button.obs-row > span { display: flex; flex-direction: column; flex: 1; }
+html[lang=en] .a-spent em::after { content: ' (vs. previous 30 days)'; }

@@ -13,13 +13,17 @@ from . import env
 
 SHIPPED = env.ROOT / 'data' / 'i18n' / 'en.json'
 KEPT = Path(os.environ.get('I18N_FILE') or env.ROOT / 'var' / 'i18n-en.json')
-MODEL = os.environ.get('TRANSLATE_MODEL', 'gpt-6-luna')
+MODEL = os.environ.get('TRANSLATE_MODEL', 'gpt-6.1-terra')
 DAILY_NEW = int(os.environ.get('TRANSLATE_DAILY_LIMIT', 3000))      # new strings a day, so the route cannot run up a bill
 HANGUL = re.compile('[가-힣]')
 NUMBER = re.compile(r'\d+(?:[,.]\d+)*')
-SYSTEM = ('Translate the Korean UI strings of a grocery shopping app into natural, short English. '
-          'Keep every placeholder such as {0} exactly. Translate product and brand names too. Money in 원 is written as ₩. '
-          'A fragment (a unit or a particle) is translated as the fragment it is. Return one translation per string, in order.')
+SYSTEM = ('You write the English version of a Korean grocery shopping app. Each string is a button, label, message, product name, '
+          'chat request or assistant reply. Write what a native English-speaking product writer would put on that screen: fluent, '
+          'friendly and concise, never word for word. Buttons and titles are short, in sentence case. Requests the customer says are '
+          'casual first person. Keep every placeholder such as {0} exactly once. Translate product and brand names the way a shop '
+          'would list them (Bibigo, Hetbahn, CJ). Prices in 원 are written as ₩ before the number. A fragment (a unit or a particle) '
+          'is translated as the fragment it is. Use the same word for the same thing: 장보기 = grocery shopping, 장바구니 = cart, '
+          '예산 = budget, 구매 기록 = purchase history. Return one translation per string, in order.')
 _used = {'day': None, 'n': 0}
 
 
@@ -43,8 +47,12 @@ def template(text):
     return NUMBER.sub(lambda _: '{%d}' % next(it), text), values
 
 
+UNITS = 'months|years|days|weeks|items|times|pieces|cups|packs|products|types'
+
+
 def fill(pattern, values):
-    return re.sub(r'\{(\d+)\}', lambda m: values[int(m.group(1))] if int(m.group(1)) < len(values) else m.group(0), pattern)
+    text = re.sub(r'\{(\d+)\}', lambda m: values[int(m.group(1))] if int(m.group(1)) < len(values) else m.group(0), pattern)
+    return re.sub(rf'(?<![\d.,/])1 ({UNITS})\b', lambda m: '1 ' + m.group(1)[:-1], text)
 
 
 async def ask_model(strings):
