@@ -4,16 +4,12 @@ Personal Grocery Decision Agent
 
 [한국어](README.md) · [LangChain Deep Agents version](https://github.com/sihunwang-skala/historycart-deep-agent)
 
-## ▶ Try it now
+## Try it now
 
-<p align="center">
-  <a href="https://historycart-agent.onrender.com/"><img alt="Open the app" src="https://img.shields.io/badge/%E2%96%B6%20Open%20the%20app-c2185b?style=for-the-badge" width="320"></a>
-  &nbsp;&nbsp;
-  <a href="https://historycart-agent.onrender.com/admin"><img alt="Admin console" src="https://img.shields.io/badge/Admin%20console-444444?style=for-the-badge" width="190"></a>
-</p>
+- **App:** https://historycart-agent.onrender.com/
+- **Admin console:** https://historycart-agent.onrender.com/admin
 
-<p align="center"><b><a href="https://historycart-agent.onrender.com/">historycart-agent.onrender.com</a></b><br>Nothing to install. It runs on a free server, so the first visit can take about a minute.</p>
-
+Nothing to install. It runs on a free server, so the first visit can take about a minute.
 
 HistoryCart is a personalized shopping agent designed to address 15 pain points in recurring grocery purchases and the use of existing personal AI agents. It proactively prepares grocery lists from purchase history and preferences, while its product-centered UI reduces repetitive searches and natural-language input.
 
