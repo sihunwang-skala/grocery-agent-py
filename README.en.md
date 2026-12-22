@@ -23,7 +23,7 @@ Built on Task-aware, Model-aware Hybrid Orchestration, it selects the appropriat
 
 **English (6:03)**
 
-https://github.com/user-attachments/assets/7e313c17-6dc7-4c31-a041-00fc8ccf1381
+https://github.com/user-attachments/assets/13288aae-0f88-4614-816b-9db52dce2fc2
 
 ### Korean and English
 

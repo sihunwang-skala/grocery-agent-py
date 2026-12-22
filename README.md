@@ -23,7 +23,7 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 
 **한국어 (6분 23초)**
 
-https://github.com/user-attachments/assets/8e59f93b-ba9a-4613-930b-97ee259300a6
+https://github.com/user-attachments/assets/3c56d8ca-f315-475f-ba5b-834a334b76f3
 
 ### 한국어·영어 화면
 
