@@ -25,10 +25,6 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 
 https://github.com/user-attachments/assets/8e59f93b-ba9a-4613-930b-97ee259300a6
 
-**English (6분 3초)**
-
-https://github.com/user-attachments/assets/7e313c17-6dc7-4c31-a041-00fc8ccf1381
-
 ### 한국어·영어 화면
 
 화면 오른쪽 위의 **English / 한국어** 버튼으로 바꿉니다. 주소 끝에 `?lang=en`을 붙여도 됩니다. 저장된 번역(`data/i18n/en.json`)을 먼저 쓰고, 새로 생긴 문장만 모델이 번역합니다.
