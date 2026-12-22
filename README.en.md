@@ -17,7 +17,13 @@ Built on Task-aware, Model-aware Hybrid Orchestration, it selects the appropriat
 
 ### Demo video
 
-▶ [한국어 (6:23)](submission/demo.mp4) | [English (6:03)](submission/demo_en.mp4)
+**한국어 (6:23)**
+
+https://github.com/user-attachments/assets/8e59f93b-ba9a-4613-930b-97ee259300a6
+
+**English (6:03)**
+
+https://github.com/user-attachments/assets/7e313c17-6dc7-4c31-a041-00fc8ccf1381
 
 ### Korean and English
 

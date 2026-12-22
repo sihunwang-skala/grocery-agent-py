@@ -17,7 +17,13 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 
 ### 데모 영상
 
-▶ [한국어 (6분 23초)](submission/demo.mp4) | [English (6분 3초)](submission/demo_en.mp4)
+**한국어 (6분 23초)**
+
+https://github.com/user-attachments/assets/8e59f93b-ba9a-4613-930b-97ee259300a6
+
+**English (6분 3초)**
+
+https://github.com/user-attachments/assets/7e313c17-6dc7-4c31-a041-00fc8ccf1381
 
 ### 한국어·영어 화면
 
