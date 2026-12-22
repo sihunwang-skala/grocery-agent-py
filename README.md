@@ -1,8 +1,10 @@
+## 🌐 [Read this in English 👉 click here](README.en.md)
+
 # HistoryCart
 
 Personal Grocery Decision Agent
 
-[English](README.en.md) · [LangChain Deep Agents 버전](https://github.com/sihunwang-skala/historycart-deep-agent)
+[LangChain Deep Agents 버전](https://github.com/sihunwang-skala/historycart-deep-agent)
 
 ## 지금 바로 써 보기
 
