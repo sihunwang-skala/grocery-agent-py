@@ -22,6 +22,7 @@ from .orchestrator.slim import slim_event
 from .orchestrator.policy import limit_code
 from .data_report import data_report
 from .evidence import explain_for, holding
+from .i18n import register as register_language
 from .keeper.routes import register as register_agent
 from . import guests
 from .flow import run_steps
@@ -218,6 +219,7 @@ async def stream(request, meta, execute):
 
 
 register_agent(app, lambda r: limit(r), body_of, valid_session, Fail)
+register_language(app, body_of, Fail)
 
 
 # ---- health and accounts --------------------------------------------------------------------------

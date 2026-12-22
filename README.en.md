@@ -10,7 +10,15 @@ Built on Task-aware, Model-aware Hybrid Orchestration, it selects the appropriat
 
 ### Demo video
 
-[한국어](submission/demo.mp4) | [English](submission/demo_en.mp4) (shows the HistoryCart version built on LangChain Deep Agents)
+[한국어](submission/demo.mp4) | [English](submission/demo_en.mp4)
+
+### Korean and English
+
+Switch with the **English / 한국어** button at the top right, or add `?lang=en` to the address. Saved translations (`data/i18n/en.json`) are used first; only new sentences are translated by a model.
+
+### Watch agent (`/agent`)
+
+It speaks only when a price, stock or budget changes. It prepares the list and runs it only after the customer approves. With no new information it calls no model and stays quiet.
 
 ### Try it
 
@@ -25,7 +33,7 @@ Every component runs on one computer. Start it as described in [section 13](#13-
 | Shop (wide) | http://localhost:8787/shop?wide=1 |
 | Admin console (orchestration view) | http://localhost:8787/admin |
 
-The product UI and sample requests are in Korean; English meanings are given here.
+Sample requests are written in Korean and shown in English by the English view; English meanings are given here.
 
 | Item | Detail |
 |---|---|
@@ -33,7 +41,7 @@ The product UI and sample requests are in Korean; English meanings are given her
 | Target customer | Korean women aged 35–50 who mainly shop for their household |
 | Tech stack | Python, FastAPI, Claude Agent SDK, OpenAI Responses API, React |
 | Scope | 66 grocery requests across 9 areas, 12 personal settings, 13 agent/LLM roles, 5 execution modes (6 paths including two single-agent paths), one custom orchestrator |
-| Verification | 293/293 server tests, 16/16 UI tests, live-model (OpenAI) execution-strategy assignment 13/14, 0 unrequested cart changes |
+| Verification | 360/360 server tests, 16/16 UI tests, live-model (OpenAI) execution-strategy assignment 13/14, 0 unrequested cart changes |
 
 ### Main screens
 
@@ -338,7 +346,7 @@ Code owns cycles, unit prices, budgets, totals, permissions, limits and cart cha
 
 | Item | Result |
 |---|---|
-| Regression tests (no API calls) | **293/293 server, 16/16 UI** |
+| Regression tests (no API calls) | **360/360 server, 16/16 UI** |
 | Routing verification (live OpenAI) | Strategy assignment **13/14**, **0** unrequested cart changes |
 | Single vs multi-agent comparison (OpenAI) | 4 specialist task types, 72 runs; separate 18-run bulk comparison |
 | Temporal backtesting | 100 synthetic households, 37,226 purchases, 797 evaluation points |

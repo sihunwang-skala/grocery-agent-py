@@ -10,7 +10,15 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 
 ### 데모 영상
 
-[한국어](submission/demo.mp4) | [English](submission/demo_en.mp4) (LangChain Deep Agents로 만든 HistoryCart 버전의 시연입니다.)
+[한국어](submission/demo.mp4) | [English](submission/demo_en.mp4)
+
+### 한국어·영어 화면
+
+화면 오른쪽 위의 **English / 한국어** 버튼으로 바꿉니다. 주소 끝에 `?lang=en`을 붙여도 됩니다. 저장된 번역(`data/i18n/en.json`)을 먼저 쓰고, 새로 생긴 문장만 모델이 번역합니다.
+
+### 지켜보는 에이전트 (`/agent`)
+
+가격·재고·예산이 바뀌었을 때만 알려 줍니다. 목록을 준비해 두고, 고객이 승인해야 실행합니다. 새 정보가 없으면 모델을 부르지 않고 조용히 있습니다.
 
 ### 서비스 체험
 
@@ -31,7 +39,7 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 | 핵심 고객 | 가정의 식료품 구매를 주로 담당하는 한국의 35–50세 여성 |
 | Tech Stack | Python, FastAPI, Claude Agent SDK, OpenAI Responses API, React |
 | 구현 규모 | 9개 분야, 66가지 장보기 요청, 12가지 개인화 기준, 13개 운영 Agent/LLM Worker 역할, 5가지 상위 실행 방식(Single의 두 경로 구분 시 6개), 1개 Custom Orchestrator |
-| 검증 결과 | 서버 자동 테스트 293/293, 화면 테스트 16/16, 실제 모델(OpenAI) 실행 방식 배정 13/14, 요청하지 않은 장바구니 변경 0건 |
+| 검증 결과 | 서버 자동 테스트 360/360, 화면 테스트 16/16, 실제 모델(OpenAI) 실행 방식 배정 13/14, 요청하지 않은 장바구니 변경 0건 |
 
 ### 주요 화면
 
@@ -346,7 +354,7 @@ flowchart TB
 
 | 평가&nbsp;항목 | 결과 |
 |---|---|
-| Regression Test (API 호출 없음) | **서버 293/293, 화면 16/16 통과** |
+| Regression Test (API 호출 없음) | **서버 360/360, 화면 16/16 통과** |
 | Routing 검증 (실제 OpenAI 모델) | 실행 방식 배정 **13/14**, 요청하지 않은 장바구니 변경 **0건** |
 | Single vs Multi-Agent 비교 (OpenAI) | 전문 작업 4유형 72회, 대량 비교 별도 18회 |
 | Temporal Backtesting | 가상 100가구, 37,226개 구매 기록, 797개 평가 시점 |

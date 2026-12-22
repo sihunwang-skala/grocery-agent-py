@@ -7,9 +7,11 @@ import Phone from './Phone.jsx';
 import Admin from './Admin.jsx';
 import Agent from './Agent.jsx';
 import { startFresh } from './fresh.js';
+import { startLanguage } from './i18n.js';
 import { cropLabels } from './crop.js';
 
 startFresh();
+startLanguage();
 cropLabels();
 
 const isAdminPage = location.pathname.startsWith('/admin');

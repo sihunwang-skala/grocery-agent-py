@@ -11,4 +11,5 @@ os.environ['CONTROL_FILE'] = str(Path(_tmp) / 'control.json')
 os.environ['INBOX_FILE'] = str(Path(_tmp) / 'inbox.jsonl')
 os.environ['RETRY_BASE_MS'] = '1'
 os.environ.pop('ADMIN_TOKEN', None)
+os.environ['I18N_FILE'] = str(Path(_tmp) / 'i18n.json')
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
