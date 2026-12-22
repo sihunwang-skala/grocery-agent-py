@@ -2,7 +2,18 @@
 
 Personal Grocery Decision Agent
 
-[한국어](README.md)
+[한국어](README.md) · [LangChain Deep Agents version](https://github.com/sihunwang-skala/historycart-deep-agent)
+
+## ▶ Try it now
+
+<p align="center">
+  <a href="https://historycart-agent.onrender.com/"><img alt="Open the app" src="https://img.shields.io/badge/%E2%96%B6%20Open%20the%20app-c2185b?style=for-the-badge" height="48"></a>
+  &nbsp;&nbsp;
+  <a href="https://historycart-agent.onrender.com/admin"><img alt="Admin console" src="https://img.shields.io/badge/Admin%20console-444444?style=for-the-badge" height="48"></a>
+</p>
+
+<p align="center"><b><a href="https://historycart-agent.onrender.com/">historycart-agent.onrender.com</a></b><br>Nothing to install. It runs on a free server, so the first visit can take about a minute.</p>
+
 
 HistoryCart is a personalized shopping agent designed to address 15 pain points in recurring grocery purchases and the use of existing personal AI agents. It proactively prepares grocery lists from purchase history and preferences, while its product-centered UI reduces repetitive searches and natural-language input.
 
@@ -10,7 +21,7 @@ Built on Task-aware, Model-aware Hybrid Orchestration, it selects the appropriat
 
 ### Demo video
 
-[한국어](submission/demo.mp4) | [English](submission/demo_en.mp4)
+▶ [한국어 (6:23)](submission/demo.mp4) | [English (6:03)](submission/demo_en.mp4)
 
 ### Korean and English
 
@@ -21,8 +32,6 @@ Switch with the **English / 한국어** button at the top right, or add `?lang=e
 It speaks only when a price, stock or budget changes. It prepares the list and runs it only after the customer approves. With no new information it calls no model and stays quiet.
 
 ### Try it
-
-**Hosted demo:** [Customer app](https://historycart-agent.onrender.com/) | [Admin console](https://historycart-agent.onrender.com/admin) (free server, so the first visit can take about a minute; runs on the OpenAI runtime)
 
 Every component runs on one computer. Start it as described in [section 13](#13-setup-and-run), then open:
 

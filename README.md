@@ -2,7 +2,18 @@
 
 Personal Grocery Decision Agent
 
-[English](README.en.md)
+[English](README.en.md) · [LangChain Deep Agents 버전](https://github.com/sihunwang-skala/historycart-deep-agent)
+
+## ▶ 지금 바로 써 보기
+
+<p align="center">
+  <a href="https://historycart-agent.onrender.com/"><img alt="고객 화면 열기" src="https://img.shields.io/badge/%E2%96%B6%20고객%20화면%20열기-c2185b?style=for-the-badge" height="48"></a>
+  &nbsp;&nbsp;
+  <a href="https://historycart-agent.onrender.com/admin"><img alt="관리자 콘솔" src="https://img.shields.io/badge/관리자%20콘솔-444444?style=for-the-badge" height="48"></a>
+</p>
+
+<p align="center"><b><a href="https://historycart-agent.onrender.com/">historycart-agent.onrender.com</a></b><br>설치 없이 바로 됩니다. 무료 서버라 첫 접속은 1분 정도 걸릴 수 있습니다.</p>
+
 
 HistoryCart는 소비자의 반복적인 식료품 구매 과정과 기존 Personal AI Agent의 이용 과정에서 발생하는 15가지 Pain Points를 줄이기 위해 설계한 개인 맞춤형 쇼핑 Agent입니다. 구매 이력과 개인 선호를 활용해 장보기를 미리 준비하고, 상품 중심 UI를 통해 반복 검색과 자연어 입력의 부담을 줄입니다.
 
@@ -10,7 +21,7 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 
 ### 데모 영상
 
-[한국어](submission/demo.mp4) | [English](submission/demo_en.mp4)
+▶ [한국어 (6분 23초)](submission/demo.mp4) | [English (6분 3초)](submission/demo_en.mp4)
 
 ### 한국어·영어 화면
 
@@ -21,8 +32,6 @@ Task-aware, Model-aware Hybrid Orchestration을 기반으로 사용자 요청의
 가격·재고·예산이 바뀌었을 때만 알려 줍니다. 목록을 준비해 두고, 고객이 승인해야 실행합니다. 새 정보가 없으면 모델을 부르지 않고 조용히 있습니다.
 
 ### 서비스 체험
-
-**배포 사이트:** [고객 화면](https://historycart-agent.onrender.com/) | [관리자 콘솔](https://historycart-agent.onrender.com/admin) (무료 서버라 첫 접속은 1분 정도 걸릴 수 있습니다. OpenAI Runtime으로 실행합니다.)
 
 모든 구성 요소가 컴퓨터 한 대에서 실행됩니다. [13장](#13-설치-및-실행-방법)대로 실행한 뒤 아래 화면을 열어 주세요.
 
